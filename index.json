@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T16:40:07.596308+00:00",
+  "generated_at": "2026-12-26T16:43:18.344926+00:00",
   "packs": [
     {
       "type": "cursor",
@@ -33,6 +33,23 @@
       ],
       "item_count": 2,
       "description": "紫色阶梯轮廓、金色星点和像素铅笔，等待时金色亮点沿阶梯环移动。含浅色/深色两版，各覆盖 30 种光标状态（17 标准 + 13 扩展），支持种子色。\n适配 Filide Fluctus Cursor 1.4.0 及以上版本。",
+      "license": "MIT"
+    },
+    {
+      "type": "cursor",
+      "name": "极光折翼 · Prism Wing",
+      "version": "1.0.0",
+      "author": "linnin233 · GPT",
+      "directory": "cursor-packs/linnin233-prism-wing",
+      "file": "cursor-packs/linnin233-prism-wing/prism-wing.ffcpack",
+      "size_bytes": 86593,
+      "sha256": "cf56f975f6cd2ac2613ffcfcb24f5e417ce74086534cc573423200df9182a6af",
+      "previews": [
+        "cursor-packs/linnin233-prism-wing/preview-light.png",
+        "cursor-packs/linnin233-prism-wing/preview-dark.png"
+      ],
+      "item_count": 2,
+      "description": "薄荷青折面、分离式尾翼和钢笔尖，等待时青色光带沿八边形扫过。含浅色/深色两版，各覆盖 30 种光标状态（17 标准 + 13 扩展），支持种子色。\n适配 Filide Fluctus Cursor 1.4.0 及以上版本。",
       "license": "MIT"
     },
     {

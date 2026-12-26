@@ -19,6 +19,7 @@ Filide Fluctus Cursor 社区拓展包仓库，同时收录 .ffcpack 光标包与
 | --- | --- | --- | --- | --- | --- |
 | 光标 | FIlide Cursor | 1.0.0 | FloranceYeh | [filide-cursor.ffcpack](cursor-packs/floranceyeh-filide-cursor/filide-cursor.ffcpack) | [preview-light.png](cursor-packs/floranceyeh-filide-cursor/preview-light.png) |
 | 光标 | 星夜像素 · Star Byte | 1.0.0 | linnin233 · GPT | [star-byte.ffcpack](cursor-packs/linnin233-star-byte/star-byte.ffcpack) | [preview-light.png](cursor-packs/linnin233-star-byte/preview-light.png)、[preview-dark.png](cursor-packs/linnin233-star-byte/preview-dark.png) |
+| 光标 | 极光折翼 · Prism Wing | 1.0.0 | linnin233 · GPT | [prism-wing.ffcpack](cursor-packs/linnin233-prism-wing/prism-wing.ffcpack) | [preview-light.png](cursor-packs/linnin233-prism-wing/preview-light.png)、[preview-dark.png](cursor-packs/linnin233-prism-wing/preview-dark.png) |
 | 光标 | 深海水母 · Jelly Drift | 1.0.0 | linnin233 · GPT | [jelly-drift.ffcpack](cursor-packs/linnin233-jelly-drift/jelly-drift.ffcpack) | [preview-light.png](cursor-packs/linnin233-jelly-drift/preview-light.png)、[preview-dark.png](cursor-packs/linnin233-jelly-drift/preview-dark.png) |
 | 光标 | 赤焰引擎 · Redline | 1.0.0 | linnin233 · GPT | [redline.ffcpack](cursor-packs/linnin233-redline/redline.ffcpack) | [preview-light.png](cursor-packs/linnin233-redline/preview-light.png)、[preview-dark.png](cursor-packs/linnin233-redline/preview-dark.png) |
 | 动效 | Fluctus Extra | 1.1.0 | — | [fluctus-extra.ffmpack](motion-packs/floranceyeh-fluctus-extra/fluctus-extra.ffmpack) | — |
