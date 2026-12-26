@@ -7,7 +7,7 @@ permissions:
   issues: write
 jobs:
   apply:
-    if: github.event.label.name == 'approved' && github.actor == github.repository_owner && (contains(github.event.issue.labels.*.name, 'submission') || startsWith(github.event.issue.title, '[Submission]'))
+    if: github.event.label.name == 'approved' && (contains(github.event.issue.labels.*.name, 'submission') || startsWith(github.event.issue.title, '[Submission]'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

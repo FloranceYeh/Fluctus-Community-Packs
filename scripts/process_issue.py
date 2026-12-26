@@ -170,7 +170,7 @@ def process(mode: str, issue_body: str, author: str, license_value: str = "", de
                 description = description or issue_field(issue_body, "简介与适配版本")
                 meta = {key: value for key, value in (("license", license_value), ("description", description)) if value and key not in data}
                 if meta:
-                    (directory / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+                    (directory / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
                 subprocess.run([sys.executable, str(ROOT / "scripts" / "build_index.py")], check=True, cwd=ROOT)
                 result += "\\n\\n已写入 " + str(directory.relative_to(ROOT).as_posix()) + "，索引已更新。"
             return result
