@@ -126,7 +126,11 @@ def report(data: dict | None, kind: str, errors: list[str], preview_count: int) 
         lines += ["❌ **预检未通过**", ""] + [f"- {error}" for error in errors]
     else:
         key = "cursors" if kind == "cursor" else "motions"
-        count = len(data.get(key, [])) if isinstance(data.get(key), (list, dict)) else 0
+        value = data.get(key, [])
+        if kind == "cursor" and isinstance(value, dict):
+            count = sum(len(theme) if isinstance(theme, dict) else 0 for theme in value.values())
+        else:
+            count = len(value) if isinstance(value, (list, dict)) else 0
         lines += ["✅ **预检通过 ✓**", "", f"- 类型：{'光标包' if kind == 'cursor' else '动效包'}", f"- 包名：{data.get('name', '')}", f"- 版本：{data.get('version', '')}", f"- 作者：{data.get('author') or '未填写'}", f"- 数量：{count}", f"- 预览图：{preview_count} 张"]
     return "\n".join(lines)
 
