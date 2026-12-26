@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T16:39:59.366370+00:00",
+  "generated_at": "2026-12-26T16:40:07.596308+00:00",
   "packs": [
     {
       "type": "cursor",
@@ -50,6 +50,23 @@
       ],
       "item_count": 2,
       "description": "蓝色水滴、气泡和画笔，等待时蓝色光环围绕小水母转动。含浅色/深色两版，各覆盖 30 种光标状态（17 标准 + 13 扩展），支持种子色。\n适配 Filide Fluctus Cursor 1.4.0 及以上版本。",
+      "license": "MIT"
+    },
+    {
+      "type": "cursor",
+      "name": "赤焰引擎 · Redline",
+      "version": "1.0.0",
+      "author": "linnin233 · GPT",
+      "directory": "cursor-packs/linnin233-redline",
+      "file": "cursor-packs/linnin233-redline/redline.ffcpack",
+      "size_bytes": 101307,
+      "sha256": "832b30979f38e323c8b43a8ddc63c01004d6b82593b130f104df579f25f29d4d",
+      "previews": [
+        "cursor-packs/linnin233-redline/preview-light.png",
+        "cursor-packs/linnin233-redline/preview-dark.png"
+      ],
+      "item_count": 2,
+      "description": "红黑箭头、赛车条纹和尾焰，等待时金红光带沿转速表扫过。含浅色/深色两版，各覆盖 30 种光标状态（17 标准 + 13 扩展），支持种子色。\n适配 Filide Fluctus Cursor 1.4.0 及以上版本。",
       "license": "MIT"
     },
     {
