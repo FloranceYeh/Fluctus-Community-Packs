@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T16:43:44.084618+00:00",
+  "generated_at": "2026-12-26T16:44:12.989465+00:00",
   "packs": [
     {
       "type": "cursor",
@@ -101,6 +101,23 @@
       ],
       "item_count": 2,
       "description": "红黑箭头、赛车条纹和尾焰，等待时金红光带沿转速表扫过。含浅色/深色两版，各覆盖 30 种光标状态（17 标准 + 13 扩展），支持种子色。\n适配 Filide Fluctus Cursor 1.4.0 及以上版本。",
+      "license": "MIT"
+    },
+    {
+      "type": "cursor",
+      "name": "青柠新芽 · Lime Sprout",
+      "version": "1.0.0",
+      "author": "linnin233 · GPT",
+      "directory": "cursor-packs/linnin233-lime-sprout",
+      "file": "cursor-packs/linnin233-lime-sprout/lime-sprout.ffcpack",
+      "size_bytes": 121761,
+      "sha256": "59f9583d8f88e40d640b26085a00de713f241017b4d4a3098a6f1990587002b7",
+      "previews": [
+        "cursor-packs/linnin233-lime-sprout/preview-light.png",
+        "cursor-packs/linnin233-lime-sprout/preview-dark.png"
+      ],
+      "item_count": 2,
+      "description": "叶脉箭头、双叶手套和羽毛笔，等待时绿光围绕一株小芽转动。含浅色/深色两版，各覆盖 30 种光标状态（17 标准 + 13 扩展），支持种子色。\n适配 Filide Fluctus Cursor 1.4.0 及以上版本。",
       "license": "MIT"
     },
     {
