@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T16:43:18.344926+00:00",
+  "generated_at": "2026-12-26T16:43:44.084618+00:00",
   "packs": [
     {
       "type": "cursor",
@@ -67,6 +67,23 @@
       ],
       "item_count": 2,
       "description": "蓝色水滴、气泡和画笔，等待时蓝色光环围绕小水母转动。含浅色/深色两版，各覆盖 30 种光标状态（17 标准 + 13 扩展），支持种子色。\n适配 Filide Fluctus Cursor 1.4.0 及以上版本。",
+      "license": "MIT"
+    },
+    {
+      "type": "cursor",
+      "name": "蜜桃猫爪 · Peach Paws",
+      "version": "1.0.0",
+      "author": "linnin233 · GPT",
+      "directory": "cursor-packs/linnin233-peach-paws",
+      "file": "cursor-packs/linnin233-peach-paws/peach-paws.ffcpack",
+      "size_bytes": 141726,
+      "sha256": "87e6f122e322490c48d0749bf3845c678eef0227e24b811c26d5d07425e25aa8",
+      "previews": [
+        "cursor-packs/linnin233-peach-paws/preview-light.png",
+        "cursor-packs/linnin233-peach-paws/preview-dark.png"
+      ],
+      "item_count": 2,
+      "description": "奶油色圆角、粉色肉垫和爱心，等待时粉色光环绕着猫脸转动。含浅色/深色两版，各覆盖 30 种光标状态（17 标准 + 13 扩展），支持种子色。\n适配 Filide Fluctus Cursor 1.4.0 及以上版本。",
       "license": "MIT"
     },
     {
