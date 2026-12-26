@@ -17,6 +17,7 @@ Filide Fluctus Cursor 社区拓展包仓库，同时收录 .ffcpack 光标包与
 <!-- PACKS_TABLE_START -->
 | 类型 | 名称 | 版本 | 作者 | 文件 | 预览 |
 | --- | --- | --- | --- | --- | --- |
+| 光标 | FIlide Cursor | 1.0.0 | FloranceYeh | [filide-cursor.ffcpack](cursor-packs/floranceyeh-filide-cursor/filide-cursor.ffcpack) | [preview-light.png](cursor-packs/floranceyeh-filide-cursor/preview-light.png) |
 | 动效 | Fluctus Extra | 1.1.0 | — | [fluctus-extra.ffmpack](motion-packs/floranceyeh-fluctus-extra/fluctus-extra.ffmpack) | — |
 <!-- PACKS_TABLE_END -->
 
