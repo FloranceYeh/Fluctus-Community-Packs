@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T16:09:07.940163+00:00",
+  "generated_at": "2026-12-26T16:39:52.814381+00:00",
   "packs": [
     {
       "type": "cursor",
@@ -17,6 +17,23 @@
       "item_count": 2,
       "description": "Filide Fluctus Cursor 内置的 FIlide Cursor 光标包，包含浅色与深色主题的 30 种圆角几何光标，共 60 个矢量 SVG。\n适配 Filide Fluctus Cursor 1.0.0 及以上版本。",
       "license": "GPLv3"
+    },
+    {
+      "type": "cursor",
+      "name": "星夜像素 · Star Byte",
+      "version": "1.0.0",
+      "author": "linnin233 · GPT",
+      "directory": "cursor-packs/linnin233-star-byte",
+      "file": "cursor-packs/linnin233-star-byte/star-byte.ffcpack",
+      "size_bytes": 236989,
+      "sha256": "b0dc6115c7be0660c06b6e97d04fb94e866c7bde7ab4317dcfa5e67b6e557d33",
+      "previews": [
+        "cursor-packs/linnin233-star-byte/preview-light.png",
+        "cursor-packs/linnin233-star-byte/preview-dark.png"
+      ],
+      "item_count": 2,
+      "description": "紫色阶梯轮廓、金色星点和像素铅笔，等待时金色亮点沿阶梯环移动。含浅色/深色两版，各覆盖 30 种光标状态（17 标准 + 13 扩展），支持种子色。\n适配 Filide Fluctus Cursor 1.4.0 及以上版本。",
+      "license": "MIT"
     },
     {
       "type": "motion",
