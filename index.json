@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-26T15:46:37.268859+00:00",
+  "packs": [
+    {
+      "type": "motion",
+      "name": "Fluctus Extra",
+      "version": "1.1.0",
+      "author": "",
+      "directory": "motion-packs/floranceyeh-fluctus-extra",
+      "file": "motion-packs/floranceyeh-fluctus-extra/fluctus-extra.ffmpack",
+      "size_bytes": 7014,
+      "sha256": "b8087824f606c757aead73a9c91c1f7a9e12867b353fa900ac6df86e0274c986",
+      "previews": [],
+      "motion_count": 8,
+      "preset_count": 0
+    }
+  ]
+}

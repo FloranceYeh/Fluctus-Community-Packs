@@ -1,0 +1,22 @@
+# Fluctus Community Packs
+
+Filide Fluctus Cursor 社区拓展包仓库，同时收录 .ffcpack 光标包与 .ffmpack 动效包。
+
+## 提交 Issue 投稿
+
+[**点击提交拓展包 Issue**](../../issues/new?template=submit-pack.yml) 无需 Fork 或克隆仓库。请把一个 .ffcpack 或 .ffmpack 与预览图放进 zip 后拖入表单。Bot 会先做只读预检，维护者确认预览图和协议后再入库。
+
+## PR 备用入口
+
+开发者可以 Fork 仓库，把光标包放入 cursor-packs/<author>-<slug>/，把动效包放入 motion-packs/<author>-<slug>/，并附带可选的 meta.json 和预览图。PR 会自动运行 scripts/build_index.py --check。
+
+## 包格式
+
+包的核心元数据直接来自 .ffcpack 或 .ffmpack 顶层 JSON。meta.json 可选，用于补充 description、license、homepage、min_ffc_version 和外链 download_url。
+
+<!-- PACKS_TABLE_START -->
+| 类型 | 名称 | 版本 | 作者 | 文件 | 预览 |
+| --- | --- | --- | --- | --- | --- |
+| 动效 | Fluctus Extra | 1.1.0 | — | [fluctus-extra.ffmpack](motion-packs/floranceyeh-fluctus-extra/fluctus-extra.ffmpack) | — |
+<!-- PACKS_TABLE_END -->
+

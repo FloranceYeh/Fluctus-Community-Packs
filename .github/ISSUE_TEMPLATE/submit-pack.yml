@@ -1,0 +1,51 @@
+name: 投稿社区拓展包
+description: 提交 .ffcpack 光标包或 .ffmpack 动效包
+title: "[Submission] "
+labels:
+  - submission
+body:
+  - type: dropdown
+    id: pack_type
+    attributes:
+      label: 包类型
+      options:
+        - 光标包（.ffcpack）
+        - 动效包（.ffmpack）
+    validations:
+      required: true
+  - type: input
+    id: pack_name
+    attributes:
+      label: 包名称
+      placeholder: My Fluctus Pack
+    validations:
+      required: true
+  - type: dropdown
+    id: license
+    attributes:
+      label: 开源或分发协议
+      options:
+        - MIT
+        - Apache-2.0
+        - GPL-3.0-or-later
+        - CC BY 4.0
+        - CC0-1.0
+        - 其他（请在简介中说明）
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 简介与适配版本
+      description: 可填写用途、设计说明与最低 Filide Fluctus Cursor 版本
+    validations:
+      required: true
+  - type: textarea
+    id: attachments
+    attributes:
+      label: 附件
+      description: 请把 .ffcpack 或 .ffmpack 打成一个 .zip 后拖入，并附上浅色或深色预览图（PNG/GIF）。Bot 会自动预检附件。
+      placeholder: 将文件拖到这里
+    validations:
+      required: true
+

@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""Validate community packs and build the repository catalogue."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MAX_FILE_BYTES = 5 * 1024 * 1024
+PREVIEWS = ("preview-light.png", "preview-dark.png", "preview.png", "preview.gif")
+
+
+class ValidationError(Exception):
+    pass
+
+
+def fail(errors: list[str], message: str) -> None:
+    errors.append(message)
+
+
+def load_json(path: Path, errors: list[str]) -> dict | None:
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        fail(errors, f"{path.relative_to(ROOT)}: invalid JSON ({exc})")
+        return None
+    if not isinstance(value, dict):
+        fail(errors, f"{path.relative_to(ROOT)}: top-level JSON must be an object")
+        return None
+    return value
+
+
+def nonempty_string(value: object) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def count_items(value: object) -> int:
+    if isinstance(value, list):
+        return len(value)
+    if isinstance(value, dict):
+        return len(value)
+    return 0
+
+
+def pack_record(kind: str, directory: Path, errors: list[str]) -> dict | None:
+    extension = ".ffcpack" if kind == "cursor" else ".ffmpack"
+    files = sorted(directory.glob(f"*{extension}"))
+    if len(files) != 1:
+        fail(errors, f"{directory.relative_to(ROOT)}: expected exactly one {extension} file")
+        return None
+    pack_file = files[0]
+    if pack_file.stat().st_size > MAX_FILE_BYTES:
+        fail(errors, f"{pack_file.relative_to(ROOT)}: file exceeds 5 MiB")
+    data = load_json(pack_file, errors)
+    if data is None:
+        return None
+    version_key = "schema_version" if kind == "cursor" else "format_version"
+    version_value = data.get(version_key)
+    if isinstance(version_value, bool) or not isinstance(version_value, int):
+        fail(errors, f"{pack_file.relative_to(ROOT)}: {version_key} must be an integer")
+    for key in ("name", "version"):
+        if not nonempty_string(data.get(key)):
+            fail(errors, f"{pack_file.relative_to(ROOT)}: {key} must be a non-empty string")
+    meta_path = directory / "meta.json"
+    meta = load_json(meta_path, errors) if meta_path.exists() else {}
+    if meta is None:
+        meta = {}
+    previews = [name for name in PREVIEWS if (directory / name).is_file()]
+    digest = hashlib.sha256(pack_file.read_bytes()).hexdigest()
+    record = {
+        "type": kind,
+        "name": data.get("name", ""),
+        "version": data.get("version", ""),
+        "author": data.get("author", ""),
+        "directory": directory.relative_to(ROOT).as_posix(),
+        "file": pack_file.relative_to(ROOT).as_posix(),
+        "size_bytes": pack_file.stat().st_size,
+        "sha256": digest,
+        "previews": [f"{directory.relative_to(ROOT).as_posix()}/{name}" for name in previews],
+    }
+    if kind == "cursor":
+        record["item_count"] = count_items(data.get("cursors"))
+    else:
+        record["motion_count"] = count_items(data.get("motions"))
+        record["preset_count"] = count_items(data.get("presets"))
+    for key in ("description", "license", "homepage", "min_ffc_version", "download_url"):
+        value = meta.get(key, data.get(key))
+        if value not in (None, ""):
+            record[key] = value
+    return record
+
+
+def build_records() -> tuple[list[dict], list[str]]:
+    records: list[dict] = []
+    errors: list[str] = []
+    seen_names: dict[str, str] = {}
+    seen_dirs: dict[str, str] = {}
+    for kind, root_name in (("cursor", "cursor-packs"), ("motion", "motion-packs")):
+        root = ROOT / root_name
+        for directory in sorted(p for p in root.iterdir() if p.is_dir() and p.name != ".git"):
+            relative = directory.relative_to(ROOT).as_posix()
+            if directory.name in seen_dirs:
+                fail(errors, f"duplicate directory name: {directory.name} ({seen_dirs[directory.name]}, {relative})")
+            seen_dirs[directory.name] = relative
+            record = pack_record(kind, directory, errors)
+            if record is None:
+                continue
+            name_key = str(record["name"]).casefold()
+            if name_key in seen_names:
+                fail(errors, f"duplicate pack name: {record['name']} ({seen_names[name_key]}, {relative})")
+            seen_names[name_key] = relative
+            records.append(record)
+    records.sort(key=lambda item: (item["type"], str(item["name"]).casefold(), str(item["directory"])))
+    return records, errors
+
+
+def update_readme(records: list[dict]) -> str:
+    path = ROOT / "README.md"
+    original = path.read_text(encoding="utf-8") if path.exists() else ""
+    start = "<!-- PACKS_TABLE_START -->"
+    end = "<!-- PACKS_TABLE_END -->"
+    table = [start, "| 类型 | 名称 | 版本 | 作者 | 文件 | 预览 |", "| --- | --- | --- | --- | --- | --- |"]
+    for item in records:
+        previews = "、".join(f"[{Path(p).name}]({p})" for p in item["previews"]) or "—"
+        table.append(f"| {'光标' if item['type'] == 'cursor' else '动效'} | {item['name']} | {item['version']} | {item.get('author') or '—'} | [{Path(item['file']).name}]({item['file']}) | {previews} |")
+    table.append(end)
+    replacement = "\n".join(table)
+    if start in original and end in original:
+        before = original.split(start, 1)[0]
+        after = original.split(end, 1)[1]
+        return before + replacement + after
+    return original.rstrip() + "\n\n" + replacement + "\n"
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true", help="validate without writing generated files")
+    args = parser.parse_args()
+    records, errors = build_records()
+    if errors:
+        print("\n".join(f"ERROR: {error}" for error in errors), file=sys.stderr)
+        return 1
+    if args.check:
+        print(f"OK: validated {len(records)} pack(s)")
+        return 0
+    index = {"schema_version": 1, "generated_at": datetime.now(timezone.utc).isoformat(), "packs": records}
+    (ROOT / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (ROOT / "README.md").write_text(update_readme(records), encoding="utf-8")
+    print(f"Updated index.json and README.md with {len(records)} pack(s)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

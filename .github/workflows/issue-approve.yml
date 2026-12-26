@@ -1,0 +1,56 @@
+name: Apply approved issue submission
+on:
+  issues:
+    types: [labeled]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  apply:
+    if: github.event.label.name == 'approved' && (contains(github.event.issue.labels.*.name, 'submission') || startsWith(github.event.issue.title, '[Submission]'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Apply approved submission
+        id: apply
+        continue-on-error: true
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          printf '%s' "$ISSUE_BODY" > /tmp/issue-body.md
+          python scripts/process_issue.py --mode apply --body-file /tmp/issue-body.md --author "$AUTHOR" > /tmp/report.md
+          cat /tmp/report.md
+          grep -q '已写入' /tmp/report.md
+      - name: Commit and push
+        if: steps.apply.outcome == 'success'
+        env:
+          LOGIN: ${{ github.event.issue.user.login }}
+          USER_ID: ${{ github.event.issue.user.id }}
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add cursor-packs motion-packs index.json README.md
+          git commit -m "feat: add community pack from @$LOGIN" -m "Co-authored-by: $LOGIN <$USER_ID+$LOGIN@users.noreply.github.com>"
+          git push origin main
+      - name: Close issue on success
+        if: steps.apply.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body-file /tmp/report.md
+          gh issue close "$ISSUE_NUMBER" --comment '已收录到社区包索引。'
+      - name: Report failure and remove approval
+        if: steps.apply.outcome != 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body '入库失败，请查看 Actions 日志后修正附件或目录冲突。'
+          gh issue edit "$ISSUE_NUMBER" --remove-label approved
