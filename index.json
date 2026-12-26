@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T16:39:52.814381+00:00",
+  "generated_at": "2026-12-26T16:39:59.366370+00:00",
   "packs": [
     {
       "type": "cursor",
@@ -33,6 +33,23 @@
       ],
       "item_count": 2,
       "description": "紫色阶梯轮廓、金色星点和像素铅笔，等待时金色亮点沿阶梯环移动。含浅色/深色两版，各覆盖 30 种光标状态（17 标准 + 13 扩展），支持种子色。\n适配 Filide Fluctus Cursor 1.4.0 及以上版本。",
+      "license": "MIT"
+    },
+    {
+      "type": "cursor",
+      "name": "深海水母 · Jelly Drift",
+      "version": "1.0.0",
+      "author": "linnin233 · GPT",
+      "directory": "cursor-packs/linnin233-jelly-drift",
+      "file": "cursor-packs/linnin233-jelly-drift/jelly-drift.ffcpack",
+      "size_bytes": 161140,
+      "sha256": "93aac6c42dd2cbf7597e5fe84cfa056450e8878f11246bf43a1f09ac29ffb706",
+      "previews": [
+        "cursor-packs/linnin233-jelly-drift/preview-light.png",
+        "cursor-packs/linnin233-jelly-drift/preview-dark.png"
+      ],
+      "item_count": 2,
+      "description": "蓝色水滴、气泡和画笔，等待时蓝色光环围绕小水母转动。含浅色/深色两版，各覆盖 30 种光标状态（17 标准 + 13 扩展），支持种子色。\n适配 Filide Fluctus Cursor 1.4.0 及以上版本。",
       "license": "MIT"
     },
     {
