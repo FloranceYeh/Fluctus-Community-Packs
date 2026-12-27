@@ -14,6 +14,11 @@ Filide Fluctus Cursor 社区拓展包仓库，同时收录 .ffcpack 光标包与
 
 包的核心元数据直接来自 .ffcpack 或 .ffmpack 顶层 JSON。meta.json 可选，用于补充 description、license、homepage、min_ffc_version 和外链 download_url。
 
+## 开发说明
+
+- [光标包开发与使用指南（`.ffcpack`）](docs/cursor-pack-guide.md)
+- [动效包开发与使用指南（`.ffmpack`）](docs/motion-pack-guide.md)
+
 ## 生成光标预览图
 
 安装一次预览图依赖后，可从 `.ffcpack` 直接生成 PNG；每行最多 10 个光标，默认输出到包文件所在目录。脚本只生成包内实际存在的浅色/深色主题，并使用对应主题的背景板。可用 `--output-dir` 指定输出目录。
