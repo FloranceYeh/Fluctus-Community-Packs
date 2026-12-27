@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T01:49:26.512890+00:00",
+  "generated_at": "2026-12-27T01:56:41.030044+00:00",
   "packs": [
     {
       "type": "cursor",
@@ -137,6 +137,21 @@
       "description": "Filide Fluctus Cursor 官方补充动效包，包含 8 种额外弹性拖影与交互反馈动效。",
       "license": "GPL-3.0-only",
       "min_ffc_version": "1.5.0"
+    },
+    {
+      "type": "motion",
+      "name": "Fluctus Motion",
+      "version": "1.0.0",
+      "author": "Filide-Fluctus-Cursor",
+      "directory": "motion-packs/floranceyeh-fluctus-motion",
+      "file": "motion-packs/floranceyeh-fluctus-motion/fluctus-motion.ffmpack",
+      "size_bytes": 21818,
+      "sha256": "aad6f2f4746473154d48579aa4bf357ede81e6f0b34a9881d319118b27849c11",
+      "previews": [],
+      "motion_count": 16,
+      "preset_count": 13,
+      "description": "Filide Fluctus Cursor 官方内置动效包，包含基础动效，可作为开发模板使用。",
+      "license": "MIT"
     }
   ]
 }
