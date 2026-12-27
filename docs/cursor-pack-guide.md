@@ -164,7 +164,8 @@
 | `center` | `[f32, f32]?` | 可选。省略时自动取所有路径包围盒中心 |
 | `axis` | `[f32, f32]?` | 可选。非零向量会被自动归一化；省略时按三级规则解析：① 当 `|center - hotspot| > 1.5` 时取 `normalize(center - hotspot)`；② 热点与中心重合或接近时，对轮廓做中点均匀采样并执行 **2D PCA** 求主轴（自动识别斜向 `nwse-resize` / `nesw-resize` 与水平 `ew-resize` 等）；③ 接近各向同性（`λ1 <= 1.15 * λ2`）或几何退化时回退为垂直轴 `[0.0, 1.0]` |
 | `radial` | `bool?` | 可选。是否视为径向对称图形（如 `wait` 转圈时不做刚体倾斜） |
-| `shapes` | `PackShape[]` | 按绘制顺序排列的矢量图形数组 |
+| `shapes` | `PackShape[]` | 按绘制顺序排列的矢量图形数组（与 `bitmap` 互斥；存在 `bitmap` 时优先使用位图） |
+| `bitmap` | `PackBitmap?` | 可选。内联位图兼容字段（不支持矢量形变与种子色换色，仅静态直贴或播放 `.ani` 自带帧）：`{ "png_base64": string, "size"?: [f32, f32], "pixelated"?: bool, "frames"?: [{ "png_base64": string, "duration_ms": u32 }] }` |
 
 > **提示**：对于 `col-resize`、`row-resize` 等同时包含较长分隔线和双向箭头的复合图形，PCA 可能更偏向分隔线方向；如需强制对齐箭头方向，建议显式填写 `"axis": [1.0, 0.0]` 或 `"axis": [0.0, 1.0]`。
 
@@ -208,3 +209,15 @@ Start-Process -FilePath ".\target\release\Filide-Fluctus-Cursor.exe" -ArgumentLi
 ```
 
 该模式不安装 `WH_MOUSE_LL` 全局鼠标钩子，也不占用单实例锁或改动系统光标。采集完成后，将生成的 `CursorFingerprint { ... }` 字面量填入 `BUILTIN_FINGERPRINTS` 即可生效。
+
+## 8. 将现有 `.cur` / `.ani` 光标包转换为 `.ffcpack`
+
+社区仓库内置了零第三方依赖（纯 Python 3 标准库）的转换工具 **`scripts/convert_cur_to_ffcpack.py`**：
+
+```bash
+python3 scripts/convert_cur_to_ffcpack.py
+```
+
+- **交互式模式**：直接运行后会逐步引导填入输入路径（单个 `.cur`、单个 `.ani`，或含 `install.inf` 的文件夹）、光标包名称、版本号、作者、`min_ffc_version`、写入主题槽位（`both` / `light` / `dark`）、是否开启像素风（`pixelated`）以及输出路径。
+- **自动识别**：支持 UTF-8 / UTF-16 / GB18030 编码的 `install.inf`（兼容致美化等中文资源包）；支持内嵌 PNG 与 32/24/8/4/1 位 BMP DIB，以及 `.ani` 多帧与帧时长（`duration_ms`）。
+- **注意事项**：转换生成的是带 `bitmap` 字段的光标包，仅做静态直贴（或 `.ani` 原生帧播放），不兼容矢量形变、`PathMorph` 和种子色重着色。

@@ -19,6 +19,20 @@ Filide Fluctus Cursor 社区拓展包仓库，同时收录 .ffcpack 光标包与
 - [光标包开发与使用指南（`.ffcpack`）](docs/cursor-pack-guide.md)
 - [动效包开发与使用指南（`.ffmpack`）](docs/motion-pack-guide.md)
 
+## 将 `.cur` / `.ani` 转换为 `.ffcpack`
+
+内置纯 Python 3 标准库转换脚本（无需额外依赖），支持单个 `.cur`/`.ani` 文件或带 `install.inf` 的光标包文件夹：
+
+```powershell
+# 交互式模式（按提示填入名称、版本、作者、主题等）
+python scripts\convert_cur_to_ffcpack.py
+
+# 命令行模式
+python scripts\convert_cur_to_ffcpack.py -i .\my-cursors -o .\my-cursors.ffcpack --name "My Cursors" --author "You" --theme both
+```
+
+生成的包使用可选的 `bitmap` 内嵌字段：静态位图或 `.ani` 逐帧动画可按 `hotspot` 直接渲染，**不兼容**矢量拖拽、形变与主题色重着色。更多说明见 [光标包指南](docs/cursor-pack-guide.md)。
+
 ## 生成光标预览图
 
 安装一次预览图依赖后，可从 `.ffcpack` 直接生成 PNG；每行最多 10 个光标，默认输出到包文件所在目录。脚本只生成包内实际存在的浅色/深色主题，并使用对应主题的背景板。可用 `--output-dir` 指定输出目录。
