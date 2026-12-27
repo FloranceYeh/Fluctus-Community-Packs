@@ -4,7 +4,7 @@ Filide Fluctus Cursor 社区拓展包仓库，同时收录 .ffcpack 光标包与
 
 ## 提交 Issue 投稿
 
-[**点击提交拓展包 Issue**](../../issues/new?template=submit-pack.yml) 无需 Fork 或克隆仓库。请把一个 .ffcpack 或 .ffmpack 与预览图放进 zip 后拖入表单。Bot 会先做只读预检，维护者确认预览图和协议后再入库。
+[**点击提交拓展包 Issue**](../../issues/new?template=submit-pack.yml) 无需 Fork 或克隆仓库。请把一个 .ffcpack 或 .ffmpack 放进 zip 后拖入表单；预览图可选，光标包未附图时会在批准入库时按包内现有主题自动生成。已提交的预览图会优先保留。Bot 会先做只读预检，维护者确认预览图和协议后再入库。
 
 ## PR 备用入口
 
@@ -13,6 +13,15 @@ Filide Fluctus Cursor 社区拓展包仓库，同时收录 .ffcpack 光标包与
 ## 包格式
 
 包的核心元数据直接来自 .ffcpack 或 .ffmpack 顶层 JSON。meta.json 可选，用于补充 description、license、homepage、min_ffc_version 和外链 download_url。
+
+## 生成光标预览图
+
+安装一次预览图依赖后，可从 `.ffcpack` 直接生成 PNG；每行最多 10 个光标，默认输出到包文件所在目录。脚本只生成包内实际存在的浅色/深色主题，并使用对应主题的背景板。可用 `--output-dir` 指定输出目录。
+
+```powershell
+python -m pip install -r requirements-preview.txt
+python scripts\render_cursor_preview.py .\cursor-packs\floranceyeh-filide-cursor\filide-cursor.ffcpack
+```
 
 <!-- PACKS_TABLE_START -->
 | 类型 | 名称 | 版本 | 作者 | 文件 | 预览 |

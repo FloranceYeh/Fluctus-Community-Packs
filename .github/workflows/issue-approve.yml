@@ -16,6 +16,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
+      - name: Install preview renderer
+        run: python -m pip install -r requirements-preview.txt
       - name: Apply approved submission
         id: apply
         continue-on-error: true

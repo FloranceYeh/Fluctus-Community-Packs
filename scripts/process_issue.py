@@ -121,7 +121,14 @@ def slug(value: str) -> str:
     return cleaned[:60] or "submission"
 
 
-def report(data: dict | None, kind: str, errors: list[str], preview_count: int) -> str:
+def report(
+    data: dict | None,
+    kind: str,
+    errors: list[str],
+    preview_count: int,
+    auto_generate_preview: bool = False,
+    generated_preview_count: int = 0,
+) -> str:
     lines = ["## Fluctus Community Packs 预检结果", ""]
     if errors:
         lines += ["❌ **预检未通过**", ""] + [f"- {error}" for error in errors]
@@ -132,8 +139,43 @@ def report(data: dict | None, kind: str, errors: list[str], preview_count: int) 
             count = sum(len(theme) if isinstance(theme, dict) else 0 for theme in value.values())
         else:
             count = len(value) if isinstance(value, (list, dict)) else 0
-        lines += ["✅ **预检通过 ✓**", "", f"- 类型：{'光标包' if kind == 'cursor' else '动效包'}", f"- 包名：{data.get('name', '')}", f"- 版本：{data.get('version', '')}", f"- 作者：{data.get('author') or '未填写'}", f"- 数量：{count}", f"- 预览图：{preview_count} 张"]
+        if generated_preview_count:
+            preview_summary = f"自动生成 {generated_preview_count} 张"
+        elif auto_generate_preview:
+            preview_summary = "未提供，批准入库时将自动生成"
+        else:
+            preview_summary = f"{preview_count} 张"
+        lines += [
+            "✅ **预检通过 ✓**",
+            "",
+            f"- 类型：{'光标包' if kind == 'cursor' else '动效包'}",
+            f"- 包名：{data.get('name', '')}",
+            f"- 版本：{data.get('version', '')}",
+            f"- 作者：{data.get('author') or '未填写'}",
+            f"- 数量：{count}",
+            f"- 预览图：{preview_summary}",
+        ]
     return "\n".join(lines)
+
+
+def generate_previews(pack: Path, output_dir: Path) -> list[Path]:
+    renderer = ROOT / "scripts" / "render_cursor_preview.py"
+    completed = subprocess.run(
+        [sys.executable, str(renderer), str(pack), "--output-dir", str(output_dir)],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    if completed.returncode:
+        detail = completed.stderr.strip() or completed.stdout.strip()
+        raise ValueError(f"automatic preview generation failed: {detail}")
+    previews = sorted(output_dir.glob("preview-*.png"))
+    if not previews:
+        raise ValueError("automatic preview generation produced no preview images")
+    return previews
+
 
 def process(mode: str, issue_body: str, author: str, license_value: str = "", description: str = "") -> str:
     urls = urls_from_issue(issue_body)
@@ -158,7 +200,23 @@ def process(mode: str, issue_body: str, author: str, license_value: str = "", de
             preview_files = [path for path in files if path.suffix.lower() in PREVIEW_EXTENSIONS]
             if not preview_files and preview_urls:
                 preview_files.extend(download(url, work) for url in preview_urls)
-            result = report(data, kind, errors, len(preview_files))
+            auto_generate_preview = (
+                kind == "cursor" and not preview_files and not errors and data is not None
+            )
+            generated_preview_count = 0
+            if mode == "apply" and auto_generate_preview:
+                generated_dir = work / "generated-previews"
+                generated_dir.mkdir()
+                preview_files = generate_previews(pack, generated_dir)
+                generated_preview_count = len(preview_files)
+            result = report(
+                data,
+                kind,
+                errors,
+                len(preview_files),
+                auto_generate_preview,
+                generated_preview_count,
+            )
             if mode == "apply" and not errors and data is not None:
                 directory = ROOT / ("cursor-packs" if kind == "cursor" else "motion-packs") / (slug(author) + "-" + slug(str(data["name"])))
                 if directory.exists():
