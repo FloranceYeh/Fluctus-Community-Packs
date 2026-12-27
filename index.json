@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T03:22:19.854207+00:00",
+  "generated_at": "2026-12-27T03:29:26.467231+00:00",
   "packs": [
     {
       "type": "cursor",
@@ -19,6 +19,23 @@
       "description": "Filide Fluctus Cursor 内置的 FIlide Cursor 光标包，包含浅色与深色主题的 30 种圆角几何光标，共 60 个矢量 SVG。\n适配 Filide Fluctus Cursor 1.0.0 及以上版本。",
       "license": "GPL-3.0-only",
       "min_ffc_version": "1.0.0"
+    },
+    {
+      "type": "cursor",
+      "name": "FIlide Cursor (Bitmap)",
+      "version": "1.0.1",
+      "author": "FloranceYeh",
+      "directory": "cursor-packs/floranceyeh-filide-cursor-bitmap",
+      "file": "cursor-packs/floranceyeh-filide-cursor-bitmap/filide-cursor-bitmap.ffcpack",
+      "size_bytes": 236285,
+      "sha256": "30eaa0167107df1bb3bded595713d84c91a3bf8c7e4e0420f0654db09bb9d179",
+      "previews": [
+        "cursor-packs/floranceyeh-filide-cursor-bitmap/preview-light.png",
+        "cursor-packs/floranceyeh-filide-cursor-bitmap/preview-dark.png"
+      ],
+      "item_count": 2,
+      "description": "Filide Cursor 的 bitmap 版本，用于测试 Fluctus 的位图导入与应用功能，不兼容矢量形变、PathMorph 和种子色重着色。",
+      "license": "GPL-3.0-or-later"
     },
     {
       "type": "cursor",

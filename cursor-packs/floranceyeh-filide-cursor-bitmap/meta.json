@@ -1,0 +1,4 @@
+{
+  "license": "GPL-3.0-or-later",
+  "description": "Filide Cursor 的 bitmap 版本，用于测试 Fluctus 的位图导入与应用功能，不兼容矢量形变、PathMorph 和种子色重着色。"
+}
