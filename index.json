@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T02:18:24.516867+00:00",
+  "generated_at": "2026-12-27T02:30:07.159099+00:00",
   "packs": [
     {
       "type": "cursor",
@@ -134,6 +134,16 @@
       "previews": [],
       "motion_count": 8,
       "preset_count": 0,
+      "motion_names": [
+        "高速收拢",
+        "彗星拖尾",
+        "折扇展开",
+        "弹指轻拨",
+        "硬币翻面",
+        "针尖锁定",
+        "钟摆回荡",
+        "信标脉动"
+      ],
       "description": "Filide Fluctus Cursor 官方补充动效包，包含 8 种额外弹性拖影与交互反馈动效。",
       "license": "MIT",
       "min_ffc_version": "1.5.0"
@@ -150,6 +160,24 @@
       "previews": [],
       "motion_count": 16,
       "preset_count": 13,
+      "motion_names": [
+        "锚定拖拽",
+        "弹性弯折",
+        "轻盈倾侧",
+        "转向跟随",
+        "轮廓变形",
+        "轴向展缩",
+        "垂直展缩",
+        "缩放弹跳",
+        "轴向按压",
+        "中心收缩",
+        "侧翼内收",
+        "轻旋点按",
+        "滚轮旋转",
+        "放大聚焦",
+        "双击轻弹",
+        "长按蓄力"
+      ],
       "description": "Filide Fluctus Cursor 官方内置动效包，包含基础动效，可作为开发模板使用。",
       "license": "MIT"
     }

@@ -138,8 +138,17 @@ def pack_record(kind: str, directory: Path, errors: list[str]) -> dict | None:
     if kind == "cursor":
         record["item_count"] = count_items(data.get("cursors"))
     else:
-        record["motion_count"] = count_items(data.get("motions"))
+        motions = data.get("motions")
+        record["motion_count"] = count_items(motions)
         record["preset_count"] = count_items(data.get("presets"))
+        if isinstance(motions, list):
+            names = [
+                str(m.get("name") or m.get("id")).strip()
+                for m in motions
+                if isinstance(m, dict) and (m.get("name") or m.get("id"))
+            ]
+            if names:
+                record["motion_names"] = names
     for key in ("description", "license", "homepage", "min_ffc_version", "download_url"):
         value = meta.get(key, data.get(key))
         if value not in (None, ""):
