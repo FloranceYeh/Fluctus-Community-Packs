@@ -24,6 +24,6 @@ Filide Fluctus Cursor 社区拓展包仓库，同时收录 .ffcpack 光标包与
 | 光标 | 蜜桃猫爪 · Peach Paws | 1.0.0 | linnin233 · GPT | [peach-paws.ffcpack](cursor-packs/linnin233-peach-paws/peach-paws.ffcpack) | [preview-light.png](cursor-packs/linnin233-peach-paws/preview-light.png)、[preview-dark.png](cursor-packs/linnin233-peach-paws/preview-dark.png) |
 | 光标 | 赤焰引擎 · Redline | 1.0.0 | linnin233 · GPT | [redline.ffcpack](cursor-packs/linnin233-redline/redline.ffcpack) | [preview-light.png](cursor-packs/linnin233-redline/preview-light.png)、[preview-dark.png](cursor-packs/linnin233-redline/preview-dark.png) |
 | 光标 | 青柠新芽 · Lime Sprout | 1.0.0 | linnin233 · GPT | [lime-sprout.ffcpack](cursor-packs/linnin233-lime-sprout/lime-sprout.ffcpack) | [preview-light.png](cursor-packs/linnin233-lime-sprout/preview-light.png)、[preview-dark.png](cursor-packs/linnin233-lime-sprout/preview-dark.png) |
-| 动效 | Fluctus Extra | 1.1.0 | — | [fluctus-extra.ffmpack](motion-packs/floranceyeh-fluctus-extra/fluctus-extra.ffmpack) | — |
+| 动效 | Fluctus Extra | 1.1.0 | Filide-Fluctus-Cursor | [fluctus-extra.ffmpack](motion-packs/floranceyeh-fluctus-extra/fluctus-extra.ffmpack) | — |
 <!-- PACKS_TABLE_END -->
 
