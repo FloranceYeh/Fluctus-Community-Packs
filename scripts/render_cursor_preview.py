@@ -130,6 +130,47 @@ def render_shape(shape: Any, colors: dict[str, str]) -> str:
     return f"<path {' '.join(attributes)}/>"
 
 
+def render_bitmap(bitmap: Any, canvas_size: float, name: str) -> str:
+    if not isinstance(bitmap, dict):
+        raise ValueError(f"cursor {name!r} bitmap must be an object")
+    b64 = ""
+    frames = bitmap.get("frames")
+    if isinstance(frames, list) and frames:
+        first = frames[0]
+        if isinstance(first, dict) and isinstance(first.get("png_base64"), str):
+            b64 = first["png_base64"]
+    if not b64 and isinstance(bitmap.get("png_base64"), str):
+        b64 = bitmap["png_base64"]
+    b64 = "".join(b64.split())
+    if not b64:
+        raise ValueError(f"cursor {name!r} bitmap must contain png_base64 or frames")
+
+    raw_size = bitmap.get("size")
+    if raw_size is None:
+        bw, bh = float(canvas_size), float(canvas_size)
+    elif (
+        isinstance(raw_size, list)
+        and len(raw_size) == 2
+        and all(not isinstance(v, bool) and isinstance(v, (int, float)) and math.isfinite(v) and v > 0 for v in raw_size)
+    ):
+        bw, bh = float(raw_size[0]), float(raw_size[1])
+    else:
+        raise ValueError(f"cursor {name!r} bitmap size must be two positive numbers")
+
+    ix = (canvas_size - bw) / 2.0
+    iy = (canvas_size - bh) / 2.0
+    attrs = [
+        f'x="{number(ix)}"',
+        f'y="{number(iy)}"',
+        f'width="{number(bw)}"',
+        f'height="{number(bh)}"',
+        f'href="data:image/png;base64,{html.escape(b64, quote=True)}"',
+    ]
+    if bitmap.get("pixelated"):
+        attrs.append('image-rendering="pixelated"')
+    return f"<image {' '.join(attrs)}/>"
+
+
 def make_svg(pack: dict[str, Any], theme: str) -> str:
     themes = pack.get("cursors")
     if not isinstance(themes, dict) or not isinstance(themes.get(theme), dict):
@@ -146,7 +187,8 @@ def make_svg(pack: dict[str, Any], theme: str) -> str:
     ):
         raise ValueError("canvas_size must be a positive number")
 
-    colors = palette_colors(pack.get("palette"))
+    has_vector = any(isinstance(c, dict) and c.get("bitmap") is None for _, c in cursors)
+    colors = palette_colors(pack.get("palette")) if (pack.get("palette") is not None or has_vector) else {}
     rows = (len(cursors) + COLUMNS - 1) // COLUMNS
     width = PADDING * 2 + COLUMNS * CELL_SIZE
     height = PADDING * 2 + rows * CELL_SIZE
@@ -158,13 +200,20 @@ def make_svg(pack: dict[str, Any], theme: str) -> str:
         f'<rect x="4" y="4" width="{width - 8}" height="{height - 8}" rx="12" fill="{panel_background}"/>',
     ]
     for index, (name, cursor) in enumerate(cursors):
-        if not isinstance(cursor, dict) or not isinstance(cursor.get("shapes"), list):
-            raise ValueError(f"cursor {name!r} must contain a shapes array")
+        if not isinstance(cursor, dict):
+            raise ValueError(f"cursor {name!r} must be an object")
+        bitmap = cursor.get("bitmap")
+        shapes = cursor.get("shapes")
+        if bitmap is None and not isinstance(shapes, list):
+            raise ValueError(f"cursor {name!r} must contain a bitmap object or shapes array")
         column, row = index % COLUMNS, index // COLUMNS
         x = PADDING + column * CELL_SIZE + (CELL_SIZE - ICON_SIZE) / 2
         y = PADDING + row * CELL_SIZE + (CELL_SIZE - ICON_SIZE) / 2
         parts.append(f'<g transform="translate({x:g} {y:g}) scale({scale:g})">')
-        parts.extend(render_shape(shape, colors) for shape in cursor["shapes"])
+        if bitmap is not None:
+            parts.append(render_bitmap(bitmap, float(canvas_size), name))
+        else:
+            parts.extend(render_shape(shape, colors) for shape in shapes)
         parts.append("</g>")
     parts.append("</svg>")
     return "".join(parts)
