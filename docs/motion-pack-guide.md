@@ -25,7 +25,7 @@
    - 由用户配置（`motion_bindings` 与 `motion_param_overrides`）或动效包 `presets` 决定哪个事件槽位使用哪条 `motion`、播放时长 `duration_ms` 以及参数覆盖映射 `params`。
    - 缺失的 `key` 自动回退到 `ParamSchema.default`，未知或过期 `key` 自动忽略。
 3. **`MotionPack`（顶层文档）**
-   - 包含 `format_version`、`name`、可选 `version`（默认 `"1.0.0"`）、可选 `author`、`motions` 与可选 `presets`。
+   - 包含 `format_version`、`name`、可选 `version`（默认 `"1.0.0"`）、可选 `author`、可选 `min_ffc_version`（本地导入低于该版本时仅警告不拦截）、`motions` 与可选 `presets`。
 
 ## 3. 内置事件大类（`MotionEventKind`）
 
@@ -90,7 +90,7 @@
 
 路径最多保留 128 个采样点，超出悬浮窗口的部分在边缘渐隐。暂停、让出系统光标、切换动效后会重置播放状态。当前引擎兼容原有格式 1 的动效包。包含新通道的包需要使用支持这些通道的程序版本。
 
-以下示例可作为 `motions` 的一项，完整参数和开关写法见 [Fluctus Extra](../assets/packs/fluctus-extra.ffmpack)。导入后在「移动动画」选择「彗星拖尾」，在「光标预览」框内按住左键快速拖动即可测试。
+以下示例可作为 `motions` 的一项，完整参数和开关写法见 [Fluctus Extra](motion-packs\floranceyeh-fluctus-extra\fluctus-extra.ffmpack)。导入后在「移动动画」选择「彗星拖尾」，在「光标预览」框内按住左键快速拖动即可测试。
 
 ```json
 {
