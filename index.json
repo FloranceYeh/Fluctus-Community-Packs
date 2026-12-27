@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T02:10:11.972147+00:00",
+  "generated_at": "2026-12-27T02:18:24.516867+00:00",
   "packs": [
     {
       "type": "cursor",
@@ -135,7 +135,7 @@
       "motion_count": 8,
       "preset_count": 0,
       "description": "Filide Fluctus Cursor 官方补充动效包，包含 8 种额外弹性拖影与交互反馈动效。",
-      "license": "GPL-3.0-only",
+      "license": "MIT",
       "min_ffc_version": "1.5.0"
     },
     {
