@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T00:45:48.184422+00:00",
+  "generated_at": "2026-12-27T01:49:26.512890+00:00",
   "packs": [
     {
       "type": "cursor",
@@ -12,7 +12,8 @@
       "size_bytes": 279590,
       "sha256": "75bd40717c5a597efc4480f6010950bb72c0c7cd7ce99d6e040a61b1d73cd39c",
       "previews": [
-        "cursor-packs/floranceyeh-filide-cursor/preview-light.png"
+        "cursor-packs/floranceyeh-filide-cursor/preview-light.png",
+        "cursor-packs/floranceyeh-filide-cursor/preview-dark.png"
       ],
       "item_count": 2,
       "description": "Filide Fluctus Cursor 内置的 FIlide Cursor 光标包，包含浅色与深色主题的 30 种圆角几何光标，共 60 个矢量 SVG。\n适配 Filide Fluctus Cursor 1.0.0 及以上版本。",
