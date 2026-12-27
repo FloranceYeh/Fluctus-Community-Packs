@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+from build_index import normalize_license
 import re
 import shutil
 import subprocess
@@ -167,6 +168,9 @@ def process(mode: str, issue_body: str, author: str, license_value: str = "", de
                 for preview in preview_files:
                     shutil.copy2(preview, directory / (preview.name if preview.name.startswith("preview") else "preview" + preview.suffix.lower()))
                 license_value = license_value or issue_field(issue_body, "开源或分发协议")
+                license_value, lic_warn = normalize_license(license_value)
+                if lic_warn:
+                    result += "\n- ⚠️ " + lic_warn
                 description = description or issue_field(issue_body, "简介与适配版本")
                 meta = {key: value for key, value in (("license", license_value), ("description", description)) if value and key not in data}
                 if meta:

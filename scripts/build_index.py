@@ -46,6 +46,59 @@ def count_items(value: object) -> int:
     return 0
 
 
+SPDX_ALLOWLIST = {
+    "MIT",
+    "GPL-3.0-only",
+    "GPL-3.0-or-later",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "MPL-2.0",
+    "Unlicense",
+    "CC0-1.0",
+    "CC-BY-4.0",
+    "CC-BY-SA-4.0",
+    "CC-BY-NC-4.0",
+    "CC-BY-NC-SA-4.0",
+}
+
+SPDX_ALIASES = {
+    "mit": "MIT",
+    "gplv3": "GPL-3.0-only",
+    "gpl-3.0": "GPL-3.0-only",
+    "gpl 3.0": "GPL-3.0-only",
+    "gpl-3.0-only": "GPL-3.0-only",
+    "gpl-3.0-or-later": "GPL-3.0-or-later",
+    "gplv3+": "GPL-3.0-or-later",
+    "apache 2.0": "Apache-2.0",
+    "apache-2.0": "Apache-2.0",
+    "apache2": "Apache-2.0",
+    "cc0": "CC0-1.0",
+    "cc0 1.0": "CC0-1.0",
+    "cc0-1.0": "CC0-1.0",
+    "cc by 4.0": "CC-BY-4.0",
+    "cc-by-4.0": "CC-BY-4.0",
+    "cc by-sa 4.0": "CC-BY-SA-4.0",
+    "cc-by-sa-4.0": "CC-BY-SA-4.0",
+    "cc by-nc 4.0": "CC-BY-NC-4.0",
+    "cc-by-nc-4.0": "CC-BY-NC-4.0",
+    "cc by-nc-sa 4.0": "CC-BY-NC-SA-4.0",
+    "cc-by-nc-sa-4.0": "CC-BY-NC-SA-4.0",
+}
+
+
+def normalize_license(raw: str) -> tuple[str, str | None]:
+    """Normalize common license aliases to SPDX IDs and return an optional warning."""
+    cleaned = " ".join(str(raw).strip().split())
+    if not cleaned:
+        return "", None
+    canonical = SPDX_ALIASES.get(cleaned.lower(), cleaned)
+    if canonical in SPDX_ALLOWLIST:
+        return canonical, None
+    return canonical, f"非白名单 SPDX 协议标识：{canonical}（请确认是否为标准 SPDX ID）"
+
+
 def pack_record(kind: str, directory: Path, errors: list[str]) -> dict | None:
     extension = ".ffcpack" if kind == "cursor" else ".ffmpack"
     files = sorted(directory.glob(f"*{extension}"))
@@ -90,6 +143,10 @@ def pack_record(kind: str, directory: Path, errors: list[str]) -> dict | None:
     for key in ("description", "license", "homepage", "min_ffc_version", "download_url"):
         value = meta.get(key, data.get(key))
         if value not in (None, ""):
+            if key == "license":
+                value, warn = normalize_license(str(value))
+                if warn:
+                    print(f"[warn] {directory.relative_to(ROOT).as_posix()}: {warn}", file=sys.stderr)
             record[key] = value
     return record
 
