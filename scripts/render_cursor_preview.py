@@ -170,6 +170,35 @@ def make_svg(pack: dict[str, Any], theme: str) -> str:
     return "".join(parts)
 
 
+MAX_PREVIEW_EDGE = 1024
+
+
+def optimize_png(path: Path, max_edge: int = MAX_PREVIEW_EDGE) -> None:
+    """Proportionally cap the longest edge to `max_edge` and compress the PNG if Pillow is installed."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return
+    with Image.open(path) as im:
+        has_alpha = im.mode == "RGBA" and im.getchannel("A").getextrema()[0] < 255
+        if not has_alpha and im.mode != "RGB":
+            im = im.convert("RGB")
+        w, h = im.size
+        if max(w, h) > max_edge:
+            scale = max_edge / max(w, h)
+            im = im.resize(
+                (max(1, round(w * scale)), max(1, round(h * scale))),
+                Image.Resampling.LANCZOS,
+            )
+        if not has_alpha:
+            im = im.quantize(
+                colors=256,
+                method=Image.Quantize.FASTOCTREE,
+                dither=Image.Dither.NONE,
+            )
+        im.save(path, format="PNG", optimize=True, compress_level=9)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Generate PNG previews for each available cursor theme."
@@ -206,6 +235,7 @@ def main() -> int:
             svg = make_svg(pack, theme)
             output = output_dir / f"preview-{theme}.png"
             cairosvg.svg2png(bytestring=svg.encode("utf-8"), write_to=str(output))
+            optimize_png(output)
             print(f"Created {output} ({COLUMNS} cursors per row)")
     except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
