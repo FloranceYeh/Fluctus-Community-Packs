@@ -18,6 +18,7 @@ Filide Fluctus Cursor 社区拓展包仓库，同时收录 .ffcpack 光标包与
 
 - [光标包开发与使用指南（`.ffcpack`）](docs/cursor-pack-guide.md)
 - [动效包开发与使用指南（`.ffmpack`）](docs/motion-pack-guide.md)
+- [给 AI Agent 的光标包与动效包开发指南](docs/ai-agent-pack-guide.md)
 
 ## 将 `.cur` / `.ani` 转换为 `.ffcpack`
 
