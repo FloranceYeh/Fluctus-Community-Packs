@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T14:22:22.662745+00:00",
+  "generated_at": "2026-12-28T16:08:26.142908+00:00",
   "packs": [
     {
       "type": "cursor",
@@ -44,6 +44,28 @@
       "supports_path_invert": false,
       "description": "Filide Cursor 的 bitmap 版本，用于测试 Fluctus 的位图导入与应用功能，不兼容矢量形变、PathMorph 和种子色重着色。",
       "license": "GPL-3.0-or-later"
+    },
+    {
+      "type": "cursor",
+      "name": "Filide Halo",
+      "version": "1.0.0",
+      "author": "FloranceYeh",
+      "directory": "cursor-packs/floranceyeh-filide-halo",
+      "file": "cursor-packs/floranceyeh-filide-halo/filide-halo.ffcpack",
+      "size_bytes": 299834,
+      "sha256": "3f17a9ac0614080d6e52cb313e44e47c52fab04d9b524e4953db41f4a1f85e3e",
+      "previews": [
+        "cursor-packs/floranceyeh-filide-halo/preview-light.png",
+        "cursor-packs/floranceyeh-filide-halo/preview-dark.png"
+      ],
+      "item_count": 2,
+      "light_count": 30,
+      "dark_count": 30,
+      "supports_seed": true,
+      "supports_path_invert": false,
+      "description": "Filide Cursor 同系列圆润几何矢量光标包。",
+      "license": "GPL-3.0-or-later",
+      "min_ffc_version": "1.0.0"
     },
     {
       "type": "cursor",
