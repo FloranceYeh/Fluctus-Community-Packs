@@ -1,5 +1,5 @@
 {
   "license": "GPL-3.0-only",
-  "description": "Filide Fluctus Cursor 内置的 FIlide Cursor 光标包，包含浅色与深色主题的 30 种圆角几何光标，共 60 个矢量 SVG。\n适配 Filide Fluctus Cursor 1.0.0 及以上版本。",
+  "description": "Filide Fluctus Cursor 内置的 Filide Cursor 光标包，包含浅色与深色主题的 30 种圆角几何光标，共 60 个矢量 SVG，支持路径级反色。\n适配 Filide Fluctus Cursor 1.0.0 及以上版本。",
   "min_ffc_version": "1.0.0"
 }

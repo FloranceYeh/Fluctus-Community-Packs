@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T14:13:23.722082+00:00",
+  "generated_at": "2026-12-28T14:22:03.023915+00:00",
   "packs": [
     {
       "type": "cursor",
-      "name": "FIlide Cursor",
+      "name": "Filide Cursor",
       "version": "1.0.0",
       "author": "FloranceYeh",
       "directory": "cursor-packs/floranceyeh-filide-cursor",
       "file": "cursor-packs/floranceyeh-filide-cursor/filide-cursor.ffcpack",
-      "size_bytes": 279590,
-      "sha256": "75bd40717c5a597efc4480f6010950bb72c0c7cd7ce99d6e040a61b1d73cd39c",
+      "size_bytes": 268023,
+      "sha256": "c0d474e4b7d0bc15c13e8ae02912eaa61c42a3213d1d0f4eb2f8314dfbc427c6",
       "previews": [
         "cursor-packs/floranceyeh-filide-cursor/preview-light.png",
         "cursor-packs/floranceyeh-filide-cursor/preview-dark.png"
@@ -19,8 +19,8 @@
       "light_count": 30,
       "dark_count": 30,
       "supports_seed": true,
-      "supports_path_invert": false,
-      "description": "Filide Fluctus Cursor 内置的 FIlide Cursor 光标包，包含浅色与深色主题的 30 种圆角几何光标，共 60 个矢量 SVG。\n适配 Filide Fluctus Cursor 1.0.0 及以上版本。",
+      "supports_path_invert": true,
+      "description": "Filide Fluctus Cursor 内置的 Filide Cursor 光标包，包含浅色与深色主题的 30 种圆角几何光标，共 60 个矢量 SVG，支持路径级反色。\n适配 Filide Fluctus Cursor 1.0.0 及以上版本。",
       "license": "GPL-3.0-only",
       "min_ffc_version": "1.0.0"
     },
@@ -225,8 +225,8 @@
       "author": "Filide-Fluctus-Cursor",
       "directory": "motion-packs/floranceyeh-fluctus-motion",
       "file": "motion-packs/floranceyeh-fluctus-motion/fluctus-motion.ffmpack",
-      "size_bytes": 21818,
-      "sha256": "aad6f2f4746473154d48579aa4bf357ede81e6f0b34a9881d319118b27849c11",
+      "size_bytes": 20807,
+      "sha256": "0661e1987463976e43300229e957e5eac2d64c5865fb3c8b61a76f98b873cb64",
       "previews": [],
       "motion_count": 16,
       "preset_count": 13,

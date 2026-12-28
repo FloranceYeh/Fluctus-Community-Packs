@@ -50,7 +50,7 @@ python scripts\render_cursor_preview.py .\cursor-packs\floranceyeh-filide-cursor
 <!-- PACKS_TABLE_START -->
 | 类型 | 名称 | 版本 | 作者 | 文件 | 预览 |
 | --- | --- | --- | --- | --- | --- |
-| 光标 | FIlide Cursor | 1.0.0 | FloranceYeh | [filide-cursor.ffcpack](cursor-packs/floranceyeh-filide-cursor/filide-cursor.ffcpack) | [preview-light.png](cursor-packs/floranceyeh-filide-cursor/preview-light.png)、[preview-dark.png](cursor-packs/floranceyeh-filide-cursor/preview-dark.png) |
+| 光标 | Filide Cursor | 1.0.0 | FloranceYeh | [filide-cursor.ffcpack](cursor-packs/floranceyeh-filide-cursor/filide-cursor.ffcpack) | [preview-light.png](cursor-packs/floranceyeh-filide-cursor/preview-light.png)、[preview-dark.png](cursor-packs/floranceyeh-filide-cursor/preview-dark.png) |
 | 光标 | FIlide Cursor (Bitmap) | 1.0.1 | FloranceYeh | [filide-cursor-bitmap.ffcpack](cursor-packs/floranceyeh-filide-cursor-bitmap/filide-cursor-bitmap.ffcpack) | [preview-light.png](cursor-packs/floranceyeh-filide-cursor-bitmap/preview-light.png)、[preview-dark.png](cursor-packs/floranceyeh-filide-cursor-bitmap/preview-dark.png) |
 | 光标 | 奶蛙 · 放空中 | 1.0.0 | GPT | [naiwa.ffcpack](cursor-packs/linnin233-submission/naiwa.ffcpack) | [preview-light.png](cursor-packs/linnin233-submission/preview-light.png)、[preview-dark.png](cursor-packs/linnin233-submission/preview-dark.png) |
 | 光标 | 星夜像素 · Star Byte | 1.0.0 | linnin233 · GPT | [star-byte.ffcpack](cursor-packs/linnin233-star-byte/star-byte.ffcpack) | [preview-light.png](cursor-packs/linnin233-star-byte/preview-light.png)、[preview-dark.png](cursor-packs/linnin233-star-byte/preview-dark.png) |
