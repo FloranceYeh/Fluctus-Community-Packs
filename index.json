@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T05:41:27.536044+00:00",
+  "generated_at": "2026-12-28T14:07:43.234837+00:00",
   "packs": [
     {
       "type": "cursor",
@@ -16,6 +16,10 @@
         "cursor-packs/floranceyeh-filide-cursor/preview-dark.png"
       ],
       "item_count": 2,
+      "light_count": 30,
+      "dark_count": 30,
+      "supports_seed": true,
+      "supports_path_invert": false,
       "description": "Filide Fluctus Cursor 内置的 FIlide Cursor 光标包，包含浅色与深色主题的 30 种圆角几何光标，共 60 个矢量 SVG。\n适配 Filide Fluctus Cursor 1.0.0 及以上版本。",
       "license": "GPL-3.0-only",
       "min_ffc_version": "1.0.0"
@@ -34,6 +38,10 @@
         "cursor-packs/floranceyeh-filide-cursor-bitmap/preview-dark.png"
       ],
       "item_count": 2,
+      "light_count": 17,
+      "dark_count": 17,
+      "supports_seed": false,
+      "supports_path_invert": false,
       "description": "Filide Cursor 的 bitmap 版本，用于测试 Fluctus 的位图导入与应用功能，不兼容矢量形变、PathMorph 和种子色重着色。",
       "license": "GPL-3.0-or-later"
     },
@@ -51,6 +59,10 @@
         "cursor-packs/linnin233-submission/preview-dark.png"
       ],
       "item_count": 2,
+      "light_count": 30,
+      "dark_count": 30,
+      "supports_seed": false,
+      "supports_path_invert": false,
       "description": "以奶蛙为灵感设计的趣味动态光标主题，保留了呆萌的眼神、圆滚滚的白肚皮和标志性的摆烂坐姿。\n\n浅色版采用奶油黄配色，深色版采用薄荷绿配色，等待时带有环绕奶蛙旋转的动态光环。\n\n包含浅色和深色两版，各覆盖 30 种光标状态（17 种标准状态 + 13 种扩展状态），共 60 个原生矢量光标，采用固定配色。\n\n版本 1.0.0，适用于支持原生 .ffcpack 格式的 Filide Fluctus Cursor。",
       "license": "MIT"
     },
@@ -68,6 +80,10 @@
         "cursor-packs/linnin233-star-byte/preview-dark.png"
       ],
       "item_count": 2,
+      "light_count": 30,
+      "dark_count": 30,
+      "supports_seed": true,
+      "supports_path_invert": false,
       "description": "紫色阶梯轮廓、金色星点和像素铅笔，等待时金色亮点沿阶梯环移动。含浅色/深色两版，各覆盖 30 种光标状态（17 标准 + 13 扩展），支持种子色。\n适配 Filide Fluctus Cursor 1.4.0 及以上版本。",
       "license": "MIT"
     },
@@ -85,6 +101,10 @@
         "cursor-packs/linnin233-prism-wing/preview-dark.png"
       ],
       "item_count": 2,
+      "light_count": 30,
+      "dark_count": 30,
+      "supports_seed": true,
+      "supports_path_invert": false,
       "description": "薄荷青折面、分离式尾翼和钢笔尖，等待时青色光带沿八边形扫过。含浅色/深色两版，各覆盖 30 种光标状态（17 标准 + 13 扩展），支持种子色。\n适配 Filide Fluctus Cursor 1.4.0 及以上版本。",
       "license": "MIT"
     },
@@ -102,6 +122,10 @@
         "cursor-packs/linnin233-jelly-drift/preview-dark.png"
       ],
       "item_count": 2,
+      "light_count": 30,
+      "dark_count": 30,
+      "supports_seed": true,
+      "supports_path_invert": false,
       "description": "蓝色水滴、气泡和画笔，等待时蓝色光环围绕小水母转动。含浅色/深色两版，各覆盖 30 种光标状态（17 标准 + 13 扩展），支持种子色。\n适配 Filide Fluctus Cursor 1.4.0 及以上版本。",
       "license": "MIT"
     },
@@ -119,6 +143,10 @@
         "cursor-packs/linnin233-peach-paws/preview-dark.png"
       ],
       "item_count": 2,
+      "light_count": 30,
+      "dark_count": 30,
+      "supports_seed": true,
+      "supports_path_invert": false,
       "description": "奶油色圆角、粉色肉垫和爱心，等待时粉色光环绕着猫脸转动。含浅色/深色两版，各覆盖 30 种光标状态（17 标准 + 13 扩展），支持种子色。\n适配 Filide Fluctus Cursor 1.4.0 及以上版本。",
       "license": "MIT"
     },
@@ -136,6 +164,10 @@
         "cursor-packs/linnin233-redline/preview-dark.png"
       ],
       "item_count": 2,
+      "light_count": 30,
+      "dark_count": 30,
+      "supports_seed": true,
+      "supports_path_invert": false,
       "description": "红黑箭头、赛车条纹和尾焰，等待时金红光带沿转速表扫过。含浅色/深色两版，各覆盖 30 种光标状态（17 标准 + 13 扩展），支持种子色。\n适配 Filide Fluctus Cursor 1.4.0 及以上版本。",
       "license": "MIT"
     },
@@ -153,6 +185,10 @@
         "cursor-packs/linnin233-lime-sprout/preview-dark.png"
       ],
       "item_count": 2,
+      "light_count": 30,
+      "dark_count": 30,
+      "supports_seed": true,
+      "supports_path_invert": false,
       "description": "叶脉箭头、双叶手套和羽毛笔，等待时绿光围绕一株小芽转动。含浅色/深色两版，各覆盖 30 种光标状态（17 标准 + 13 扩展），支持种子色。\n适配 Filide Fluctus Cursor 1.4.0 及以上版本。",
       "license": "MIT"
     },

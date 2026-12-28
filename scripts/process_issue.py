@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
-from build_index import normalize_license
+from build_index import cursor_capabilities, normalize_license
 import re
 import shutil
 import subprocess
@@ -152,9 +152,26 @@ def report(
             f"- 包名：{data.get('name', '')}",
             f"- 版本：{data.get('version', '')}",
             f"- 作者：{data.get('author') or '未填写'}",
-            f"- 数量：{count}",
-            f"- 预览图：{preview_summary}",
         ]
+        if kind == "cursor":
+            caps = cursor_capabilities(data)
+            parts = []
+            if caps["light_count"]:
+                parts.append(f"亮色 {caps['light_count']}")
+            if caps["dark_count"]:
+                parts.append(f"暗色 {caps['dark_count']}")
+            if not parts:
+                parts.append("亮色 0")
+            capabilities = ["支持种子色"] if caps["supports_seed"] else ["固定配色"]
+            if caps["supports_path_invert"]:
+                capabilities.append("支持反色")
+            lines += [
+                f"- 光标数量：{' + '.join(parts)}",
+                f"- 能力：{' · '.join(capabilities)}",
+            ]
+        else:
+            lines.append(f"- 数量：{count}")
+        lines.append(f"- 预览图：{preview_summary}")
     return "\n".join(lines)
 
 

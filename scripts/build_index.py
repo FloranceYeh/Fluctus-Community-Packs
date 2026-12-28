@@ -46,6 +46,57 @@ def count_items(value: object) -> int:
     return 0
 
 
+DYNAMIC_TOKEN_MODES = {"primary_tone", "secondary_tone", "neutral_tone", "role"}
+
+
+def cursor_capabilities(data: dict) -> dict:
+    """Return light/dark cursor counts and capabilities derived from pack content."""
+    themes = data.get("cursors")
+    themes = themes if isinstance(themes, dict) else {}
+    palette = data.get("palette")
+    palette = palette if isinstance(palette, dict) else {}
+    tokens = palette.get("tokens")
+    tokens = tokens if isinstance(tokens, dict) else {}
+
+    dynamic_tokens = {
+        name
+        for name, token in tokens.items()
+        if isinstance(token, dict) and token.get("mode") in DYNAMIC_TOKEN_MODES
+    }
+
+    supports_path_invert = False
+    supports_seed = palette.get("supports_seed") is True and bool(dynamic_tokens)
+    for theme in themes.values():
+        if not isinstance(theme, dict):
+            continue
+        for cursor in theme.values():
+            if not isinstance(cursor, dict):
+                continue
+            shapes = cursor.get("shapes")
+            if not isinstance(shapes, list):
+                continue
+            for shape in shapes:
+                if not isinstance(shape, dict):
+                    continue
+                invert = shape.get("invert")
+                if isinstance(invert, str) and invert.strip().lower() not in ("", "none"):
+                    supports_path_invert = True
+                if shape.get("recolorable") is False:
+                    continue
+                if any(
+                    isinstance(shape.get(key), str) and shape.get(key) in dynamic_tokens
+                    for key in ("fill", "stroke")
+                ):
+                    supports_seed = True
+
+    return {
+        "light_count": count_items(themes.get("light")),
+        "dark_count": count_items(themes.get("dark")),
+        "supports_seed": supports_seed,
+        "supports_path_invert": supports_path_invert,
+    }
+
+
 SPDX_ALLOWLIST = {
     "MIT",
     "GPL-3.0-only",
@@ -137,6 +188,7 @@ def pack_record(kind: str, directory: Path, errors: list[str]) -> dict | None:
     }
     if kind == "cursor":
         record["item_count"] = count_items(data.get("cursors"))
+        record.update(cursor_capabilities(data))
     else:
         motions = data.get("motions")
         record["motion_count"] = count_items(motions)

@@ -1,0 +1,4 @@
+# Pack files are hashed byte-for-byte by index.json / sha256 verification.
+# Disable EOL conversion so Windows checkouts stay identical to repository blobs.
+*.ffcpack -text
+*.ffmpack -text
