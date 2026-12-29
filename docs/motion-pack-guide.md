@@ -1,6 +1,6 @@
 # 动效包开发与使用指南（`.ffmpack`）
 
-`format_version: 1` 将**动效定义**与**事件绑定 / 时长 / 用户参数覆盖**彻底解耦，并与 `.ffcpack`（静态光标形状包）正交：所有形变均基于 `CursorRig` 局部坐标系（`hotspot` / `center` / `axis` / `perp_axis`），因此同一套动效包可适用于任意光标包。
+`format_version: 1` / `2` 将**动效定义**与**事件绑定 / 时长 / 用户参数覆盖**彻底解耦（`2` 新增声明式波形 `wave`、参数分组 `group` 与动效内 `presets`，并完全向下兼容 `1`），并与 `.ffcpack`（静态光标形状包）正交：所有形变均基于 `CursorRig` 局部坐标系（`hotspot` / `center` / `axis` / `perp_axis`），因此同一套动效包可适用于任意光标包。
 
 ## 1. 存放位置、导入与多包叠层
 
@@ -21,7 +21,7 @@
 
 1. **`MotionDef`（动效资产）**
    - 仅描述归一化时间 `u ∈ [0.0, 1.0]` 下的形变逻辑，不强绑定具体按键或固定时长。
-   - 通过 `applies_to` 声明适用的事件大类（`move`、`switch`、`click`、`scroll`、`finder`），GUI 下拉菜单与标签盒按该字段自动过滤候选列表。
+   - 通过 `applies_to` 声明适用的事件大类（`move`、`switch`、`click`、`double_click`、`long_press`、`scroll`、`finder`、`context`），GUI 下拉菜单与标签盒按该字段自动过滤候选列表。
    - 可选 `operator` 字段指定引擎内置算子（如 `anchored_drag`、`elastic_bend`、`glide_tilt`、`follow_heading`、`path_morph`、`wing_tuck`、`scroll_spinner`、`magnify_focus`）。
    - 通过 `params` 声明可调参数（`float`、`bool`、`enum`、`curve`），GUI 按 `ParamSchema` 自动在独立行渲染滑条、开关、下拉框与曲线选择器。
 2. **`EventBinding`（事件绑定）**
@@ -36,9 +36,12 @@
 | --- | --- | --- |
 | `move` | 移动动画 | 移动过程中的拖拽、弯折、倾侧、转向等 |
 | `switch` | 光标切换 | `transition.duration_ms` 控制形变（60–500 ms）。`center_mode` 三选一：`hotspot` 固定热点；`synchronized` 在形变期间用平滑插值同步移动视觉中心；`after-morph` 先在原中心完成形变，再用 `hotspot_return_ms` 归位（0–450 ms，默认 80 ms，0 表示立即归位）。旧配置 `morph_by_center` 的 `false`、`true` 分别映射为 `hotspot`、`after-morph`。 |
-| `click` | 事件动画 → 左/中/右键点击 | 按键按下/回弹动效 |
+| `click` | 事件动画 → 左/中/右键点击 | 按键按下/回弹动效（唯一允许 `ripple_opacity` / `particle_opacity` 的事件类型） |
+| `double_click` | 事件动画 → 双击 | 双击触发动效（命中时取消同键正在播放的单击和长按） |
+| `long_press` | 事件动画 → 长按 | 长按蓄力/保持动效 |
 | `scroll` | 事件动画 → 滚轮动画 | 滚轮滚动驱动的旋转或摆动 |
 | `finder` | 事件动画 → 寻针动画 | 晃动鼠标触发的放大聚焦等动效（触发灵敏度由 `sensitivity` 控制） |
+| `context` | 事件动画 → 状态动画 | 上下文状态循环动效，按 `busy` → `text-selecting` → `dragging` → `hover-link` → `idle` 优先级匹配；可通过浮点参数 `period_ms`（默认 `1200`，范围 `100..=60000`）控制周期 |
 
 ## 4. 参数类型（`ParamSchema`）与 `enabled_when` 依赖
 
@@ -49,7 +52,9 @@
 | `enum` | `key`, `label`, `default`, `options` | `options` 为 `{ value, label }[]`，`default` 必须位于选项内 |
 | `curve` | `key`, `label`, `default` | 复用引擎 `MotionCurve` 枚举与曲线选择器 |
 
-每个参数均可声明可选的 **`enabled_when: string[]`** 字段用于控制可用状态：
+每个参数均可声明可选的 **`group: string`**（GUI 按分组渲染小标题）和 **`enabled_when: string[]`** 字段；每条 `MotionDef` 也可声明可选 **`presets: [{ name, values }]`** 用于一键应用推荐参数（GUI 在参数区底部提供统一的 `chip_button` 预设与单动效「恢复默认」按钮；`values` 中的键必须已在 `params` 中声明）：
+
+`enabled_when` 控制可用状态：
 - 列表内多项为 **AND**（全部满足才启用）语义。
 - 以 `"!"` 开头的项表示逻辑**取反**（例如 `"!unlimited"` 表示 `unlimited == false` 时启用）。
 - 校验规则：条件名不能为空、不能引用自身、且必须指向同一条 `MotionDef.params` 中已声明的 `bool` 参数。
@@ -69,6 +74,16 @@
 - `opacity`：不透明度乘数
 - `dot_morph`：主轮廓向以热点为圆心的圆点插值，取值 0–1。圆点使用种子色和对比描边。多个槽位同时变形时取进度最大的一路及其半径。轮廓变形（`PathMorph`）期间交叉淡入淡出保持底层不透明以避免描边闪烁，并保留光标包的反色掩码（`invert`）。
 - `trail_opacity`：移动路径拖尾的不透明度，取值 0–1。拖尾可与任意移动形变组合，按历史坐标绘制，宽度和透明度随时间衰减。
+- `stroke_scale`：描边粗细倍率，按槽相乘并限制在 `[0, 8]`。
+- `hue_shift_deg`：色相偏移（角度），按槽相加（位图光标保留原图颜色）。
+- `ripple_opacity` / `particle_opacity`：点击涟漪与粒子特效不透明度，取值 `0..=1`，**仅允许在 `applies_to` 含 `click` 的声明式动效中使用**。
+
+#### 物理输入映射（`input` / `range`）与声明式波形（`wave`，v2）
+
+每条轨道可选择以下两种驱动方式之一（或与原有关键帧配合使用）：
+
+- **物理输入映射**：`input` 与递增区间 `range: [min, max]` 成对出现。引擎把区间归一化到 `[0, 1]` 并截断端点，再按 `keys` 与 `interpolation` 采样。`input` 支持 `speed`（逻辑像素/秒）、`acceleration`（速度向量差的模 / 秒）、`angular_velocity`（最短有符号转角，顺时针为正，度/秒）。
+- **声明式波形轨（`format_version: 2`）**：设置可选 `wave: { kind, base, amplitude, frequency, phase, decay }`（存在 `wave` 时可省略 `keys`）。`kind` 支持 `sine`、`triangle`、`damped_sine`、`pulse`；要求所有数值有限，且 `frequency >= 0`、`decay >= 0`。
 
 每条轨道支持可选 `amount`（引用 `float` 参数控制幅度）和 `when`（引用 `bool` 参数控制启用条件）。
 

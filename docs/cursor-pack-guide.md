@@ -174,8 +174,18 @@
 | `radial` | `bool?` | 可选。是否视为径向对称图形（如 `wait` 转圈时不做刚体倾斜） |
 | `shapes` | `PackShape[]` | 按绘制顺序排列的矢量图形数组（与 `bitmap` 互斥；存在 `bitmap` 时优先使用位图） |
 | `bitmap` | `PackBitmap?` | 可选。内联位图兼容字段（不支持矢量形变、种子色换色与路径级反色，仅静态直贴或播放 `.ani` 自带帧）：`{ "png_base64": string, "size"?: [f32, f32], "pixelated"?: bool, "frames"?: [{ "png_base64": string, "duration_ms": u32 }] }` |
+| `rig_anchors` | `RigAnchor[]?` | 可选。最多 8 个分层骨骼局部跟随锚点，用于在移动惯性下给指定 `shapes` 附加独立阻尼的二次跟随位移 |
 
 > **提示**：对于 `col-resize`、`row-resize` 等同时包含较长分隔线和双向箭头的复合图形，PCA 可能更偏向分隔线方向；如需强制对齐箭头方向，建议显式填写 `"axis": [1.0, 0.0]` 或 `"axis": [0.0, 1.0]`。
+
+#### 分层骨骼局部跟随（`rig_anchors`）
+
+在矢量光标上声明可选的 `rig_anchors`（最多 8 项），即可实现类似主箭头刚性响应、装饰部件滞后跟随的二级动效：
+
+- `position`（画布单位）、正数 `radius` 与 `max_offset`（`0..=24`）定义作用范围与最大偏移量；影响权重随距离平滑衰减，热点处的附加位移恒为零。
+- `shapes` 填写受影响的形状下标（从 `0` 开始）。
+- 可选 `parent` 仅允许引用排在前面的锚点下标，子锚点自动继承父锚点位移。
+- `response_speed` 范围 `1..=38`，`damping` 范围 `0.28..=1.2`。
 
 ### `PackShape` 字段
 

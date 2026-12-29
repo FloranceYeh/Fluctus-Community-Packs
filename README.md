@@ -22,6 +22,14 @@
 * `supports_seed` / `supports_path_invert`：光标包能力标签（显示为 `支持种子色`、`支持反色`；都不支持且 `supports_seed: false` 时显示 `固定配色`）。
 * `min_ffc_version`：版本兼容时不再显示最低版本提示，仅在当前客户端版本低于要求时提示。
 
+主程序 `v2.2.1+` 的社区市场卡片同时支持展示以下动效包能力字段（由 `scripts/build_index.py` 自动从 `.ffmpack` 推导）：
+
+* `events`：去重后的事件覆盖列表（如 `move`、`switch`、`click`、`double_click`、`long_press`、`scroll`、`finder`、`context`），显示为 `覆盖：移动/切换/点击/…`。
+* `uses_declarative_waves`：是否使用 `.ffmpack` v2 声明式波形（显示为 `声明式波形`）。
+* `uses_physical_inputs`：是否使用物理输入映射（显示为 `物理输入`）。
+* `uses_effects`：是否使用拖尾 / 涟漪 / 粒子特效通道（显示为 `特效通道`）。
+* `uses_operators`：是否使用内置算子（显示为 `内置算子`）。
+
 ## 开发说明
 
 * [光标包开发与使用指南（.ffcpack）](docs/cursor-pack-guide.md)
