@@ -1,0 +1,4 @@
+{
+  "license": "MIT",
+  "description": "闭眼笑的 DeepSeek 娘抱着胡萝卜，搭配蓝紫色指针。忙碌和后台运行时，蓝橙双色光环围着她旋转。\n\n版本 1.3.0，浅色和深色各 30 种光标状态，固定配色。适用于支持 .ffcpack 内嵌位图及逐帧动画的 Filide Fluctus Cursor。"
+}

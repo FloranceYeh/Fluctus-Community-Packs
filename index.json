@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T12:55:34.162361+00:00",
+  "generated_at": "2026-12-29T12:56:16.877779+00:00",
   "packs": [
     {
       "type": "cursor",
@@ -85,6 +85,27 @@
       "supports_seed": false,
       "supports_path_invert": false,
       "description": "华夏风韵·洛水天依，天依像素鼠标指针Filide Fluctus Cursor 适配包。覆盖 30 种光标状态（17 种标准 + 13 种扩展）。不支持种子色换色。详见https://github.com/Gong-Yie/FFC-LuoTianyi\n![预览](https://raw.githubusercontent.com/Gong-Yie/FFC-LuoTianyi/main/preview-light-dark.png)",
+      "license": "MIT"
+    },
+    {
+      "type": "cursor",
+      "name": "大肥鱼 · DeepSeek 娘",
+      "version": "1.3.0",
+      "author": "linnin233",
+      "directory": "cursor-packs/linnin233-deepseek",
+      "file": "cursor-packs/linnin233-deepseek/deepseek.ffcpack",
+      "size_bytes": 4201125,
+      "sha256": "1190fd79cae92d1f7f8d85072bacc4d094c65683a479e6547b5ea07f5930b6e8",
+      "previews": [
+        "cursor-packs/linnin233-deepseek/preview-light.png",
+        "cursor-packs/linnin233-deepseek/preview-dark.png"
+      ],
+      "item_count": 2,
+      "light_count": 30,
+      "dark_count": 30,
+      "supports_seed": false,
+      "supports_path_invert": false,
+      "description": "闭眼笑的 DeepSeek 娘抱着胡萝卜，搭配蓝紫色指针。忙碌和后台运行时，蓝橙双色光环围着她旋转。\n\n版本 1.3.0，浅色和深色各 30 种光标状态，固定配色。适用于支持 .ffcpack 内嵌位图及逐帧动画的 Filide Fluctus Cursor。",
       "license": "MIT"
     },
     {
