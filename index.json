@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T12:56:35.813996+00:00",
+  "generated_at": "2026-12-29T13:18:24.080884+00:00",
   "packs": [
     {
       "type": "cursor",
@@ -9,8 +9,8 @@
       "author": "FloranceYeh",
       "directory": "cursor-packs/floranceyeh-filide-cursor",
       "file": "cursor-packs/floranceyeh-filide-cursor/filide-cursor.ffcpack",
-      "size_bytes": 268023,
-      "sha256": "c0d474e4b7d0bc15c13e8ae02912eaa61c42a3213d1d0f4eb2f8314dfbc427c6",
+      "size_bytes": 281146,
+      "sha256": "b765876ce858a895a24269dc897dadfa0518371d08895146b99a607c841ce044",
       "previews": [
         "cursor-packs/floranceyeh-filide-cursor/preview-light.png",
         "cursor-packs/floranceyeh-filide-cursor/preview-dark.png"
@@ -309,6 +309,19 @@
       "previews": [],
       "motion_count": 8,
       "preset_count": 0,
+      "events": [
+        "move",
+        "switch",
+        "click",
+        "double_click",
+        "long_press",
+        "scroll",
+        "finder"
+      ],
+      "uses_physical_inputs": false,
+      "uses_declarative_waves": false,
+      "uses_effects": true,
+      "uses_operators": false,
       "motion_names": [
         "高速收拢",
         "彗星拖尾",
@@ -330,12 +343,30 @@
       "author": "Filide-Fluctus-Cursor",
       "directory": "motion-packs/floranceyeh-fluctus-motion",
       "file": "motion-packs/floranceyeh-fluctus-motion/fluctus-motion.ffmpack",
-      "size_bytes": 20807,
-      "sha256": "0661e1987463976e43300229e957e5eac2d64c5865fb3c8b61a76f98b873cb64",
+      "size_bytes": 24263,
+      "sha256": "0163bc3a29d39f73ff35a453744d2894610a86bed12a69034cfd244e3b2f79b7",
       "previews": [],
-      "motion_count": 16,
+      "motion_count": 20,
       "preset_count": 13,
+      "events": [
+        "move",
+        "click",
+        "context",
+        "switch",
+        "scroll",
+        "finder",
+        "double_click",
+        "long_press"
+      ],
+      "uses_physical_inputs": true,
+      "uses_declarative_waves": false,
+      "uses_effects": true,
+      "uses_operators": true,
       "motion_names": [
+        "动感墨迹",
+        "微光涟漪",
+        "轻柔呼吸",
+        "描边脉冲",
         "锚定拖拽",
         "弹性弯折",
         "轻盈倾侧",

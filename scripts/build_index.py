@@ -150,6 +150,46 @@ def normalize_license(raw: str) -> tuple[str, str | None]:
     return canonical, f"非白名单 SPDX 协议标识：{canonical}（请确认是否为标准 SPDX ID）"
 
 
+EFFECT_CHANNELS = {"trail_opacity", "ripple_opacity", "particle_opacity"}
+
+
+def motion_capabilities(data: dict) -> dict:
+    events: list[str] = []
+    uses_physical_inputs = False
+    uses_declarative_waves = False
+    uses_effects = False
+    uses_operators = False
+    motions = data.get("motions")
+    if isinstance(motions, list):
+        for motion in motions:
+            if not isinstance(motion, dict):
+                continue
+            applies = motion.get("applies_to")
+            if isinstance(applies, list):
+                for ev in applies:
+                    if isinstance(ev, str) and ev and ev not in events:
+                        events.append(ev)
+            if motion.get("operator") is not None:
+                uses_operators = True
+            channels = motion.get("channels")
+            if isinstance(channels, dict):
+                for ch_name, track in channels.items():
+                    if ch_name in EFFECT_CHANNELS:
+                        uses_effects = True
+                    if isinstance(track, dict):
+                        if track.get("input") is not None:
+                            uses_physical_inputs = True
+                        if track.get("wave") is not None:
+                            uses_declarative_waves = True
+    return {
+        "events": events,
+        "uses_physical_inputs": uses_physical_inputs,
+        "uses_declarative_waves": uses_declarative_waves,
+        "uses_effects": uses_effects,
+        "uses_operators": uses_operators,
+    }
+
+
 def pack_record(kind: str, directory: Path, errors: list[str]) -> dict | None:
     extension = ".ffcpack" if kind == "cursor" else ".ffmpack"
     files = sorted(directory.glob(f"*{extension}"))
@@ -193,6 +233,7 @@ def pack_record(kind: str, directory: Path, errors: list[str]) -> dict | None:
         motions = data.get("motions")
         record["motion_count"] = count_items(motions)
         record["preset_count"] = count_items(data.get("presets"))
+        record.update(motion_capabilities(data))
         if isinstance(motions, list):
             names = [
                 str(m.get("name") or m.get("id")).strip()
