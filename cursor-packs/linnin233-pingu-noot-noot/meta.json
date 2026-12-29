@@ -1,0 +1,4 @@
+{
+  "license": "MIT",
+  "description": "挥手的 Pingu 配上冰蓝色箭头，保留橙嘴、白肚皮和小脚丫。忙碌和后台运行时，蓝橙双色光环围着它旋转。\n\n版本 1.2.0，浅色和深色各 30 种光标状态，固定配色。适用于支持 .ffcpack 内嵌位图及逐帧动画的 Filide Fluctus Cursor。"
+}

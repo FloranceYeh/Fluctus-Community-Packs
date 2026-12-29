@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T12:56:25.905677+00:00",
+  "generated_at": "2026-12-29T12:56:35.813996+00:00",
   "packs": [
     {
       "type": "cursor",
@@ -66,6 +66,27 @@
       "description": "Filide Cursor 同系列圆润几何矢量光标包。",
       "license": "GPL-3.0-or-later",
       "min_ffc_version": "1.0.0"
+    },
+    {
+      "type": "cursor",
+      "name": "Pingu · Noot Noot",
+      "version": "1.2.0",
+      "author": "linnin233",
+      "directory": "cursor-packs/linnin233-pingu-noot-noot",
+      "file": "cursor-packs/linnin233-pingu-noot-noot/pingu.ffcpack",
+      "size_bytes": 3722195,
+      "sha256": "e479b513681b7cd920cfbfb2c461df7f0c7eee407ba5f05f52a44e1e1e4735fb",
+      "previews": [
+        "cursor-packs/linnin233-pingu-noot-noot/preview-light.png",
+        "cursor-packs/linnin233-pingu-noot-noot/preview-dark.png"
+      ],
+      "item_count": 2,
+      "light_count": 30,
+      "dark_count": 30,
+      "supports_seed": false,
+      "supports_path_invert": false,
+      "description": "挥手的 Pingu 配上冰蓝色箭头，保留橙嘴、白肚皮和小脚丫。忙碌和后台运行时，蓝橙双色光环围着它旋转。\n\n版本 1.2.0，浅色和深色各 30 种光标状态，固定配色。适用于支持 .ffcpack 内嵌位图及逐帧动画的 Filide Fluctus Cursor。",
+      "license": "MIT"
     },
     {
       "type": "cursor",
