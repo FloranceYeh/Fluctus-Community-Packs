@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T12:56:16.877779+00:00",
+  "generated_at": "2026-12-29T12:56:25.905677+00:00",
   "packs": [
     {
       "type": "cursor",
@@ -190,6 +190,27 @@
       "supports_seed": true,
       "supports_path_invert": false,
       "description": "蓝色水滴、气泡和画笔，等待时蓝色光环围绕小水母转动。含浅色/深色两版，各覆盖 30 种光标状态（17 标准 + 13 扩展），支持种子色。\n适配 Filide Fluctus Cursor 1.4.0 及以上版本。",
+      "license": "MIT"
+    },
+    {
+      "type": "cursor",
+      "name": "肥嘟嘟 · Awoo",
+      "version": "1.1.0",
+      "author": "linnin233",
+      "directory": "cursor-packs/linnin233-awoo",
+      "file": "cursor-packs/linnin233-awoo/awoo.ffcpack",
+      "size_bytes": 3691986,
+      "sha256": "660000e3e5a62c7a435691604cb96788c2db5a5e02b17465ed34feaeb5172015",
+      "previews": [
+        "cursor-packs/linnin233-awoo/preview-light.png",
+        "cursor-packs/linnin233-awoo/preview-dark.png"
+      ],
+      "item_count": 2,
+      "light_count": 30,
+      "dark_count": 30,
+      "supports_seed": false,
+      "supports_path_invert": false,
+      "description": "奶黄色的肥嘟嘟平时歪着头，指向链接时会张嘴嗷叫，等待时会在两种表情间切换。仅有表情动画，不含音效。\n\n版本 1.1.0，浅色和深色各 30 种光标状态，固定配色。适用于支持 .ffcpack 内嵌位图及逐帧动画的 Filide Fluctus Cursor。",
       "license": "MIT"
     },
     {
