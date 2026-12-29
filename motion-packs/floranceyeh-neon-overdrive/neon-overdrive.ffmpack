@@ -1,0 +1,983 @@
+{
+  "format_version": 2,
+  "id": "neon-overdrive",
+  "name": "霓虹过载 Neon Overdrive",
+  "version": "1.0.0",
+  "author": "Filide-Fluctus-Cursor",
+  "description": "极限花活展示包：拉满 .ffmpack v2 声明式波形、物理输入映射、色相狂飙、描边暴涨、彗星拖尾、涟漪与粒子特效，专为炫技和压测而生。",
+  "license": "MIT",
+  "motions": [
+    {
+      "id": "warp-comet",
+      "name": "曲率彗星",
+      "description": "速度拉长拖尾，加速度引爆彩虹色相与粗描边，角速度甩出夸张扭转与尾羽波浪。",
+      "applies_to": [
+        "move"
+      ],
+      "pivot": "hotspot",
+      "params": [
+        {
+          "key": "stretch_gain",
+          "label": "拉伸倍率",
+          "group": "物理响应",
+          "type": "float",
+          "default": 1.4,
+          "min": 0.2,
+          "max": 3.0,
+          "step": 0.1,
+          "unit": "×"
+        },
+        {
+          "key": "trail_boost",
+          "label": "拖尾强度",
+          "group": "视觉特效",
+          "type": "float",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 2.0,
+          "step": 0.05,
+          "unit": "×"
+        },
+        {
+          "key": "hue_storm",
+          "label": "色相风暴",
+          "group": "视觉特效",
+          "type": "float",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 2.0,
+          "step": 0.1,
+          "unit": "×"
+        }
+      ],
+      "presets": [
+        {
+          "name": "克制炫技",
+          "values": {
+            "stretch_gain": 0.7,
+            "trail_boost": 0.55,
+            "hue_storm": 0.4
+          }
+        },
+        {
+          "name": "霓虹拉满",
+          "values": {
+            "stretch_gain": 1.6,
+            "trail_boost": 1.0,
+            "hue_storm": 1.2
+          }
+        },
+        {
+          "name": "完全癫狂",
+          "values": {
+            "stretch_gain": 2.8,
+            "trail_boost": 2.0,
+            "hue_storm": 2.0
+          }
+        }
+      ],
+      "channels": {
+        "scale_along": {
+          "input": "speed",
+          "range": [
+            0.0,
+            1400.0
+          ],
+          "keys": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.4,
+              1.35
+            ],
+            [
+              1.0,
+              2.2
+            ]
+          ],
+          "interpolation": "smoothstep",
+          "amount_param": "stretch_gain"
+        },
+        "scale_across": {
+          "input": "speed",
+          "range": [
+            0.0,
+            1400.0
+          ],
+          "keys": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.5,
+              0.72
+            ],
+            [
+              1.0,
+              0.48
+            ]
+          ],
+          "interpolation": "smoothstep",
+          "amount_param": "stretch_gain"
+        },
+        "trail_opacity": {
+          "input": "speed",
+          "range": [
+            60.0,
+            900.0
+          ],
+          "keys": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.25,
+              0.55
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "interpolation": "smoothstep",
+          "amount_param": "trail_boost"
+        },
+        "hue_shift_deg": {
+          "input": "acceleration",
+          "range": [
+            0.0,
+            8000.0
+          ],
+          "keys": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.4,
+              120.0
+            ],
+            [
+              1.0,
+              360.0
+            ]
+          ],
+          "interpolation": "linear",
+          "amount_param": "hue_storm"
+        },
+        "stroke_scale": {
+          "input": "acceleration",
+          "range": [
+            0.0,
+            8000.0
+          ],
+          "keys": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.5,
+              1.8
+            ],
+            [
+              1.0,
+              3.2
+            ]
+          ],
+          "interpolation": "smoothstep"
+        },
+        "twist_deg": {
+          "input": "angular_velocity",
+          "range": [
+            -720.0,
+            720.0
+          ],
+          "keys": [
+            [
+              0.0,
+              -32.0
+            ],
+            [
+              0.5,
+              0.0
+            ],
+            [
+              1.0,
+              32.0
+            ]
+          ],
+          "interpolation": "smoothstep"
+        },
+        "bend_tail": {
+          "input": "angular_velocity",
+          "range": [
+            -720.0,
+            720.0
+          ],
+          "keys": [
+            [
+              0.0,
+              -0.85
+            ],
+            [
+              0.5,
+              0.0
+            ],
+            [
+              1.0,
+              0.85
+            ]
+          ],
+          "interpolation": "smoothstep"
+        },
+        "wave_amplitude": {
+          "input": "speed",
+          "range": [
+            120.0,
+            1400.0
+          ],
+          "keys": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.6,
+              0.32
+            ],
+            [
+              1.0,
+              0.72
+            ]
+          ],
+          "interpolation": "smoothstep"
+        },
+        "wave_frequency": {
+          "input": "speed",
+          "range": [
+            0.0,
+            1400.0
+          ],
+          "keys": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              1.0,
+              6.0
+            ]
+          ],
+          "interpolation": "linear"
+        }
+      }
+    },
+    {
+      "id": "gyro-shatter",
+      "name": "陀螺裂变",
+      "description": "移动时叠加脉冲、三角波与高频尾羽抖动，视觉冲击极强。",
+      "applies_to": [
+        "move"
+      ],
+      "pivot": "hotspot",
+      "channels": {
+        "trail_opacity": {
+          "input": "speed",
+          "range": [
+            40.0,
+            700.0
+          ],
+          "keys": [
+            [
+              0.0,
+              0.1
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "interpolation": "smoothstep"
+        },
+        "shear": {
+          "wave": {
+            "kind": "triangle",
+            "base": 0.0,
+            "amplitude": 0.55,
+            "frequency": 4.0,
+            "phase": 0.0,
+            "decay": 0.0
+          }
+        },
+        "hue_shift_deg": {
+          "wave": {
+            "kind": "sine",
+            "base": 180.0,
+            "amplitude": 180.0,
+            "frequency": 2.0,
+            "phase": 0.0,
+            "decay": 0.0
+          }
+        },
+        "stroke_scale": {
+          "wave": {
+            "kind": "pulse",
+            "base": 1.0,
+            "amplitude": 1.8,
+            "frequency": 3.0,
+            "phase": 0.0,
+            "decay": 0.0
+          }
+        },
+        "wave_amplitude": {
+          "keys": [
+            [
+              0.0,
+              0.45
+            ],
+            [
+              1.0,
+              0.45
+            ]
+          ]
+        },
+        "wave_frequency": {
+          "keys": [
+            [
+              0.0,
+              5.0
+            ],
+            [
+              1.0,
+              5.0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "portal-collapse",
+      "name": "虫洞坍缩",
+      "description": "光标切换时绕视觉中心极速旋转一周，并伴随阻尼弹性爆缩与彩虹闪变。",
+      "applies_to": [
+        "switch"
+      ],
+      "pivot": "visual-center",
+      "channels": {
+        "rotate_deg": {
+          "keys": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.55,
+              290.0
+            ],
+            [
+              1.0,
+              360.0
+            ]
+          ],
+          "interpolation": "smoothstep"
+        },
+        "scale_uniform": {
+          "wave": {
+            "kind": "damped_sine",
+            "base": 1.0,
+            "amplitude": 0.72,
+            "frequency": 3.5,
+            "phase": 0.0,
+            "decay": 2.6
+          }
+        },
+        "hue_shift_deg": {
+          "keys": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.5,
+              240.0
+            ],
+            [
+              1.0,
+              360.0
+            ]
+          ],
+          "interpolation": "linear"
+        },
+        "stroke_scale": {
+          "keys": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.3,
+              3.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "interpolation": "smoothstep"
+        },
+        "twist_deg": {
+          "wave": {
+            "kind": "damped_sine",
+            "base": 0.0,
+            "amplitude": 36.0,
+            "frequency": 4.0,
+            "phase": 0.25,
+            "decay": 3.2
+          }
+        }
+      }
+    },
+    {
+      "id": "supernova-click",
+      "name": "超新星爆裂",
+      "description": "单击引爆满格涟漪与粒子，配合阻尼震颤、描边炸裂和色相闪光。",
+      "applies_to": [
+        "click"
+      ],
+      "pivot": "hotspot",
+      "params": [
+        {
+          "key": "blast",
+          "label": "爆炸强度",
+          "group": "爆裂特效",
+          "type": "float",
+          "default": 1.0,
+          "min": 0.2,
+          "max": 2.0,
+          "step": 0.1,
+          "unit": "×"
+        }
+      ],
+      "presets": [
+        {
+          "name": "标准闪爆",
+          "values": {
+            "blast": 1.0
+          }
+        },
+        {
+          "name": "核爆模式",
+          "values": {
+            "blast": 2.0
+          }
+        }
+      ],
+      "channels": {
+        "ripple_opacity": {
+          "keys": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.35,
+              0.95
+            ],
+            [
+              1.0,
+              0.0
+            ]
+          ],
+          "interpolation": "smoothstep",
+          "amount_param": "blast"
+        },
+        "particle_opacity": {
+          "keys": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.45,
+              0.9
+            ],
+            [
+              1.0,
+              0.0
+            ]
+          ],
+          "interpolation": "smoothstep",
+          "amount_param": "blast"
+        },
+        "scale_uniform": {
+          "wave": {
+            "kind": "damped_sine",
+            "base": 1.0,
+            "amplitude": 0.65,
+            "frequency": 4.0,
+            "phase": 0.0,
+            "decay": 3.2
+          },
+          "amount_param": "blast"
+        },
+        "rotate_deg": {
+          "wave": {
+            "kind": "damped_sine",
+            "base": 0.0,
+            "amplitude": 28.0,
+            "frequency": 5.0,
+            "phase": 0.0,
+            "decay": 3.5
+          },
+          "amount_param": "blast"
+        },
+        "stroke_scale": {
+          "keys": [
+            [
+              0.0,
+              3.6
+            ],
+            [
+              0.4,
+              2.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "interpolation": "smoothstep"
+        },
+        "hue_shift_deg": {
+          "keys": [
+            [
+              0.0,
+              180.0
+            ],
+            [
+              0.5,
+              360.0
+            ],
+            [
+              1.0,
+              0.0
+            ]
+          ],
+          "interpolation": "linear"
+        }
+      }
+    },
+    {
+      "id": "combo-vortex",
+      "name": "双连旋风",
+      "description": "双击狂转两圈，叠加满格涟漪、粒子和三角波剪切拉伸。",
+      "applies_to": [
+        "double_click"
+      ],
+      "pivot": "hotspot",
+      "channels": {
+        "rotate_deg": {
+          "keys": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.7,
+              680.0
+            ],
+            [
+              1.0,
+              720.0
+            ]
+          ],
+          "interpolation": "smoothstep"
+        },
+        "shear": {
+          "wave": {
+            "kind": "triangle",
+            "base": 0.0,
+            "amplitude": 0.6,
+            "frequency": 4.0,
+            "phase": 0.0,
+            "decay": 2.0
+          }
+        },
+        "hue_shift_deg": {
+          "keys": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              360.0
+            ]
+          ],
+          "interpolation": "linear"
+        },
+        "scale_uniform": {
+          "keys": [
+            [
+              0.0,
+              0.72
+            ],
+            [
+              0.25,
+              1.75
+            ],
+            [
+              0.6,
+              1.15
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "interpolation": "smoothstep"
+        }
+      }
+    },
+    {
+      "id": "reactor-charge",
+      "name": "反应堆过载",
+      "description": "长按持续蓄力颤抖、描边爆粗、彩虹加速并持续喷射粒子。",
+      "applies_to": [
+        "long_press"
+      ],
+      "pivot": "hotspot",
+      "channels": {
+        "scale_uniform": {
+          "keys": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.7,
+              0.68
+            ],
+            [
+              0.92,
+              1.55
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "interpolation": "smoothstep"
+        },
+        "rotate_deg": {
+          "wave": {
+            "kind": "triangle",
+            "base": 0.0,
+            "amplitude": 22.0,
+            "frequency": 9.0,
+            "phase": 0.0,
+            "decay": 0.0
+          }
+        },
+        "stroke_scale": {
+          "keys": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.85,
+              4.2
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "interpolation": "smoothstep"
+        },
+        "hue_shift_deg": {
+          "keys": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.5,
+              180.0
+            ],
+            [
+              1.0,
+              720.0
+            ]
+          ],
+          "interpolation": "linear"
+        }
+      }
+    },
+    {
+      "id": "dj-turntable",
+      "name": "搓盘霓虹",
+      "description": "滚轮触发阻尼旋转、尾羽波浪和全光谱色相翻滚。",
+      "applies_to": [
+        "scroll"
+      ],
+      "pivot": "hotspot",
+      "channels": {
+        "rotate_deg": {
+          "wave": {
+            "kind": "damped_sine",
+            "base": 0.0,
+            "amplitude": 140.0,
+            "frequency": 2.5,
+            "phase": 0.0,
+            "decay": 1.8
+          }
+        },
+        "wave_amplitude": {
+          "keys": [
+            [
+              0.0,
+              0.55
+            ],
+            [
+              0.5,
+              0.75
+            ],
+            [
+              1.0,
+              0.0
+            ]
+          ],
+          "interpolation": "smoothstep"
+        },
+        "wave_frequency": {
+          "keys": [
+            [
+              0.0,
+              4.0
+            ],
+            [
+              1.0,
+              8.0
+            ]
+          ],
+          "interpolation": "linear"
+        },
+        "hue_shift_deg": {
+          "wave": {
+            "kind": "sine",
+            "base": 180.0,
+            "amplitude": 180.0,
+            "frequency": 2.0,
+            "phase": 0.0,
+            "decay": 0.8
+          }
+        },
+        "scale_uniform": {
+          "keys": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.2,
+              1.38
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "interpolation": "smoothstep"
+        }
+      }
+    },
+    {
+      "id": "beacon-storm",
+      "name": "信号风暴",
+      "description": "晃动寻找光标时膨胀到 2.8 倍，叠加脉冲描边、阻尼摇摆与全彩爆闪。",
+      "applies_to": [
+        "finder"
+      ],
+      "pivot": "visual-center",
+      "channels": {
+        "scale_uniform": {
+          "keys": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.25,
+              2.8
+            ],
+            [
+              0.7,
+              2.3
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ],
+          "interpolation": "smoothstep"
+        },
+        "stroke_scale": {
+          "wave": {
+            "kind": "pulse",
+            "base": 1.2,
+            "amplitude": 3.0,
+            "frequency": 5.0,
+            "phase": 0.0,
+            "decay": 0.4
+          }
+        },
+        "rotate_deg": {
+          "wave": {
+            "kind": "damped_sine",
+            "base": 0.0,
+            "amplitude": 45.0,
+            "frequency": 4.0,
+            "phase": 0.0,
+            "decay": 1.2
+          }
+        },
+        "hue_shift_deg": {
+          "wave": {
+            "kind": "triangle",
+            "base": 180.0,
+            "amplitude": 180.0,
+            "frequency": 3.0,
+            "phase": 0.0,
+            "decay": 0.0
+          }
+        }
+      }
+    },
+    {
+      "id": "cyber-pulse",
+      "name": "赛博灯球",
+      "description": "上下文状态循环专用：虹彩流光 + 描边脉冲 + 轻微扭转波浪，挂在待机或忙碌上存在感拉满。",
+      "applies_to": [
+        "context"
+      ],
+      "pivot": "visual-center",
+      "params": [
+        {
+          "key": "period_ms",
+          "label": "循环周期",
+          "group": "节奏",
+          "type": "float",
+          "default": 900.0,
+          "min": 200.0,
+          "max": 4000.0,
+          "step": 50.0,
+          "unit": "ms"
+        },
+        {
+          "key": "intensity",
+          "label": "炫光强度",
+          "group": "视觉",
+          "type": "float",
+          "default": 1.0,
+          "min": 0.2,
+          "max": 2.0,
+          "step": 0.1,
+          "unit": "×"
+        }
+      ],
+      "presets": [
+        {
+          "name": "慢呼吸",
+          "values": {
+            "period_ms": 2200.0,
+            "intensity": 0.6
+          }
+        },
+        {
+          "name": "夜店灯球",
+          "values": {
+            "period_ms": 700.0,
+            "intensity": 1.6
+          }
+        }
+      ],
+      "channels": {
+        "hue_shift_deg": {
+          "keys": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              360.0
+            ]
+          ],
+          "interpolation": "linear",
+          "amount_param": "intensity"
+        },
+        "scale_uniform": {
+          "wave": {
+            "kind": "sine",
+            "base": 1.0,
+            "amplitude": 0.22,
+            "frequency": 1.0,
+            "phase": 0.0,
+            "decay": 0.0
+          },
+          "amount_param": "intensity"
+        },
+        "stroke_scale": {
+          "wave": {
+            "kind": "triangle",
+            "base": 1.1,
+            "amplitude": 1.2,
+            "frequency": 2.0,
+            "phase": 0.0,
+            "decay": 0.0
+          }
+        },
+        "twist_deg": {
+          "wave": {
+            "kind": "sine",
+            "base": 0.0,
+            "amplitude": 18.0,
+            "frequency": 1.0,
+            "phase": 0.25,
+            "decay": 0.0
+          },
+          "amount_param": "intensity"
+        },
+        "wave_amplitude": {
+          "wave": {
+            "kind": "sine",
+            "base": 0.18,
+            "amplitude": 0.16,
+            "frequency": 2.0,
+            "phase": 0.0,
+            "decay": 0.0
+          }
+        },
+        "wave_frequency": {
+          "keys": [
+            [
+              0.0,
+              3.5
+            ],
+            [
+              1.0,
+              3.5
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

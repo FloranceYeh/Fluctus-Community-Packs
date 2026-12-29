@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T13:19:25.481678+00:00",
+  "generated_at": "2026-12-29T13:40:36.852775+00:00",
   "packs": [
     {
       "type": "cursor",
@@ -385,6 +385,46 @@
         "长按蓄力"
       ],
       "description": "Filide Fluctus Cursor 官方内置动效包，包含基础动效，可作为开发模板使用。",
+      "license": "MIT"
+    },
+    {
+      "type": "motion",
+      "name": "霓虹过载 Neon Overdrive",
+      "version": "1.0.0",
+      "author": "Filide-Fluctus-Cursor",
+      "directory": "motion-packs/floranceyeh-neon-overdrive",
+      "file": "motion-packs/floranceyeh-neon-overdrive/neon-overdrive.ffmpack",
+      "size_bytes": 20641,
+      "sha256": "aed44d3e74998ee645bc6685f68ec2da161221a4dec55261f21678886f2a7f6d",
+      "previews": [],
+      "motion_count": 9,
+      "preset_count": 0,
+      "events": [
+        "move",
+        "switch",
+        "click",
+        "double_click",
+        "long_press",
+        "scroll",
+        "finder",
+        "context"
+      ],
+      "uses_physical_inputs": true,
+      "uses_declarative_waves": true,
+      "uses_effects": true,
+      "uses_operators": false,
+      "motion_names": [
+        "曲率彗星",
+        "陀螺裂变",
+        "虫洞坍缩",
+        "超新星爆裂",
+        "双连旋风",
+        "反应堆过载",
+        "搓盘霓虹",
+        "信号风暴",
+        "赛博灯球"
+      ],
+      "description": "极限花活展示包：拉满 .ffmpack v2 声明式波形、物理输入映射、色相狂飙、描边暴涨、彗星拖尾、涟漪与粒子特效，专为炫技和压测而生。",
       "license": "MIT"
     }
   ]

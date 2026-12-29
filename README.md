@@ -74,4 +74,5 @@ python scripts\render_cursor_preview.py .\cursor-packs\floranceyeh-filide-cursor
 | 光标 | 青柠新芽 · Lime Sprout | 1.0.0 | linnin233 · GPT | [lime-sprout.ffcpack](cursor-packs/linnin233-lime-sprout/lime-sprout.ffcpack) | [preview-light.png](cursor-packs/linnin233-lime-sprout/preview-light.png)、[preview-dark.png](cursor-packs/linnin233-lime-sprout/preview-dark.png) |
 | 动效 | Fluctus Extra | 1.1.0 | Filide-Fluctus-Cursor | [fluctus-extra.ffmpack](motion-packs/floranceyeh-fluctus-extra/fluctus-extra.ffmpack) | — |
 | 动效 | Fluctus Motion | 1.0.0 | Filide-Fluctus-Cursor | [fluctus-motion.ffmpack](motion-packs/floranceyeh-fluctus-motion/fluctus-motion.ffmpack) | — |
+| 动效 | 霓虹过载 Neon Overdrive | 1.0.0 | Filide-Fluctus-Cursor | [neon-overdrive.ffmpack](motion-packs/floranceyeh-neon-overdrive/neon-overdrive.ffmpack) | — |
 <!-- PACKS_TABLE_END -->
