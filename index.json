@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T16:08:26.142908+00:00",
+  "generated_at": "2026-12-29T02:41:21.037532+00:00",
   "packs": [
     {
       "type": "cursor",
@@ -70,12 +70,12 @@
     {
       "type": "cursor",
       "name": "奶蛙 · 放空中",
-      "version": "1.0.0",
-      "author": "GPT",
+      "version": "1.0.1",
+      "author": "linnin233",
       "directory": "cursor-packs/linnin233-submission",
       "file": "cursor-packs/linnin233-submission/naiwa.ffcpack",
-      "size_bytes": 372683,
-      "sha256": "d34a946ba80ee5cb6522eb211ae566683d0c03a20ceb730417a36f5227c7d52f",
+      "size_bytes": 409513,
+      "sha256": "5612047aad035b00ee51f0dc8059ef2f368874968c5c26450e3ad90bc0243550",
       "previews": [
         "cursor-packs/linnin233-submission/preview-light.png",
         "cursor-packs/linnin233-submission/preview-dark.png"
@@ -85,7 +85,7 @@
       "dark_count": 30,
       "supports_seed": false,
       "supports_path_invert": false,
-      "description": "以奶蛙为灵感设计的趣味动态光标主题，保留了呆萌的眼神、圆滚滚的白肚皮和标志性的摆烂坐姿。\n\n浅色版采用奶油黄配色，深色版采用薄荷绿配色，等待时带有环绕奶蛙旋转的动态光环。\n\n包含浅色和深色两版，各覆盖 30 种光标状态（17 种标准状态 + 13 种扩展状态），共 60 个原生矢量光标，采用固定配色。\n\n版本 1.0.0，适用于支持原生 .ffcpack 格式的 Filide Fluctus Cursor。",
+      "description": "以奶蛙为灵感设计的趣味动态光标主题，保留了呆萌的眼神、圆滚滚的白肚皮和标志性的摆烂坐姿。\n\n浅色版采用奶油黄配色，深色版采用薄荷绿配色，等待时带有环绕奶蛙旋转的动态光环。\n\n包含浅色和深色两版，各覆盖 30 种光标状态（17 种标准状态 + 13 种扩展状态），共 60 个原生矢量光标，采用固定配色。\n\n1.0.1 修复了光标切换时短暂只显示白色描边的问题，保留原有外观、点击位置和等待动画。适用于支持原生 .ffcpack 格式的 Filide Fluctus Cursor。",
       "license": "MIT"
     },
     {
