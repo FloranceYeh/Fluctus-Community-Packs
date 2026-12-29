@@ -4,8 +4,8 @@
 
 ## 1. 任务路由
 
-- **新建原创矢量光标包** → 生成 `.ffcpack`，使用 `palette.tokens` + `shapes[].cmds`（推荐，完整支持形变、动态配色与 `PathMorph`）。
-- **迁移现有 Windows `.cur` / `.ani` 或像素画** → 直接运行 `scripts/convert_cur_to_ffcpack.py`，生成带 `bitmap` 字段的 `.ffcpack`。**不要**尝试把位图伪装成矢量，也不要期待位图支持拖拽、旋转、按压形变或种子色重着色。
+- **新建原创矢量光标包** → 生成 `.ffcpack`，使用 `palette.tokens` + `shapes[].cmds`（推荐，完整支持形变、动态配色、路径级反色 `invert` 与 `PathMorph`）。
+- **迁移现有 Windows `.cur` / `.ani` 或像素画** → 直接运行 `scripts/convert_cur_to_ffcpack.py`，生成带 `bitmap` 字段的 `.ffcpack`。**不要**尝试把位图伪装成矢量，也不要期待位图支持拖拽、旋转、按压形变、种子色重着色或路径级反色。
 - **新建自定义动效包** → 生成 `.ffmpack`，省略 `operator` 并使用声明式 `channels` + `params` + 可选 `presets`。
 
 ## 2. 仓库与预检硬性规则
@@ -19,8 +19,9 @@
 | 必填字符串 | `"name"`、`"version"` 非空 | `"name"`、`"version"` 非空 |
 | 文件大小 | 单文件 ≤ `5 MiB`（`5 * 1024 * 1024` 字节） | 单文件 ≤ `5 MiB` |
 | 目录结构（PR 模式） | `cursor-packs/<author>-<slug>/` 下**恰好 1 个** `.ffcpack` | `motion-packs/<author>-<slug>/` 下**恰好 1 个** `.ffmpack` |
-| 推荐最低版本 | 可选 `"min_ffc_version": "x.y.z"`（仅警告不拦截） | 同左 |
+| 推荐最低版本 | 可选 `"min_ffc_version": "x.y.z"`（低于要求时警告，兼容时不提示） | 同左 |
 | 可选元数据 | 同目录 `meta.json`（`description`、`license`、`homepage`、`min_ffc_version`、`download_url`） | 同左 |
+| 社区索引增强字段（可选） | `light_count`、`dark_count`、`supports_seed`、`supports_path_invert`（`v2.0.3+` 市场直接展示） | — |
 | 预览图 | `preview-light.png` / `preview-dark.png`，最长边建议 ≤ `1024px`（缺失时 bot 可按现有主题自动生成） | 可选 PNG，跳过 `.gif` |
 
 > **关键约束**：`convert_cur_to_ffcpack.py` 已内置 `"schema_version": 1`。如果通过脚本二次合并两个主题包，务必显式保留 `"schema_version": 1`。
@@ -40,6 +41,8 @@
 | `palette` | `object` | 矢量必填 / 纯位图可选 | 色板配置；纯位图包可省略或写 `{"supports_seed": false, "default_seed": [5, 150, 105], "tokens": {}}` |
 | `cursors` | `object` | 是 | `{ "light": { ... }, "dark": { ... } }`；至少一个主题非空 |
 
+> 客户端 `PackCapabilities`（`supports_seed`、`supports_path_invert`）由 `palette.supports_seed` 和各非位图光标的 `shapes[].invert` 自动派生，**不要**在 `.ffcpack` 顶层自行编造额外能力字段。
+
 ### 3.2 `palette.tokens` 五种模式
 
 - `{ "mode": "fixed", "color": [r, g, b] }`：固定 RGB，不随种子色变化。
@@ -55,7 +58,7 @@
 - **17 个 Windows 标准槽位**：`normal`, `text`, `wait`, `crosshair`, `alternate`, `nwse-resize`, `nesw-resize`, `ew-resize`, `ns-resize`, `move`, `not-allowed`, `pointer`, `progress`, `help`, `location`, `person`, `pen`。
 - **13 个扩展槽位**：`grab`, `grabbing`, `copy`, `alias`, `col-resize`, `row-resize`, `vertical-text`, `cell`, `zoom-in`, `zoom-out`, `context-menu`, `all-scroll`, `right-ptr`。
 
-缺失键名会在运行时自动回退到叠层前置包或内置 **FIlide Cursor**。
+缺失键名会在运行时自动回退到叠层前置包或内置 **Filide Cursor**。
 
 ### 3.4 `PackCursor` 矢量 vs 位图
 
@@ -63,7 +66,7 @@
 
 - **矢量 `shapes[]`**：
   - 可选 `center: [x, y]`、`axis: [x, y]`、`radial: bool`。
-  - 每条 `shape` 含 `cmds`、`fill`（令牌名或 `[r, g, b]` 或 `null`）、`stroke`、`stroke_width`、`opacity`（`0..1`）、`recolorable`（默认 `true`）、可选 `dash: { "on", "off", "period_sec" }`。
+  - 每条 `shape` 含 `cmds`、`fill`（令牌名或 `[r, g, b]` 或 `null`）、`stroke`、`stroke_width`、`opacity`（`0..1`）、`recolorable`（默认 `true`）、可选 `dash: { "on", "off", "period_sec" }`、可选 `invert: "none" | "fill" | "stroke" | "both"`（默认 `"none"`，路径级实时反色，目前在 Windows 运行时执行；轮廓变形期间也会保留掩码）。
   - `cmds` **仅支持绝对坐标大写指令**：
     - `{ "op": "M", "p": [x, y] }`
     - `{ "op": "L", "p": [x, y] }`
@@ -74,12 +77,15 @@
   - 静态：`{ "png_base64": "...", "size": [w, h], "pixelated": false }`
   - 多帧（`.ani`）：`{ "frames": [{ "png_base64": "...", "duration_ms": 80 }], "size": [w, h], "pixelated": false }`
   - 单图边长与编码体积均有限制（边长建议 ≤ `512px`，`size` 省略时默认 `[canvas_size, canvas_size]`）。
-  - **边界**：渲染器直接按 `hotspot` 贴图或按 `duration_ms` 播帧，跳过拖拽、旋转、按压、形变与种子色换色。
+  - **边界**：渲染器直接按 `hotspot` 贴图或按 `duration_ms` 播帧，跳过拖拽、旋转、按压、形变、种子色换色与路径级反色。
 
 ### 3.5 `.ffcpack` 常见错误清单
 
 - 不要把 `schema_version` 写成 `"1"` 或漏写。
 - 不要使用小写/相对 SVG 指令（`m`/`l`/`c`/`z`）或直接塞 `<svg>` 字符串。
+- 不要把 `invert` 写成布尔值或大写（必须为小写 `"none"` / `"fill"` / `"stroke"` / `"both"`）。
+- 不要期待纯 `bitmap` 光标的 `shapes[].invert` 生效（存在 `bitmap` 时渲染器忽略 `shapes`）。
+- 对于多形状光标（如 `crosshair`），仅在需要反色的子路径标注 `invert`（例如内层细线写 `"invert": "stroke"`），渲染器会用预乘 `Clear` 自动处理层间抗锯齿缝隙。
 - 不要在 `fill`/`stroke` 里引用未在 `palette.tokens` 中声明的令牌名（否则 `render_cursor_preview.py` 会报错）。
 - 对于 `col-resize`、`row-resize` 等复合形状，显式填写 `"axis": [1.0, 0.0]` 或 `[0.0, 1.0]`，避免 PCA 偏向分隔线。
 - 尽量让主轮廓路径成为 `shapes` 中最长的一条，以便 `PathMorph` 选作主干。
@@ -149,7 +155,8 @@
             ],
             "fill": "surface",
             "stroke": "outline",
-            "stroke_width": 1.6
+            "stroke_width": 1.6,
+            "invert": "fill"
           }
         ]
       }

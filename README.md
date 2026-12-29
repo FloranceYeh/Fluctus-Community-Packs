@@ -1,30 +1,38 @@
 # Fluctus Community Packs
 
-Filide Fluctus Cursor 社区拓展包仓库，同时收录 .ffcpack 光标包与 .ffmpack 动效包。
+[Filide Fluctus Cursor](https://github.com/FloranceYeh/Filide-Fluctus-Cursor) 社区拓展包仓库，同时收录 `.ffcpack` 光标包与 `.ffmpack` 动效包。
+
+> **Fluctus 交流群**　欢迎加入交流QQ群聊 **`1064359794`**，反馈问题、交流包制作与使用心得。
 
 ## 提交 Issue 投稿
 
-[**点击提交拓展包 Issue**](../../issues/new?template=submit-pack.yml) 无需 Fork 或克隆仓库。请把一个 .ffcpack 或 .ffmpack 放进 zip 后拖入表单；预览图可选，光标包未附图时会在批准入库时按包内现有主题自动生成。已提交的预览图会优先保留。Bot 会先做只读预检，维护者确认预览图和协议后再入库。
+[点击提交拓展包 Issue](../../issues/new?template=submit-pack.yml) 无需 Fork 或克隆仓库。请把一个 `.ffcpack` 或 `.ffmpack` 放进 zip 后拖入表单；预览图可选，光标包未附图时会在批准入库时按包内现有主题自动生成。已提交的预览图会优先保留。Bot 会先做只读预检，维护者确认预览图和协议后再入库。
 
 ## PR 备用入口
 
-开发者可以 Fork 仓库，把光标包放入 cursor-packs/<author>-<slug>/，把动效包放入 motion-packs/<author>-<slug>/，并附带可选的 meta.json 和预览图。PR 会自动运行 scripts/build_index.py --check。
+开发者可以 Fork 仓库，把光标包放入 `cursor-packs/<author>-<slug>/`，把动效包放入 `motion-packs/<author>-<slug>/`，并附带可选的 `meta.json` 和预览图。PR 会自动运行 `scripts/build_index.py --check`。
 
-## 包格式
+## 包格式与市场元数据
 
-包的核心元数据直接来自 .ffcpack 或 .ffmpack 顶层 JSON。meta.json 可选，用于补充 description、license、homepage、min_ffc_version 和外链 download_url。
+包的核心元数据直接来自 `.ffcpack` 或 `.ffmpack` 顶层 JSON。`meta.json` 可选，用于补充 `description`、`license`、`homepage`、`min_ffc_version` 和外链 `download_url`。
+
+主程序 `v2.0.3+` 的社区市场卡片支持展示以下可选元数据字段（`index.json` 尚未提供时，已安装的光标包会回退读取本地包内容）：
+
+* `light_count` / `dark_count`：光标包亮色与暗色主题的具体光标数量（显示为 `亮色 30 + 暗色 30`）。
+* `supports_seed` / `supports_path_invert`：光标包能力标签（显示为 `支持种子色`、`支持反色`；都不支持且 `supports_seed: false` 时显示 `固定配色`）。
+* `min_ffc_version`：版本兼容时不再显示最低版本提示，仅在当前客户端版本低于要求时提示。
 
 ## 开发说明
 
-- [光标包开发与使用指南（`.ffcpack`）](docs/cursor-pack-guide.md)
-- [动效包开发与使用指南（`.ffmpack`）](docs/motion-pack-guide.md)
-- [给 AI Agent 的光标包与动效包开发指南](docs/ai-agent-pack-guide.md)
+* [光标包开发与使用指南（.ffcpack）](docs/cursor-pack-guide.md)
+* [动效包开发与使用指南（.ffmpack）](docs/motion-pack-guide.md)
+* [给 AI Agent 的光标包与动效包开发指南](docs/ai-agent-pack-guide.md)
 
 ## 开发工具
 
 ### 将 `.cur` / `.ani` 转换为 `.ffcpack`
 
-内置纯 Python 3 标准库转换脚本（无需额外依赖），支持单个 `.cur`/`.ani` 文件或带 `install.inf` 的光标包文件夹：
+内置纯 Python 3 标准库转换脚本（无需额外依赖），支持单个 `.cur` / `.ani` 文件或带 `install.inf` 的光标包文件夹：
 
 ```powershell
 # 交互式模式（按提示填入名称、版本、作者、主题等）
@@ -34,11 +42,11 @@ python scripts\convert_cur_to_ffcpack.py
 python scripts\convert_cur_to_ffcpack.py -i .\my-cursors -o .\my-cursors.ffcpack --name "My Cursors" --author "You" --theme both
 ```
 
-生成的包使用可选的 `bitmap` 内嵌字段：静态位图或 `.ani` 逐帧动画可按 `hotspot` 直接渲染，**不兼容**矢量拖拽、形变与主题色重着色。更多说明见 [光标包指南](docs/cursor-pack-guide.md)。
+生成的包使用可选的 `bitmap` 内嵌字段：静态位图或 `.ani` 逐帧动画可按 `hotspot` 直接渲染，**不兼容**矢量拖拽、形变、主题色重着色与路径级反色（`invert`）。更多说明见 [光标包指南](docs/cursor-pack-guide.md)。
 
 ### 生成光标预览图
 
-安装一次预览图依赖后，可从 `.ffcpack` 直接生成 PNG；每行最多 10 个光标，默认输出到包文件所在目录。脚本只生成包内实际存在的浅色/深色主题，并使用对应主题的背景板。可用 `--output-dir` 指定输出目录。
+安装一次预览图依赖后，可从 `.ffcpack` 直接生成 PNG；每行最多 10 个光标，默认输出到包文件所在目录。脚本只生成包内实际存在的浅色 / 深色主题，并使用对应主题的背景板。可用 `--output-dir` 指定输出目录。
 
 ```powershell
 python -m pip install -r requirements-preview.txt
@@ -63,4 +71,3 @@ python scripts\render_cursor_preview.py .\cursor-packs\floranceyeh-filide-cursor
 | 动效 | Fluctus Extra | 1.1.0 | Filide-Fluctus-Cursor | [fluctus-extra.ffmpack](motion-packs/floranceyeh-fluctus-extra/fluctus-extra.ffmpack) | — |
 | 动效 | Fluctus Motion | 1.0.0 | Filide-Fluctus-Cursor | [fluctus-motion.ffmpack](motion-packs/floranceyeh-fluctus-motion/fluctus-motion.ffmpack) | — |
 <!-- PACKS_TABLE_END -->
-

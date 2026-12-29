@@ -5,12 +5,15 @@
 ## 1. 存放位置、导入与多包叠层
 
 - **内置模板**：`assets/packs/fluctus-motion.ffmpack`（`Fluctus Motion` v1.0.0，编译时嵌入程序，作为默认动效包与缺失项回退源）。同目录下的 `assets/packs/fluctus-extra.ffmpack` 为随仓扩展/示例包（已包含 `author` 字段），亦同步至社区仓库供按需安装。
-- **外部动效包目录**：与 `.ffcpack` 同级存放在 `%LOCALAPPDATA%\FilideFluctusCursor\packs\`。
+- **外部动效包目录**（与 `.ffcpack` 同级）：
+  - **Windows**：`%LOCALAPPDATA%\FilideFluctusCursor\packs\`
+  - **macOS**：`~/Library/Application Support/FilideFluctusCursor/packs/`
+  - **Linux**：`~/.config/FilideFluctusCursor/packs/`（优先遵循 `XDG_CONFIG_HOME`）
 - **导入方式**：
-  - **拖放导入**：直接将 `.ffmpack` 文件拖入设置窗口即可校验并导入。
-  - **双击关联打开**：默认启用 HKCU 免管理员 `.ffmpack` 文件关联（专属图标资源 `,2`），双击文件自动唤起主 GUI 并弹出确认框；可在「辅助与性能」页面开关。
-  - **社区市场安装**：前往 **「社区市场」** 浏览并一键安装或更新社区动效包。索引与 PNG 预览图缓存在 `%LOCALAPPDATA%\FilideFluctusCursor\cache\`（7 天 TTL），下载时强制校验 `sha256`、`size_bytes`（> 0 时）和 `min_ffc_version`；预览支持 PNG（`preview-light.png` / `preview-dark.png`，跳过 `.gif`）与点击灯箱放大，无 PNG 预览图时卡片会回退显示「动态示意」占位动画条。
-  - **在 GUI 中管理**：前往 **「主题与拓展」** 管理已安装的动效包，支持启用多个动效包**叠加生效**（`enabled_motion_packs`，后启用项覆盖前者）；在外部 `.ffmpack` 筹码（含无效包）上**右键**选择「删除此动效包」即可删除文件并自动重载。
+  - **拖放导入**：直接将 `.ffmpack` 文件拖入设置窗口即可校验并导入；也可通过 `--gui --import <包路径>` 导入。
+  - **双击关联打开（Windows）**：默认启用 HKCU 免管理员 `.ffmpack` 文件关联（专属图标资源 `,2`），双击文件自动唤起主 GUI 并弹出确认框；可在「辅助与性能」页面开关。
+  - **社区市场安装（Windows / macOS）**：前往 **「社区市场」** 浏览并一键安装或更新社区动效包。索引与 PNG 预览图缓存在配置目录下的 `cache/`（7 天 TTL），下载时强制校验 `sha256`、`size_bytes`（> 0 时）和包格式；仅在 `min_ffc_version` 高于当前客户端版本时提示要求版本，兼容时不显示。预览支持 PNG（`preview-light.png` / `preview-dark.png`，跳过 `.gif`）与点击灯箱放大，无 PNG 预览图时卡片会回退显示「动态示意」占位动画条。
+  - **在 GUI 中管理**：前往 **「主题与拓展」** 的独立 **「动效包」** 卡片管理已安装的动效包，支持启用多个动效包**叠加生效**（`enabled_motion_packs`，后启用项覆盖前者）；在外部 `.ffmpack` 筹码（含无效包）上**右键**选择「删除此动效包」即可删除文件并自动重载。
 - **独立槽位播放器（`SlotPlayer`）**：运行与 GUI 预览统一通过各事件槽位独立的 `SlotPlayer` 互斥调度，切换为外部动效时会自动抑制对应槽位的内置通道，不再依赖内置 ID 黑名单。
 - **分包折叠标签盒**：在「移动动画」与「事件动画」各子页中，候选动效按来源动效包拆分为独立的虚线折叠标签盒展示。
 
@@ -32,7 +35,7 @@
 | 值 | 对应设置页面 | 说明 |
 | --- | --- | --- |
 | `move` | 移动动画 | 移动过程中的拖拽、弯折、倾侧、转向等 |
-| `switch` | 光标切换 | `transition.duration_ms` 控制形变（60–500 ms）。`center_mode` 三选一，`hotspot` 固定热点，`synchronized` 在形变期间用平滑插值同步移动视觉中心，`after-morph` 先在原中心完成形变，再用 `hotspot_return_ms` 归位（0–450 ms，默认 80 ms，0 表示立即归位）。旧配置 `morph_by_center` 的 `false`、`true` 分别映射为 `hotspot`、`after-morph`。 |
+| `switch` | 光标切换 | `transition.duration_ms` 控制形变（60–500 ms）。`center_mode` 三选一：`hotspot` 固定热点；`synchronized` 在形变期间用平滑插值同步移动视觉中心；`after-morph` 先在原中心完成形变，再用 `hotspot_return_ms` 归位（0–450 ms，默认 80 ms，0 表示立即归位）。旧配置 `morph_by_center` 的 `false`、`true` 分别映射为 `hotspot`、`after-morph`。 |
 | `click` | 事件动画 → 左/中/右键点击 | 按键按下/回弹动效 |
 | `scroll` | 事件动画 → 滚轮动画 | 滚轮滚动驱动的旋转或摆动 |
 | `finder` | 事件动画 → 寻针动画 | 晃动鼠标触发的放大聚焦等动效（触发灵敏度由 `sensitivity` 控制） |
@@ -64,7 +67,7 @@
 - `wave_amplitude` / `wave_frequency`：沿主轴传播的正弦侧向波，幅度为画布单位，频率按主轴单位计
 - `bend_tail`：沿主轴正向逐渐增强的侧向弯折，在距热点 20 个画布单位处达到指定偏移量。滚轮方向会改变弯折方向。
 - `opacity`：不透明度乘数
-- `dot_morph`：主轮廓向以热点为圆心的圆点插值，取值 0–1。圆点使用种子色和对比描边。多个槽位同时变形时取进度最大的一路及其半径。
+- `dot_morph`：主轮廓向以热点为圆心的圆点插值，取值 0–1。圆点使用种子色和对比描边。多个槽位同时变形时取进度最大的一路及其半径。轮廓变形（`PathMorph`）期间交叉淡入淡出保持底层不透明以避免描边闪烁，并保留光标包的反色掩码（`invert`）。
 - `trail_opacity`：移动路径拖尾的不透明度，取值 0–1。拖尾可与任意移动形变组合，按历史坐标绘制，宽度和透明度随时间衰减。
 
 每条轨道支持可选 `amount`（引用 `float` 参数控制幅度）和 `when`（引用 `bool` 参数控制启用条件）。
@@ -90,7 +93,7 @@
 
 路径最多保留 128 个采样点，超出悬浮窗口的部分在边缘渐隐。暂停、让出系统光标、切换动效后会重置播放状态。当前引擎兼容原有格式 1 的动效包。包含新通道的包需要使用支持这些通道的程序版本。
 
-以下示例可作为 `motions` 的一项，完整参数和开关写法见 [Fluctus Extra](motion-packs\floranceyeh-fluctus-extra\fluctus-extra.ffmpack)。导入后在「移动动画」选择「彗星拖尾」，在「光标预览」框内按住左键快速拖动即可测试。
+以下示例可作为 `motions` 的一项，完整参数和开关写法见 [Fluctus Extra](../motion-packs/floranceyeh-fluctus-extra/fluctus-extra.ffmpack)。导入后在「移动动画」选择「彗星拖尾」，在「光标预览」框内按住左键快速拖动即可测试。
 
 ```json
 {
