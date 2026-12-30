@@ -99,6 +99,15 @@
   - 通用属性：`stroke_width`（`0.1..=24.0`）、`track_opacity`（`0.0..=1.0`）、`cap`（`round` / `butt` / `square`）、`trim_start` / `trim_end`、可选 `wave`（`WaveSpec`）。
 - **`EmitterSpec`（`emitters[]`）**：
   - `count`（`1..=64`）、`shape`（`circle` / `star` / `square` / `line`）、`angle_deg`、`spread_deg`、`speed_min` / `speed_max`（负值表示向中心内吸/吸积）、`size_start` / `size_end`、`gravity_y`、`seed`。
+  - **持续粒子流（v2.4.0+）**：`life_stagger`（`0.0..=0.95`，默认 `0.0`），按粒子哈希错开出生时间，用于持续火花/光粒流。
+- **图层级配色、混合模式、时间窗与动态轨道（v2.4.0+，同时适用于 `overlay_paths[]` 与 `emitters[]`）**：
+  - `color`（可选）：`[r, g, b]` 固定 RGB 覆盖色（`0..=255`）。
+  - `blend_mode`：`"normal"`（默认）/ `"screen"` / `"add"`。
+  - `window`（可选）：`[start, end]` 归一化全局时间窗，需满足 `0.0 <= start < end <= 1.0`；窗内线性映射为局部进度 `local_u ∈ [0, 1]`。
+  - `window_outside`：`"hidden"`（默认，窗外隐藏）/ `"hold"`（窗外分别钳制在 `local_u = 0.0` / `1.0` 保持首尾状态）。
+  - `tracks`：按 `local_u` 采样的图层级动态轨道映射（复用 `ChannelTrack` 语法）：
+    - `OverlayChannel`（25 个）：`progress`、`opacity`、`track_opacity`、`stroke_scale`、`trim_start`、`trim_end`、`translate_x`、`translate_y`、`rotate_deg`、`scale`、`hue_shift_deg`、`radius`、`start_deg`、`sweep_deg`、`squash_y`、`tilt_deg`、`from_x`、`from_y`、`to_x`、`to_y`、`wave_base`、`wave_amplitude`、`wave_frequency`、`wave_phase`、`wave_decay`。
+    - `EmitterChannel`（11 个）：`opacity`、`hue_shift_deg`、`translate_x`、`translate_y`、`rotate_deg`、`scale`、`angle_deg`、`spread_deg`、`speed_scale`、`size_scale`、`gravity_y`。
 - **`MotionDef.playback`（`PlaybackSpec`）**：
   - 结构：`{ duration_ms (40..=10000), direction ("normal"|"reverse"|"alternate"), repeat ("once"|"loop"), hold ("none"|"end"), release: { mode ("snap"|"rewind"|"rewind_timeline"|"finish"), duration_ms (16..=5000) } }`。
   - 若动效在 `params` 中声明以下键，用户可在设置面板直接覆盖：`duration_ms`（`float`）、`playback_direction`（`enum`）、`playback_repeat`（`enum`）、`playback_hold`（`enum`: `"none"|"end"` 或 `bool`）、`release_mode`（`enum`）、`release_ms`（`float`）。
