@@ -1,0 +1,59 @@
+name: Sync release assets and download stats
+
+on:
+  pull_request:
+    paths:
+      - scripts/sync_release_stats.py
+      - scripts/test_sync_stats.py
+      - scripts/build_index.py
+      - .github/workflows/sync-release-stats.yml
+  push:
+    branches: [main]
+    paths:
+      - cursor-packs/**
+      - motion-packs/**
+      - scripts/sync_release_stats.py
+      - scripts/test_sync_stats.py
+      - scripts/build_index.py
+      - .github/workflows/sync-release-stats.yml
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-release-stats
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: python scripts/build_index.py --check
+      - run: python -m unittest discover -s scripts -p "test_*.py" -v
+      - run: python scripts/sync_release_stats.py --dry-run --skip-app-fetch
+
+  sync:
+    needs: test
+    if: >-
+      github.event_name != 'pull_request' &&
+      (github.event_name == 'workflow_dispatch' || github.repository == 'FloranceYeh/Fluctus-Community-Packs')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PACKS_REPO: ${{ github.repository }}
+      APP_REPO: FloranceYeh/Filide-Fluctus-Cursor
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: python scripts/sync_release_stats.py
