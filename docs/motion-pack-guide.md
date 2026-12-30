@@ -1,6 +1,6 @@
 # 动效包开发与使用指南（`.ffmpack`）
 
-`format_version: 1` / `2` 将**动效定义**与**事件绑定 / 时长 / 用户参数覆盖**彻底解耦（`2` 新增声明式波形 `wave`、参数分组 `group` 与动效内 `presets`，并完全向下兼容 `1`），并与 `.ffcpack`（静态光标形状包）正交：所有形变均基于 `CursorRig` 局部坐标系（`hotspot` / `center` / `axis` / `perp_axis`），因此同一套动效包可适用于任意光标包。
+`format_version: 1` / `2` / `3` 将**动效定义**与**事件绑定 / 时长 / 用户参数覆盖**彻底解耦（`2` 新增声明式波形 `wave`、参数分组 `group` 与动效内 `presets`；`3` 新增伪 3D 倾角、分层叠加路径 `overlay_paths`、粒子发射器 `emitters`、坐标系 `space` 与统一播放生命周期 `playback`，并完全向下兼容 `1` / `2`），并与 `.ffcpack`（静态光标形状包）正交：所有形变均基于 `CursorRig` 局部坐标系（`hotspot` / `center` / `axis` / `perp_axis`），因此同一套动效包可适用于任意光标包。
 
 ## 1. 存放位置、导入与多包叠层
 
@@ -36,9 +36,9 @@
 | --- | --- | --- |
 | `move` | 移动动画 | 移动过程中的拖拽、弯折、倾侧、转向等 |
 | `switch` | 光标切换 | `transition.duration_ms` 控制形变（60–500 ms）。`center_mode` 三选一：`hotspot` 固定热点；`synchronized` 在形变期间用平滑插值同步移动视觉中心；`after-morph` 先在原中心完成形变，再用 `hotspot_return_ms` 归位（0–450 ms，默认 80 ms，0 表示立即归位）。旧配置 `morph_by_center` 的 `false`、`true` 分别映射为 `hotspot`、`after-morph`。 |
-| `click` | 事件动画 → 左/中/右键点击 | 按键按下/回弹动效（唯一允许 `ripple_opacity` / `particle_opacity` 的事件类型） |
+| `click` | 事件动画 → 左/中/右键点击 | 按键按下/回弹动效 |
 | `double_click` | 事件动画 → 双击 | 双击触发动效（命中时取消同键正在播放的单击和长按） |
-| `long_press` | 事件动画 → 长按 | 长按蓄力/保持动效 |
+| `long_press` | 事件动画 → 长按 | 长按蓄力/保持动效（由动效自身的 `playback.hold` 与 `playback.release` 控制，不再提供旧版全局 `long_press_hold_*` 开关） |
 | `scroll` | 事件动画 → 滚轮动画 | 滚轮滚动驱动的旋转或摆动 |
 | `finder` | 事件动画 → 寻针动画 | 晃动鼠标触发的放大聚焦等动效（触发灵敏度由 `sensitivity` 控制） |
 | `context` | 事件动画 → 状态动画 | 上下文状态循环动效，按 `busy` → `text-selecting` → `dragging` → `hover-link` → `idle` 优先级匹配；可通过浮点参数 `period_ms`（默认 `1200`，范围 `100..=60000`）控制周期 |
@@ -76,7 +76,33 @@
 - `trail_opacity`：移动路径拖尾的不透明度，取值 0–1。拖尾可与任意移动形变组合，按历史坐标绘制，宽度和透明度随时间衰减。
 - `stroke_scale`：描边粗细倍率，按槽相乘并限制在 `[0, 8]`。
 - `hue_shift_deg`：色相偏移（角度），按槽相加（位图光标保留原图颜色）。
-- `ripple_opacity` / `particle_opacity`：点击涟漪与粒子特效不透明度，取值 `0..=1`，**仅允许在 `applies_to` 含 `click` 的声明式动效中使用**。
+- `ripple_opacity` / `particle_opacity`：涟漪与粒子特效不透明度，取值 `0..=1`（V3 起放宽限制，任意声明式动效均可使用）。
+- `rotate_x_deg` / `rotate_y_deg`（V3）：绕 X/Y 轴的伪 3D 倾角（余弦透视压缩，围绕 `pivot` 生效）。
+- `overlay_progress` / `overlay_opacity`（V3）：控制 `overlay_paths` 与 `emitters` 的归一化进度（`0..=1`）和不透明度（`0..=1`）。
+
+#### 叠加路径（`overlay_paths`）、粒子发射器（`emitters`）与播放生命周期（`playback`，v3）
+
+每条动效最多包含 **`8` 条 `overlay_paths`**、**`4` 个 `emitters`**，单个动效的发射器粒子总数上限为 **`64`**。
+
+- **公共定位与层级字段**：
+  - `layer`：`behind` 或 `front`（默认 `front`）。
+  - `space`：
+    - `world`（默认）：固定在触发时刻的位置与角度。
+    - `cursor`：跟随光标位置与旋转后的视觉中心，保持屏幕正立。
+    - `local`：跟随光标并随 `rest_axis_angle + unified_angle + motion_rot` 旋转（`rest_axis_angle` 将 `-90°` 对齐到光标包 `rig.axis` 的反方向，径向光标保持 `0.0`）。
+  - `anchor`：`hotspot`（默认）或 `visual-center`（**短横线**）。
+  - `offset`：`[dx, dy]` 偏移量。
+  - `transform`（可选 `LayerTransform`）：`{ translate: [x, y], rotate_deg, scale }`（`scale ∈ [0.05, 8.0]`）。
+- **`OverlayPathSpec`（`overlay_paths[]`）**：
+  - `shape: "arc"`：`radius`（`1.0..=160.0`）、`start_deg`、`sweep_deg`、`squash_y`（`0.05..=2.0`）、`tilt_deg`。
+  - `shape: "line"`：`from`、`to`。
+  - 通用属性：`stroke_width`（`0.1..=24.0`）、`track_opacity`（`0.0..=1.0`）、`cap`（`round` / `butt` / `square`）、`trim_start` / `trim_end`、可选 `wave`（`WaveSpec`）。
+- **`EmitterSpec`（`emitters[]`）**：
+  - `count`（`1..=64`）、`shape`（`circle` / `star` / `square` / `line`）、`angle_deg`、`spread_deg`、`speed_min` / `speed_max`（负值表示向中心内吸/吸积）、`size_start` / `size_end`、`gravity_y`、`seed`。
+- **`MotionDef.playback`（`PlaybackSpec`）**：
+  - 结构：`{ duration_ms (40..=10000), direction ("normal"|"reverse"|"alternate"), repeat ("once"|"loop"), hold ("none"|"end"), release: { mode ("snap"|"rewind"|"rewind_timeline"|"finish"), duration_ms (16..=5000) } }`。
+  - 若动效在 `params` 中声明以下键，用户可在设置面板直接覆盖：`duration_ms`（`float`）、`playback_direction`（`enum`）、`playback_repeat`（`enum`）、`playback_hold`（`enum`: `"none"|"end"` 或 `bool`）、`release_mode`（`enum`）、`release_ms`（`float`）。
+  - 完整 V3 示范见 [Neon Overdrive](../motion-packs/floranceyeh-neon-overdrive/neon-overdrive.ffmpack)（`charge-ring-wave`、`excalibur-slash`、`singularity-blackhole`）。
 
 #### 物理输入映射（`input` / `range`）与声明式波形（`wave`，v2）
 

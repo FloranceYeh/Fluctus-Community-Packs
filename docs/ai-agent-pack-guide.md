@@ -15,7 +15,7 @@
 | 规则 | `.ffcpack`（光标包） | `.ffmpack`（动效包） |
 | --- | --- | --- |
 | 编码与格式 | UTF-8 JSON，顶层必须是 object | UTF-8 JSON，顶层必须是 object |
-| 版本字段（**必须是 JSON 整数，不能是字符串或布尔**） | `"schema_version": 1` | `"format_version": 1` 或 `2`（使用 `wave` 时建议 `2`） |
+| 版本字段（**必须是 JSON 整数，不能是字符串或布尔**） | `"schema_version": 1` | `"format_version": 1`、`2` 或 `3`（使用 `wave` 建议 `2`，使用 V3 叠加路径/发射器/伪 3D/`playback` 时填 `3`） |
 | 必填字符串 | `"name"`、`"version"` 非空 | `"name"`、`"version"` 非空 |
 | 文件大小 | 单文件 ≤ `5 MiB`（`5 * 1024 * 1024` 字节） | 单文件 ≤ `5 MiB` |
 | 目录结构（PR 模式） | `cursor-packs/<author>-<slug>/` 下**恰好 1 个** `.ffcpack` | `motion-packs/<author>-<slug>/` 下**恰好 1 个** `.ffmpack` |
@@ -94,7 +94,7 @@
 
 ### 4.1 顶层结构
 
-- `format_version`: 整数 `1` 或 `2`（必填；使用声明式 `wave` 时建议填 `2`，并配合 `min_ffc_version: "2.2.0"`）。
+- `format_version`: 整数 `1`、`2` 或 `3`（必填；使用声明式 `wave` 时建议填 `2`，使用 V3 `overlay_paths` / `emitters` / `rotate_x_deg` / `rotate_y_deg` / `playback` 时填 `3`）。
 - `name`、`version`: 非空字符串（必填）。
 - `author`、`min_ffc_version`: 可选。
 - `motions`: `MotionDef[]`（必填）。
@@ -115,11 +115,13 @@
   - `curve`: `key`, `label`, `default`（如 `"spring-snappy"`）
   - 任意参数可加 `group?: string` 与 `enabled_when: string[]`（AND 语义，`"!"` 前缀取反，**必须引用同一 `MotionDef.params` 中已声明的 `bool` 参数，禁止自引用**）。
 - `presets`（`MotionDef` 内）: 可选 `[{ "name": "...", "values": { "<param_key>": <value> } }]`（键必须已在 `params` 中声明）。
+- `playback`（V3 可选）: `{ "duration_ms": 40..10000, "direction": "normal"|"reverse"|"alternate", "repeat": "once"|"loop", "hold": "none"|"end", "release": { "mode": "snap"|"rewind"|"rewind_timeline"|"finish", "duration_ms": 16..5000 } }`；可在 `params` 中声明 `duration_ms`、`playback_direction`、`playback_repeat`、`playback_hold`、`release_mode`、`release_ms` 供用户覆盖（旧版全局 `long_press_hold_*` 开关已移除）。
+- `overlay_paths`（V3 可选，最多 8 条）与 `emitters`（V3 可选，最多 4 个、总粒子数 ≤ 64）：均支持 `layer`（`"behind"|"front"`）、`space`（`"world"|"cursor"|"local"`，`local` 对齐 `rig.axis`）、`anchor`（`"hotspot"|"visual-center"`）、`offset` 与可选 `transform: { translate, rotate_deg, scale }`。
 - `channels`: 对象，键名为下述合法通道，值为 `{ "keys"?: [[u, value], ...], "wave"?: { "kind": "sine"|"triangle"|"damped_sine"|"pulse", "base": f32, "amplitude": f32, "frequency": f32, "phase": f32, "decay": f32 }, "input"?: "speed"|"acceleration"|"angular_velocity", "range"?: [min, max], "interpolation"?: "linear"|"smoothstep", "amount"?: "<float_param_key>", "when"?: "<bool_param_key>" }`（存在 `wave` 时可省略 `keys`）。
 
 ### 4.3 合法 `MotionChannel`
 
-`scale_along`、`scale_across`、`scale_uniform`、`translate_along`、`translate_across`、`translate_screen_x`、`translate_screen_y`、`rotate_deg`、`shear`、`twist_deg`、`wave_amplitude`、`wave_frequency`、`bend_tail`、`opacity`、`dot_morph`（`0..1`）、`trail_opacity`（`0..1`）、`stroke_scale`（`0..8`）、`hue_shift_deg`、`ripple_opacity`（`0..1`，**仅限 `click`**）、`particle_opacity`（`0..1`，**仅限 `click`**）。
+`scale_along`、`scale_across`、`scale_uniform`、`translate_along`、`translate_across`、`translate_screen_x`、`translate_screen_y`、`rotate_deg`、`shear`、`twist_deg`、`wave_amplitude`、`wave_frequency`、`bend_tail`、`opacity`、`dot_morph`（`0..1`）、`trail_opacity`（`0..1`）、`stroke_scale`（`0..8`）、`hue_shift_deg`、`ripple_opacity`（`0..1`）、`particle_opacity`（`0..1`）、`rotate_x_deg`、`rotate_y_deg`、`overlay_progress`（`0..1`）、`overlay_opacity`（`0..1`）。
 
 声明式 `move` 动效常用可声明参数（默认值）：`smoothing_ms`（`32`）、`attack_ms`/`release_ms`（`85`/`130`）、`speed_min`/`speed_max`（`0`/`1200`）、`speed_threshold`/`release_ratio`（`720`/`0.72`）、`dot_radius`（`5`）、`trail_ms`/`trail_width`（`110`/`7`）。
 

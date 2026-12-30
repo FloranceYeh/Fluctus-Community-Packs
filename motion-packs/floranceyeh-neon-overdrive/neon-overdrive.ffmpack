@@ -1,10 +1,10 @@
 {
-  "format_version": 2,
+  "format_version": 3,
   "id": "neon-overdrive",
   "name": "霓虹过载 Neon Overdrive",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": "Filide-Fluctus-Cursor",
-  "description": "极限花活展示包：拉满 .ffmpack v2 声明式波形、物理输入映射、色相狂飙、描边暴涨、彗星拖尾、涟漪与粒子特效，专为炫技和压测而生。",
+  "description": "极限花活展示包：整合 .ffmpack v2/v3 全套特性——声明式波形、物理输入映射、色相狂飙、描边暴涨、彗星拖尾、伪 3D 侧转（rotate_x_deg/rotate_y_deg）、分层叠加路径（overlay_paths）、定向/内吸粒子发射器（emitters）与统一播放生命周期（playback），并收录波形充能环、圣剑斩击与奇点吸积盘。",
   "license": "MIT",
   "motions": [
     {
@@ -98,7 +98,7 @@
             ]
           ],
           "interpolation": "smoothstep",
-          "amount_param": "stretch_gain"
+          "amount": "stretch_gain"
         },
         "scale_across": {
           "input": "speed",
@@ -121,7 +121,7 @@
             ]
           ],
           "interpolation": "smoothstep",
-          "amount_param": "stretch_gain"
+          "amount": "stretch_gain"
         },
         "trail_opacity": {
           "input": "speed",
@@ -144,7 +144,7 @@
             ]
           ],
           "interpolation": "smoothstep",
-          "amount_param": "trail_boost"
+          "amount": "trail_boost"
         },
         "hue_shift_deg": {
           "input": "acceleration",
@@ -167,7 +167,7 @@
             ]
           ],
           "interpolation": "linear",
-          "amount_param": "hue_storm"
+          "amount": "hue_storm"
         },
         "stroke_scale": {
           "input": "acceleration",
@@ -494,7 +494,7 @@
             ]
           ],
           "interpolation": "smoothstep",
-          "amount_param": "blast"
+          "amount": "blast"
         },
         "particle_opacity": {
           "keys": [
@@ -512,7 +512,7 @@
             ]
           ],
           "interpolation": "smoothstep",
-          "amount_param": "blast"
+          "amount": "blast"
         },
         "scale_uniform": {
           "wave": {
@@ -523,7 +523,7 @@
             "phase": 0.0,
             "decay": 3.2
           },
-          "amount_param": "blast"
+          "amount": "blast"
         },
         "rotate_deg": {
           "wave": {
@@ -534,7 +534,7 @@
             "phase": 0.0,
             "decay": 3.5
           },
-          "amount_param": "blast"
+          "amount": "blast"
         },
         "stroke_scale": {
           "keys": [
@@ -921,7 +921,7 @@
             ]
           ],
           "interpolation": "linear",
-          "amount_param": "intensity"
+          "amount": "intensity"
         },
         "scale_uniform": {
           "wave": {
@@ -932,7 +932,7 @@
             "phase": 0.0,
             "decay": 0.0
           },
-          "amount_param": "intensity"
+          "amount": "intensity"
         },
         "stroke_scale": {
           "wave": {
@@ -953,7 +953,7 @@
             "phase": 0.25,
             "decay": 0.0
           },
-          "amount_param": "intensity"
+          "amount": "intensity"
         },
         "wave_amplitude": {
           "wave": {
@@ -978,6 +978,717 @@
           ]
         }
       }
+    },
+    {
+      "id": "charge-ring-wave",
+      "name": "波形充能环",
+      "description": "跟随光标视觉中心展开正弦波形进度环；长按默认停在终点保持，松手后平滑回退（所有播放参数均可在面板自定义）。",
+      "applies_to": [
+        "click",
+        "double_click",
+        "long_press"
+      ],
+      "pivot": "visual-center",
+      "playback": {
+        "duration_ms": 520,
+        "direction": "normal",
+        "repeat": "once",
+        "hold": "end",
+        "release": {
+          "mode": "rewind",
+          "duration_ms": 180
+        }
+      },
+      "params": [
+        {
+          "key": "duration_ms",
+          "type": "float",
+          "label": "动画时长",
+          "default": 520,
+          "min": 120,
+          "max": 3000,
+          "step": 20,
+          "unit": "ms"
+        },
+        {
+          "key": "playback_direction",
+          "type": "enum",
+          "label": "播放方向",
+          "default": "normal",
+          "options": [
+            {
+              "value": "normal",
+              "label": "正向"
+            },
+            {
+              "value": "reverse",
+              "label": "反向"
+            },
+            {
+              "value": "alternate",
+              "label": "往返"
+            }
+          ]
+        },
+        {
+          "key": "playback_repeat",
+          "type": "enum",
+          "label": "重复模式",
+          "default": "once",
+          "options": [
+            {
+              "value": "once",
+              "label": "单次"
+            },
+            {
+              "value": "loop",
+              "label": "循环"
+            }
+          ]
+        },
+        {
+          "key": "playback_hold",
+          "type": "enum",
+          "label": "按住保持",
+          "default": "end",
+          "options": [
+            {
+              "value": "none",
+              "label": "不保持"
+            },
+            {
+              "value": "end",
+              "label": "停在终点"
+            }
+          ]
+        },
+        {
+          "key": "release_mode",
+          "type": "enum",
+          "label": "释放模式",
+          "default": "rewind",
+          "options": [
+            {
+              "value": "snap",
+              "label": "立刻结束"
+            },
+            {
+              "value": "rewind",
+              "label": "最短回退 (u→0)"
+            },
+            {
+              "value": "rewind_timeline",
+              "label": "时间轴倒放 (t→0)"
+            },
+            {
+              "value": "finish",
+              "label": "播完当前周期"
+            }
+          ]
+        },
+        {
+          "key": "release_ms",
+          "type": "float",
+          "label": "回退时长",
+          "default": 180,
+          "min": 40,
+          "max": 2000,
+          "step": 20,
+          "unit": "ms"
+        }
+      ],
+      "channels": {
+        "overlay_progress": {
+          "keys": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "overlay_opacity": {
+          "keys": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.12,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "scale_uniform": {
+          "keys": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.85,
+              0.94
+            ],
+            [
+              1.0,
+              1.06
+            ]
+          ]
+        }
+      },
+      "overlay_paths": [
+        {
+          "shape": "arc",
+          "radius": 24.0,
+          "start_deg": -90.0,
+          "sweep_deg": 360.0,
+          "squash_y": 1.0,
+          "tilt_deg": 0.0,
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "stroke_width": 2.4,
+          "track_opacity": 0.22,
+          "cap": "round",
+          "trim_start": 0.0,
+          "trim_end": 1.0,
+          "wave": {
+            "kind": "sine",
+            "base": 0.0,
+            "amplitude": 1.6,
+            "frequency": 8.0,
+            "phase": 0.0,
+            "decay": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "excalibur-slash",
+      "name": "圣剑斩击",
+      "description": "跟随光标位置与旋转中轴，伪 3D 侧转收窄后迸发光柱与星芒并挥斩 120°。",
+      "applies_to": [
+        "click",
+        "double_click",
+        "long_press"
+      ],
+      "pivot": "visual-center",
+      "playback": {
+        "duration_ms": 680,
+        "direction": "normal",
+        "repeat": "once",
+        "hold": "none",
+        "release": {
+          "mode": "snap"
+        }
+      },
+      "params": [
+        {
+          "key": "duration_ms",
+          "type": "float",
+          "label": "动画时长",
+          "default": 680,
+          "min": 120,
+          "max": 3000,
+          "step": 20,
+          "unit": "ms"
+        },
+        {
+          "key": "playback_direction",
+          "type": "enum",
+          "label": "播放方向",
+          "default": "normal",
+          "options": [
+            {
+              "value": "normal",
+              "label": "正向"
+            },
+            {
+              "value": "reverse",
+              "label": "反向"
+            },
+            {
+              "value": "alternate",
+              "label": "往返"
+            }
+          ]
+        },
+        {
+          "key": "playback_repeat",
+          "type": "enum",
+          "label": "重复模式",
+          "default": "once",
+          "options": [
+            {
+              "value": "once",
+              "label": "单次"
+            },
+            {
+              "value": "loop",
+              "label": "循环"
+            }
+          ]
+        },
+        {
+          "key": "playback_hold",
+          "type": "enum",
+          "label": "按住保持",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "不保持"
+            },
+            {
+              "value": "end",
+              "label": "停在终点"
+            }
+          ]
+        },
+        {
+          "key": "release_mode",
+          "type": "enum",
+          "label": "释放模式",
+          "default": "snap",
+          "options": [
+            {
+              "value": "snap",
+              "label": "立刻结束"
+            },
+            {
+              "value": "rewind",
+              "label": "最短回退 (u→0)"
+            },
+            {
+              "value": "rewind_timeline",
+              "label": "时间轴倒放 (t→0)"
+            },
+            {
+              "value": "finish",
+              "label": "播完当前周期"
+            }
+          ]
+        },
+        {
+          "key": "release_ms",
+          "type": "float",
+          "label": "回退时长",
+          "default": 200,
+          "min": 40,
+          "max": 2000,
+          "step": 20,
+          "unit": "ms"
+        }
+      ],
+      "channels": {
+        "rotate_y_deg": {
+          "keys": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.18,
+              72.0
+            ],
+            [
+              0.46,
+              72.0
+            ],
+            [
+              0.62,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "rotate_deg": {
+          "keys": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.18,
+              0.0
+            ],
+            [
+              0.46,
+              0.0
+            ],
+            [
+              0.78,
+              120.0
+            ],
+            [
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "overlay_progress": {
+          "keys": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.18,
+              0.0
+            ],
+            [
+              0.42,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "overlay_opacity": {
+          "keys": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.18,
+              0.0
+            ],
+            [
+              0.26,
+              1.0
+            ],
+            [
+              0.58,
+              0.85
+            ],
+            [
+              0.82,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "overlay_paths": [
+        {
+          "shape": "line",
+          "from": [
+            0.0,
+            14.0
+          ],
+          "to": [
+            0.0,
+            -56.0
+          ],
+          "layer": "behind",
+          "space": "local",
+          "anchor": "visual-center",
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "stroke_width": 4.2,
+          "track_opacity": 0.0,
+          "cap": "round",
+          "trim_start": 0.0,
+          "trim_end": 1.0
+        }
+      ],
+      "emitters": [
+        {
+          "count": 14,
+          "shape": "star",
+          "layer": "front",
+          "space": "local",
+          "anchor": "visual-center",
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "angle_deg": -90.0,
+          "spread_deg": 32.0,
+          "speed_min": 18.0,
+          "speed_max": 48.0,
+          "size_start": 2.8,
+          "size_end": 0.4,
+          "gravity_y": 0.0,
+          "seed": 1337
+        }
+      ]
+    },
+    {
+      "id": "singularity-blackhole",
+      "name": "奇点吸积盘",
+      "description": "长按默认循环旋转蓄力，松手后自然收完当前周期；吸积盘对齐光标中心，喷流随中轴旋转。",
+      "applies_to": [
+        "click",
+        "double_click",
+        "long_press"
+      ],
+      "pivot": "visual-center",
+      "playback": {
+        "duration_ms": 760,
+        "direction": "normal",
+        "repeat": "loop",
+        "hold": "none",
+        "release": {
+          "mode": "finish"
+        }
+      },
+      "params": [
+        {
+          "key": "duration_ms",
+          "type": "float",
+          "label": "动画时长",
+          "default": 760,
+          "min": 120,
+          "max": 3000,
+          "step": 20,
+          "unit": "ms"
+        },
+        {
+          "key": "playback_direction",
+          "type": "enum",
+          "label": "播放方向",
+          "default": "normal",
+          "options": [
+            {
+              "value": "normal",
+              "label": "正向"
+            },
+            {
+              "value": "reverse",
+              "label": "反向"
+            },
+            {
+              "value": "alternate",
+              "label": "往返"
+            }
+          ]
+        },
+        {
+          "key": "playback_repeat",
+          "type": "enum",
+          "label": "重复模式",
+          "default": "loop",
+          "options": [
+            {
+              "value": "once",
+              "label": "单次"
+            },
+            {
+              "value": "loop",
+              "label": "循环"
+            }
+          ]
+        },
+        {
+          "key": "playback_hold",
+          "type": "enum",
+          "label": "按住保持",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "不保持"
+            },
+            {
+              "value": "end",
+              "label": "停在终点"
+            }
+          ]
+        },
+        {
+          "key": "release_mode",
+          "type": "enum",
+          "label": "释放模式",
+          "default": "finish",
+          "options": [
+            {
+              "value": "snap",
+              "label": "立刻结束"
+            },
+            {
+              "value": "rewind",
+              "label": "最短回退 (u→0)"
+            },
+            {
+              "value": "rewind_timeline",
+              "label": "时间轴倒放 (t→0)"
+            },
+            {
+              "value": "finish",
+              "label": "播完当前周期"
+            }
+          ]
+        },
+        {
+          "key": "release_ms",
+          "type": "float",
+          "label": "回退时长",
+          "default": 240,
+          "min": 40,
+          "max": 2000,
+          "step": 20,
+          "unit": "ms"
+        }
+      ],
+      "channels": {
+        "rotate_deg": {
+          "keys": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.5,
+              180.0
+            ],
+            [
+              1.0,
+              360.0
+            ]
+          ]
+        },
+        "overlay_progress": {
+          "keys": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.25,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "overlay_opacity": {
+          "keys": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.18,
+              1.0
+            ],
+            [
+              0.8,
+              0.75
+            ],
+            [
+              1.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "overlay_paths": [
+        {
+          "shape": "arc",
+          "radius": 28.0,
+          "start_deg": 180.0,
+          "sweep_deg": 180.0,
+          "squash_y": 0.34,
+          "tilt_deg": -24.0,
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "stroke_width": 2.8,
+          "track_opacity": 0.3,
+          "cap": "round",
+          "trim_start": 0.0,
+          "trim_end": 1.0
+        },
+        {
+          "shape": "arc",
+          "radius": 28.0,
+          "start_deg": 0.0,
+          "sweep_deg": 180.0,
+          "squash_y": 0.34,
+          "tilt_deg": -24.0,
+          "layer": "front",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "stroke_width": 2.8,
+          "track_opacity": 0.3,
+          "cap": "round",
+          "trim_start": 0.0,
+          "trim_end": 1.0
+        }
+      ],
+      "emitters": [
+        {
+          "count": 16,
+          "shape": "circle",
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "angle_deg": 0.0,
+          "spread_deg": 360.0,
+          "speed_min": -32.0,
+          "speed_max": -14.0,
+          "size_start": 1.6,
+          "size_end": 0.5,
+          "gravity_y": 0.0,
+          "seed": 2026
+        },
+        {
+          "count": 10,
+          "shape": "line",
+          "layer": "front",
+          "space": "local",
+          "anchor": "visual-center",
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "angle_deg": -114.0,
+          "spread_deg": 18.0,
+          "speed_min": 20.0,
+          "speed_max": 52.0,
+          "size_start": 2.4,
+          "size_end": 0.6,
+          "gravity_y": 0.0,
+          "seed": 99
+        }
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T13:51:01.131535+00:00",
+  "generated_at": "2026-12-30T05:05:50.528388+00:00",
   "packs": [
     {
       "type": "cursor",
@@ -390,14 +390,14 @@
     {
       "type": "motion",
       "name": "霓虹过载 Neon Overdrive",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "author": "Filide-Fluctus-Cursor",
       "directory": "motion-packs/floranceyeh-neon-overdrive",
       "file": "motion-packs/floranceyeh-neon-overdrive/neon-overdrive.ffmpack",
-      "size_bytes": 20641,
-      "sha256": "aed44d3e74998ee645bc6685f68ec2da161221a4dec55261f21678886f2a7f6d",
+      "size_bytes": 36384,
+      "sha256": "ed4d7bf9ad665e109289af3ce193813e849ea5cdd1730087e34b4d6564a47f2e",
       "previews": [],
-      "motion_count": 9,
+      "motion_count": 12,
       "preset_count": 0,
       "events": [
         "move",
@@ -422,9 +422,12 @@
         "反应堆过载",
         "搓盘霓虹",
         "信号风暴",
-        "赛博灯球"
+        "赛博灯球",
+        "波形充能环",
+        "圣剑斩击",
+        "奇点吸积盘"
       ],
-      "description": "极限花活展示包：拉满 .ffmpack v2 声明式波形、物理输入映射、色相狂飙、描边暴涨、彗星拖尾、涟漪与粒子特效，专为炫技和压测而生。",
+      "description": "极限花活展示包：整合 .ffmpack v2/v3 全套特性——声明式波形、物理输入映射、色相狂飙、描边暴涨、彗星拖尾、伪 3D 侧转（rotate_x_deg/rotate_y_deg）、分层叠加路径（overlay_paths）、定向/内吸粒子发射器（emitters）与统一播放生命周期（playback），并收录波形充能环、圣剑斩击与奇点吸积盘。",
       "license": "MIT"
     }
   ]
