@@ -1,21 +1,27 @@
 {
   "format_version": 3,
   "name": "Excalibur Faithful",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Filide-Fluctus-Cursor",
   "min_ffc_version": "2.4.0",
   "motions": [
     {
       "id": "excalibur-faithful",
       "name": "誓约胜利之剑（还原版）",
-      "description": "按参考图重绘（圆头版，光标即剑柄）：暗蓝法阵光环、象牙白剑刃与中脊高光、倒拱形香槟金护手与深蓝剑根纹饰，蓄力震鸣后疾刺短刃并停顿，护手展开并持续喷焰后剑刃暴涨。",
+      "description": "暗蓝法阵光环、象牙白剑刃与中脊高光、倒拱形香槟金护手与深蓝剑根纹饰，蓄力震鸣后疾刺短刃并停顿，护手展开并持续喷焰后剑刃暴涨。",
       "applies_to": [
         "long_press"
       ],
       "pivot": "hotspot",
       "playback": {
         "duration_ms": 1850,
-        "hold": "end"
+        "direction": "normal",
+        "repeat": "once",
+        "hold": "end",
+        "release": {
+          "mode": "rewind_timeline",
+          "duration_ms": 480
+        }
       },
       "params": [
         {
@@ -27,6 +33,108 @@
           "max": 1.6,
           "step": 0.05,
           "unit": "×"
+        },
+        {
+          "key": "duration_ms",
+          "type": "float",
+          "label": "蓄力时长",
+          "group": "播放与回退",
+          "default": 1850,
+          "min": 300,
+          "max": 6000,
+          "step": 50,
+          "unit": " ms"
+        },
+        {
+          "key": "playback_direction",
+          "type": "enum",
+          "label": "播放方向",
+          "group": "播放与回退",
+          "default": "normal",
+          "options": [
+            {
+              "value": "normal",
+              "label": "正向"
+            },
+            {
+              "value": "reverse",
+              "label": "反向"
+            },
+            {
+              "value": "alternate",
+              "label": "往返"
+            }
+          ]
+        },
+        {
+          "key": "playback_repeat",
+          "type": "enum",
+          "label": "循环模式",
+          "group": "播放与回退",
+          "default": "once",
+          "options": [
+            {
+              "value": "once",
+              "label": "单次"
+            },
+            {
+              "value": "loop",
+              "label": "无限循环"
+            }
+          ]
+        },
+        {
+          "key": "playback_hold",
+          "type": "enum",
+          "label": "末尾保持",
+          "group": "播放与回退",
+          "default": "end",
+          "options": [
+            {
+              "value": "end",
+              "label": "保持末帧"
+            },
+            {
+              "value": "none",
+              "label": "不保持"
+            }
+          ]
+        },
+        {
+          "key": "release_mode",
+          "type": "enum",
+          "label": "松手回退模式",
+          "group": "播放与回退",
+          "default": "rewind_timeline",
+          "options": [
+            {
+              "value": "rewind_timeline",
+              "label": "按时间轴回退"
+            },
+            {
+              "value": "rewind",
+              "label": "平滑回退到起点"
+            },
+            {
+              "value": "finish",
+              "label": "播完当前周期"
+            },
+            {
+              "value": "snap",
+              "label": "立即结束"
+            }
+          ]
+        },
+        {
+          "key": "release_ms",
+          "type": "float",
+          "label": "回退时长",
+          "group": "播放与回退",
+          "default": 480,
+          "min": 16,
+          "max": 3000,
+          "step": 16,
+          "unit": " ms"
         }
       ],
       "channels": {
