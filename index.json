@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T11:05:49.254381+00:00",
+  "generated_at": "2026-12-30T11:11:59.342831+00:00",
   "packs": [
     {
       "type": "cursor",
@@ -296,6 +296,32 @@
       "supports_path_invert": false,
       "description": "叶脉箭头、双叶手套和羽毛笔，等待时绿光围绕一株小芽转动。含浅色/深色两版，各覆盖 30 种光标状态（17 标准 + 13 扩展），支持种子色。\n适配 Filide Fluctus Cursor 1.4.0 及以上版本。",
       "license": "MIT"
+    },
+    {
+      "type": "motion",
+      "name": "Excalibur Faithful",
+      "version": "1.0.0",
+      "author": "Filide-Fluctus-Cursor",
+      "directory": "motion-packs/floranceyeh-excalibur-faithful",
+      "file": "motion-packs/floranceyeh-excalibur-faithful/fluctus-excalibur-faithful.ffmpack",
+      "size_bytes": 19063,
+      "sha256": "837fab9e3fc50c478fee97d8f636fc8fd05af62d9bf188fc2b2767e1163b61c5",
+      "previews": [],
+      "motion_count": 1,
+      "preset_count": 0,
+      "events": [
+        "long_press"
+      ],
+      "uses_physical_inputs": false,
+      "uses_declarative_waves": false,
+      "uses_effects": false,
+      "uses_operators": false,
+      "motion_names": [
+        "誓约胜利之剑（还原版）"
+      ],
+      "description": "Excalibur Faithful（誓约胜利之剑） — 一款基于 Filide Fluctus Cursor v2.4.0+ 分层时间窗、动态轨道与混合模式打造的 long_press 蓄力动效包（format_version: 3）。",
+      "license": "MIT",
+      "min_ffc_version": "2.4.0"
     },
     {
       "type": "motion",

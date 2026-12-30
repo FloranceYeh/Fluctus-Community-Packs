@@ -1,0 +1,899 @@
+{
+  "format_version": 3,
+  "name": "Excalibur Faithful",
+  "version": "1.0.0",
+  "author": "Filide-Fluctus-Cursor",
+  "min_ffc_version": "2.4.0",
+  "motions": [
+    {
+      "id": "excalibur-faithful",
+      "name": "誓约胜利之剑（还原版）",
+      "description": "按参考图重绘（圆头版，光标即剑柄）：暗蓝法阵光环、象牙白剑刃与中脊高光、倒拱形香槟金护手与深蓝剑根纹饰，蓄力震鸣后疾刺短刃并停顿，护手展开并持续喷焰后剑刃暴涨。",
+      "applies_to": [
+        "long_press"
+      ],
+      "pivot": "hotspot",
+      "playback": {
+        "duration_ms": 1850,
+        "hold": "end"
+      },
+      "params": [
+        {
+          "key": "strength",
+          "type": "float",
+          "label": "整体强度",
+          "default": 1.0,
+          "min": 0.4,
+          "max": 1.6,
+          "step": 0.05,
+          "unit": "×"
+        }
+      ],
+      "channels": {
+        "translate_across": {
+          "interpolation": "linear",
+          "amount": "strength",
+          "keys": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.025,
+              -2.0
+            ],
+            [
+              0.05,
+              2.3
+            ],
+            [
+              0.075,
+              -2.7
+            ],
+            [
+              0.1,
+              2.7
+            ],
+            [
+              0.125,
+              -2.3
+            ],
+            [
+              0.15,
+              1.9
+            ],
+            [
+              0.175,
+              -1.3
+            ],
+            [
+              0.2,
+              0.8
+            ],
+            [
+              0.23,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "rotate_deg": {
+          "interpolation": "linear",
+          "amount": "strength",
+          "keys": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.03,
+              -3.0
+            ],
+            [
+              0.06,
+              3.4
+            ],
+            [
+              0.09,
+              -3.4
+            ],
+            [
+              0.12,
+              2.9
+            ],
+            [
+              0.16,
+              -2.0
+            ],
+            [
+              0.2,
+              1.0
+            ],
+            [
+              0.23,
+              0.0
+            ],
+            [
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        "scale_along": {
+          "interpolation": "smoothstep",
+          "amount": "strength",
+          "keys": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.16,
+              0.9
+            ],
+            [
+              0.26,
+              1.04
+            ],
+            [
+              0.62,
+              1.06
+            ],
+            [
+              1.0,
+              1.15
+            ]
+          ]
+        },
+        "scale_across": {
+          "interpolation": "smoothstep",
+          "amount": "strength",
+          "keys": [
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.16,
+              1.07
+            ],
+            [
+              0.26,
+              0.97
+            ],
+            [
+              1.0,
+              0.94
+            ]
+          ]
+        },
+        "overlay_opacity": {
+          "interpolation": "smoothstep",
+          "keys": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.18,
+              0.0
+            ],
+            [
+              0.21,
+              1.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ]
+        }
+      },
+      "overlay_paths": [
+        {
+          "shape": "arc",
+          "radius": 28.0,
+          "start_deg": 0.0,
+          "sweep_deg": 360.0,
+          "squash_y": 1.0,
+          "tilt_deg": 0.0,
+          "layer": "behind",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [
+            0.0,
+            -28.0
+          ],
+          "stroke_width": 1.6,
+          "track_opacity": 0.0,
+          "cap": "round",
+          "trim_start": 0.0,
+          "trim_end": 1.0,
+          "color": [
+            42,
+            98,
+            198
+          ],
+          "blend_mode": "screen",
+          "window": [
+            0.32,
+            0.92
+          ],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": {
+              "interpolation": "smoothstep",
+              "keys": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.55,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0
+                ]
+              ]
+            },
+            "radius": {
+              "interpolation": "smoothstep",
+              "keys": [
+                [
+                  0.0,
+                  14.0
+                ],
+                [
+                  0.55,
+                  28.0
+                ],
+                [
+                  1.0,
+                  32.0
+                ]
+              ]
+            },
+            "opacity": {
+              "interpolation": "smoothstep",
+              "keys": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.22,
+                  0.52
+                ],
+                [
+                  1.0,
+                  0.42
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "shape": "line",
+          "from": [
+            0.0,
+            0.0
+          ],
+          "to": [
+            0.0,
+            -106.0
+          ],
+          "layer": "behind",
+          "space": "local",
+          "anchor": "hotspot",
+          "stroke_width": 4.2,
+          "track_opacity": 0.0,
+          "cap": "round",
+          "trim_start": 0.0,
+          "trim_end": 1.0,
+          "color": [
+            255,
+            212,
+            92
+          ],
+          "blend_mode": "screen",
+          "window": [
+            0.62,
+            1.0
+          ],
+          "tracks": {
+            "progress": {
+              "interpolation": "smoothstep",
+              "keys": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.45,
+                  0.68
+                ],
+                [
+                  1.0,
+                  1.0
+                ]
+              ]
+            },
+            "stroke_scale": {
+              "interpolation": "smoothstep",
+              "keys": [
+                [
+                  0.0,
+                  1.4
+                ],
+                [
+                  0.45,
+                  3.8
+                ],
+                [
+                  1.0,
+                  6.2
+                ]
+              ]
+            },
+            "opacity": {
+              "interpolation": "smoothstep",
+              "keys": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.2,
+                  0.55
+                ],
+                [
+                  1.0,
+                  0.46
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "shape": "line",
+          "from": [
+            0.0,
+            -2.0
+          ],
+          "to": [
+            0.0,
+            -96.0
+          ],
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "stroke_width": 3.4,
+          "track_opacity": 0.0,
+          "cap": "round",
+          "trim_start": 0.0,
+          "trim_end": 1.0,
+          "color": [
+            255,
+            246,
+            214
+          ],
+          "blend_mode": "normal",
+          "window": [
+            0.2,
+            1.0
+          ],
+          "tracks": {
+            "progress": {
+              "interpolation": "smoothstep",
+              "keys": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.125,
+                  0.38
+                ],
+                [
+                  0.525,
+                  0.38
+                ],
+                [
+                  0.82,
+                  0.9
+                ],
+                [
+                  1.0,
+                  1.0
+                ]
+              ]
+            },
+            "stroke_scale": {
+              "interpolation": "smoothstep",
+              "keys": [
+                [
+                  0.0,
+                  0.8
+                ],
+                [
+                  0.125,
+                  1.05
+                ],
+                [
+                  0.525,
+                  1.05
+                ],
+                [
+                  0.8,
+                  2.2
+                ],
+                [
+                  1.0,
+                  2.8
+                ]
+              ]
+            },
+            "opacity": {
+              "interpolation": "smoothstep",
+              "keys": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.04,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "shape": "line",
+          "from": [
+            0.0,
+            -6.0
+          ],
+          "to": [
+            0.0,
+            -98.0
+          ],
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "stroke_width": 1.4,
+          "track_opacity": 0.0,
+          "cap": "round",
+          "trim_start": 0.0,
+          "trim_end": 1.0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "blend_mode": "add",
+          "window": [
+            0.2,
+            1.0
+          ],
+          "tracks": {
+            "progress": {
+              "interpolation": "smoothstep",
+              "keys": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.125,
+                  0.36
+                ],
+                [
+                  0.525,
+                  0.36
+                ],
+                [
+                  0.82,
+                  0.92
+                ],
+                [
+                  1.0,
+                  1.0
+                ]
+              ]
+            },
+            "stroke_scale": {
+              "interpolation": "smoothstep",
+              "keys": [
+                [
+                  0.0,
+                  0.8
+                ],
+                [
+                  0.125,
+                  1.0
+                ],
+                [
+                  0.525,
+                  1.0
+                ],
+                [
+                  0.82,
+                  1.5
+                ],
+                [
+                  1.0,
+                  1.9
+                ]
+              ]
+            },
+            "opacity": {
+              "interpolation": "smoothstep",
+              "keys": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.05,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "shape": "arc",
+          "radius": 36.0,
+          "start_deg": -123.0,
+          "sweep_deg": 66.0,
+          "squash_y": 1.0,
+          "tilt_deg": 0.0,
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [
+            0.0,
+            32.0
+          ],
+          "stroke_width": 5.6,
+          "track_opacity": 0.0,
+          "cap": "round",
+          "trim_start": 0.0,
+          "trim_end": 1.0,
+          "color": [
+            238,
+            216,
+            132
+          ],
+          "blend_mode": "normal",
+          "window": [
+            0.38,
+            0.58
+          ],
+          "window_outside": "hold",
+          "tracks": {
+            "trim_start": {
+              "interpolation": "smoothstep",
+              "keys": [
+                [
+                  0.0,
+                  0.5
+                ],
+                [
+                  0.82,
+                  0.0
+                ],
+                [
+                  1.0,
+                  0.0
+                ]
+              ]
+            },
+            "trim_end": {
+              "interpolation": "smoothstep",
+              "keys": [
+                [
+                  0.0,
+                  0.5
+                ],
+                [
+                  0.82,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0
+                ]
+              ]
+            },
+            "opacity": {
+              "interpolation": "smoothstep",
+              "keys": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.16,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "shape": "line",
+          "from": [
+            0.0,
+            -5.0
+          ],
+          "to": [
+            0.0,
+            -21.0
+          ],
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "stroke_width": 5.0,
+          "track_opacity": 0.0,
+          "cap": "round",
+          "trim_start": 0.0,
+          "trim_end": 1.0,
+          "color": [
+            22,
+            34,
+            96
+          ],
+          "blend_mode": "normal",
+          "window": [
+            0.38,
+            0.56
+          ],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": {
+              "interpolation": "smoothstep",
+              "keys": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.75,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0
+                ]
+              ]
+            },
+            "opacity": {
+              "interpolation": "smoothstep",
+              "keys": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.2,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "shape": "line",
+          "from": [
+            0.0,
+            -7.0
+          ],
+          "to": [
+            0.0,
+            -18.5
+          ],
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "stroke_width": 1.4,
+          "track_opacity": 0.0,
+          "cap": "round",
+          "trim_start": 0.0,
+          "trim_end": 1.0,
+          "color": [
+            242,
+            220,
+            132
+          ],
+          "blend_mode": "normal",
+          "window": [
+            0.42,
+            0.58
+          ],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": {
+              "interpolation": "smoothstep",
+              "keys": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.8,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0
+                ]
+              ]
+            },
+            "opacity": {
+              "interpolation": "smoothstep",
+              "keys": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.2,
+                  1.0
+                ],
+                [
+                  1.0,
+                  1.0
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "emitters": [
+        {
+          "count": 14,
+          "shape": "star",
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [
+            -8.0,
+            -2.0
+          ],
+          "angle_deg": 172.0,
+          "spread_deg": 20.0,
+          "speed_min": 18.0,
+          "speed_max": 44.0,
+          "size_start": 2.4,
+          "size_end": 0.25,
+          "gravity_y": 0.0,
+          "seed": 701,
+          "life_stagger": 0.65,
+          "color": [
+            255,
+            232,
+            146
+          ],
+          "blend_mode": "add",
+          "window": [
+            0.4,
+            0.9
+          ]
+        },
+        {
+          "count": 14,
+          "shape": "star",
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [
+            8.0,
+            -2.0
+          ],
+          "angle_deg": 8.0,
+          "spread_deg": 20.0,
+          "speed_min": 18.0,
+          "speed_max": 44.0,
+          "size_start": 2.4,
+          "size_end": 0.25,
+          "gravity_y": 0.0,
+          "seed": 702,
+          "life_stagger": 0.65,
+          "color": [
+            255,
+            232,
+            146
+          ],
+          "blend_mode": "add",
+          "window": [
+            0.4,
+            0.9
+          ]
+        },
+        {
+          "count": 12,
+          "shape": "circle",
+          "layer": "behind",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [
+            -10.0,
+            -2.0
+          ],
+          "angle_deg": 170.0,
+          "spread_deg": 32.0,
+          "speed_min": 24.0,
+          "speed_max": 52.0,
+          "size_start": 1.6,
+          "size_end": 0.2,
+          "gravity_y": 0.0,
+          "seed": 801,
+          "life_stagger": 0.68,
+          "color": [
+            72,
+            134,
+            240
+          ],
+          "blend_mode": "add",
+          "window": [
+            0.42,
+            0.92
+          ]
+        },
+        {
+          "count": 12,
+          "shape": "circle",
+          "layer": "behind",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [
+            10.0,
+            -2.0
+          ],
+          "angle_deg": 10.0,
+          "spread_deg": 32.0,
+          "speed_min": 24.0,
+          "speed_max": 52.0,
+          "size_start": 1.6,
+          "size_end": 0.2,
+          "gravity_y": 0.0,
+          "seed": 802,
+          "life_stagger": 0.68,
+          "color": [
+            72,
+            134,
+            240
+          ],
+          "blend_mode": "add",
+          "window": [
+            0.42,
+            0.92
+          ]
+        }
+      ]
+    }
+  ]
+}
