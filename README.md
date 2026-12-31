@@ -73,7 +73,7 @@ python scripts\render_cursor_preview.py .\cursor-packs\floranceyeh-filide-cursor
 <!-- PACKS_TABLE_START -->
 | 类型 | 名称 | 版本 | 作者 | 文件 | 预览 |
 | --- | --- | --- | --- | --- | --- |
-| 挂件 | System HUD | 1.3.0 | FloranceYeh | [system-hud.ffapack](attachment-packs/floranceyeh-system-hud/system-hud.ffapack) | — |
+| 挂件 | System HUD | 1.3.0 | Filide-Fluctus-Cursor | [system-hud.ffapack](attachment-packs/floranceyeh-system-hud/system-hud.ffapack) | — |
 | 光标 | Filide Cursor | 1.0.0 | FloranceYeh | [filide-cursor.ffcpack](cursor-packs/floranceyeh-filide-cursor/filide-cursor.ffcpack) | [preview-light.png](cursor-packs/floranceyeh-filide-cursor/preview-light.png)、[preview-dark.png](cursor-packs/floranceyeh-filide-cursor/preview-dark.png) |
 | 光标 | FIlide Cursor (Bitmap) | 1.0.1 | FloranceYeh | [filide-cursor-bitmap.ffcpack](cursor-packs/floranceyeh-filide-cursor-bitmap/filide-cursor-bitmap.ffcpack) | [preview-light.png](cursor-packs/floranceyeh-filide-cursor-bitmap/preview-light.png)、[preview-dark.png](cursor-packs/floranceyeh-filide-cursor-bitmap/preview-dark.png) |
 | 光标 | Filide Halo | 1.0.0 | FloranceYeh | [filide-halo.ffcpack](cursor-packs/floranceyeh-filide-halo/filide-halo.ffcpack) | [preview-light.png](cursor-packs/floranceyeh-filide-halo/preview-light.png)、[preview-dark.png](cursor-packs/floranceyeh-filide-halo/preview-dark.png) |
@@ -88,7 +88,9 @@ python scripts\render_cursor_preview.py .\cursor-packs\floranceyeh-filide-cursor
 | 光标 | 蜜桃猫爪 · Peach Paws | 1.0.0 | linnin233 · GPT | [peach-paws.ffcpack](cursor-packs/linnin233-peach-paws/peach-paws.ffcpack) | [preview-light.png](cursor-packs/linnin233-peach-paws/preview-light.png)、[preview-dark.png](cursor-packs/linnin233-peach-paws/preview-dark.png) |
 | 光标 | 赤焰引擎 · Redline | 1.0.0 | linnin233 · GPT | [redline.ffcpack](cursor-packs/linnin233-redline/redline.ffcpack) | [preview-light.png](cursor-packs/linnin233-redline/preview-light.png)、[preview-dark.png](cursor-packs/linnin233-redline/preview-dark.png) |
 | 光标 | 青柠新芽 · Lime Sprout | 1.0.0 | linnin233 · GPT | [lime-sprout.ffcpack](cursor-packs/linnin233-lime-sprout/lime-sprout.ffcpack) | [preview-light.png](cursor-packs/linnin233-lime-sprout/preview-light.png)、[preview-dark.png](cursor-packs/linnin233-lime-sprout/preview-dark.png) |
+| 动效 | Excalibur Faithful | 1.1.0 | Filide-Fluctus-Cursor | [fluctus-excalibur-faithful.ffmpack](motion-packs/floranceyeh-excalibur-faithful/fluctus-excalibur-faithful.ffmpack) | — |
 | 动效 | Fluctus Extra | 1.1.0 | Filide-Fluctus-Cursor | [fluctus-extra.ffmpack](motion-packs/floranceyeh-fluctus-extra/fluctus-extra.ffmpack) | — |
 | 动效 | Fluctus Motion | 1.0.0 | Filide-Fluctus-Cursor | [fluctus-motion.ffmpack](motion-packs/floranceyeh-fluctus-motion/fluctus-motion.ffmpack) | — |
+| 动效 | 星穹器物志 Astral Grimoire | 3.2.0 | linnin233 & Antigravity | [astral-grimoire.ffmpack](motion-packs/linnin233-astral-grimoire/astral-grimoire.ffmpack) | [preview-light.png](motion-packs/linnin233-astral-grimoire/preview-light.png)、[preview-dark.png](motion-packs/linnin233-astral-grimoire/preview-dark.png)、[preview.gif](motion-packs/linnin233-astral-grimoire/preview.gif) |
 | 动效 | 霓虹过载 Neon Overdrive | 2.0.0 | Filide-Fluctus-Cursor | [neon-overdrive.ffmpack](motion-packs/floranceyeh-neon-overdrive/neon-overdrive.ffmpack) | — |
 <!-- PACKS_TABLE_END -->
