@@ -1,5 +1,5 @@
 name: 投稿社区拓展包
-description: 提交 .ffcpack 光标包或 .ffmpack 动效包
+description: 提交 .ffcpack 光标包、.ffmpack 动效包或 .ffapack 挂件包
 title: "[Submission] "
 labels:
   - submission
@@ -11,6 +11,7 @@ body:
       options:
         - 光标包（.ffcpack）
         - 动效包（.ffmpack）
+        - 挂件包（.ffapack）
     validations:
       required: true
   - type: input
@@ -44,7 +45,7 @@ body:
     id: attachments
     attributes:
       label: 附件
-      description: 请把 .ffcpack 或 .ffmpack 打成一个 .zip 后拖入。预览图（PNG/GIF）可选；光标包未附图时会在批准入库时根据包内主题自动生成。Bot 会自动预检附件。
+      description: 请把 .ffcpack、.ffmpack 或 .ffapack 打成一个 .zip 后拖入。预览图（PNG/GIF）可选；光标包未附图时会在批准入库时根据包内主题自动生成。Bot 会自动预检附件。
       placeholder: 将文件拖到这里
     validations:
       required: true

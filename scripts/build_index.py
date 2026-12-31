@@ -191,7 +191,7 @@ def motion_capabilities(data: dict) -> dict:
 
 
 def pack_record(kind: str, directory: Path, errors: list[str]) -> dict | None:
-    extension = ".ffcpack" if kind == "cursor" else ".ffmpack"
+    extension = {"cursor": ".ffcpack", "motion": ".ffmpack", "attachment": ".ffapack"}[kind]
     files = sorted(directory.glob(f"*{extension}"))
     if len(files) != 1:
         fail(errors, f"{directory.relative_to(ROOT)}: expected exactly one {extension} file")
@@ -202,7 +202,7 @@ def pack_record(kind: str, directory: Path, errors: list[str]) -> dict | None:
     data = load_json(pack_file, errors)
     if data is None:
         return None
-    version_key = "schema_version" if kind == "cursor" else "format_version"
+    version_key = "format_version" if kind == "motion" else "schema_version"
     version_value = data.get(version_key)
     if isinstance(version_value, bool) or not isinstance(version_value, int):
         fail(errors, f"{pack_file.relative_to(ROOT)}: {version_key} must be an integer")
@@ -229,6 +229,21 @@ def pack_record(kind: str, directory: Path, errors: list[str]) -> dict | None:
     if kind == "cursor":
         record["item_count"] = count_items(data.get("cursors"))
         record.update(cursor_capabilities(data))
+    elif kind == "attachment":
+        attachments = data.get("attachments")
+        record["attachment_count"] = count_items(attachments)
+        if isinstance(attachments, list):
+            record["uses_signals"] = any(
+                isinstance(a, dict) and a.get("signals") is not None
+                for a in attachments
+            )
+            names = [
+                str(a.get("name") or a.get("id")).strip()
+                for a in attachments
+                if isinstance(a, dict) and (a.get("name") or a.get("id"))
+            ]
+            if names:
+                record["attachment_names"] = names
     else:
         motions = data.get("motions")
         record["motion_count"] = count_items(motions)
@@ -258,7 +273,7 @@ def build_records() -> tuple[list[dict], list[str]]:
     errors: list[str] = []
     seen_names: dict[str, str] = {}
     seen_dirs: dict[str, str] = {}
-    for kind, root_name in (("cursor", "cursor-packs"), ("motion", "motion-packs")):
+    for kind, root_name in (("cursor", "cursor-packs"), ("motion", "motion-packs"), ("attachment", "attachment-packs")):
         root = ROOT / root_name
         for directory in sorted(p for p in root.iterdir() if p.is_dir() and p.name != ".git"):
             relative = directory.relative_to(ROOT).as_posix()
@@ -285,7 +300,7 @@ def update_readme(records: list[dict]) -> str:
     table = [start, "| 类型 | 名称 | 版本 | 作者 | 文件 | 预览 |", "| --- | --- | --- | --- | --- | --- |"]
     for item in records:
         previews = "、".join(f"[{Path(p).name}]({p})" for p in item["previews"]) or "—"
-        table.append(f"| {'光标' if item['type'] == 'cursor' else '动效'} | {item['name']} | {item['version']} | {item.get('author') or '—'} | [{Path(item['file']).name}]({item['file']}) | {previews} |")
+        table.append(f"| {'光标' if item['type'] == 'cursor' else ('动效' if item['type'] == 'motion' else '挂件')} | {item['name']} | {item['version']} | {item.get('author') or '—'} | [{Path(item['file']).name}]({item['file']}) | {previews} |")
     table.append(end)
     replacement = "\n".join(table)
     if start in original and end in original:

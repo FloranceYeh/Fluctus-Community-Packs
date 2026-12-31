@@ -22,7 +22,7 @@ MAX_FILE_BYTES = 5 * 1024 * 1024
 MAX_TOTAL_BYTES = 10 * 1024 * 1024
 URL_RE = re.compile(r"https?://[^\s<>\)\]\"']+")
 MARKDOWN_LINK_RE = re.compile(r"\[([^]]+)\]\((https?://[^)]+)\)")
-PACK_EXTENSIONS = {".ffcpack": "cursor", ".ffmpack": "motion"}
+PACK_EXTENSIONS = {".ffcpack": "cursor", ".ffmpack": "motion", ".ffapack": "attachment"}
 PREVIEW_EXTENSIONS = {".png", ".gif"}
 
 
@@ -58,7 +58,7 @@ def validate_json(path: Path, kind: str) -> tuple[dict | None, list[str]]:
         return None, [f"{path.name}: invalid JSON ({exc})"]
     if not isinstance(data, dict):
         return None, [f"{path.name}: top-level value must be an object"]
-    key = "schema_version" if kind == "cursor" else "format_version"
+    key = "format_version" if kind == "motion" else "schema_version"
     if isinstance(data.get(key), bool) or not isinstance(data.get(key), int):
         errors.append(f"{path.name}: {key} must be an integer")
     for required in ("name", "version"):
@@ -133,7 +133,7 @@ def report(
     if errors:
         lines += ["❌ **预检未通过**", ""] + [f"- {error}" for error in errors]
     else:
-        key = "cursors" if kind == "cursor" else "motions"
+        key = {"cursor": "cursors", "motion": "motions", "attachment": "attachments"}[kind]
         value = data.get(key, [])
         if kind == "cursor" and isinstance(value, dict):
             count = sum(len(theme) if isinstance(theme, dict) else 0 for theme in value.values())
@@ -148,7 +148,7 @@ def report(
         lines += [
             "✅ **预检通过 ✓**",
             "",
-            f"- 类型：{'光标包' if kind == 'cursor' else '动效包'}",
+            f"- 类型：{'光标包' if kind == 'cursor' else ('动效包' if kind == 'motion' else '挂件包')}",
             f"- 包名：{data.get('name', '')}",
             f"- 版本：{data.get('version', '')}",
             f"- 作者：{data.get('author') or '未填写'}",
@@ -198,7 +198,7 @@ def process(mode: str, issue_body: str, author: str, license_value: str = "", de
     urls = urls_from_issue(issue_body)
     zip_urls, preview_urls = attachment_urls(issue_body)
     if len(zip_urls) != 1:
-        return "## Fluctus Community Packs 预检结果\n\n❌ **预检未通过**\n\n- 需要在 Issue 中附加一个 zip 文件，内含一个 .ffcpack 或 .ffmpack。"
+        return "## Fluctus Community Packs 预检结果\n\n❌ **预检未通过**\n\n- 需要在 Issue 中附加一个 zip 文件，内含一个 .ffcpack、.ffmpack 或 .ffapack。"
     with tempfile.TemporaryDirectory(prefix="fluctus-submission-") as temporary:
         work = Path(temporary)
         try:
@@ -211,7 +211,7 @@ def process(mode: str, issue_body: str, author: str, license_value: str = "", de
             files = safe_extract(archive, extracted)
             found = find_pack(extracted)
             if found is None:
-                return "## Fluctus Community Packs 预检结果\n\n❌ **预检未通过**\n\n- 压缩包必须且只能包含一个 .ffcpack 或 .ffmpack 文件。"
+                return "## Fluctus Community Packs 预检结果\n\n❌ **预检未通过**\n\n- 压缩包必须且只能包含一个 .ffcpack、.ffmpack 或 .ffapack 文件。"
             pack, kind = found
             data, errors = validate_json(pack, kind)
             preview_files = [path for path in files if path.suffix.lower() in PREVIEW_EXTENSIONS]
@@ -235,7 +235,8 @@ def process(mode: str, issue_body: str, author: str, license_value: str = "", de
                 generated_preview_count,
             )
             if mode == "apply" and not errors and data is not None:
-                directory = ROOT / ("cursor-packs" if kind == "cursor" else "motion-packs") / (slug(author) + "-" + slug(str(data["name"])))
+                dir_map = {"cursor": "cursor-packs", "motion": "motion-packs", "attachment": "attachment-packs"}
+                directory = ROOT / dir_map[kind] / (slug(author) + "-" + slug(str(data["name"])))
                 if directory.exists():
                     raise ValueError("destination already exists: " + str(directory.relative_to(ROOT)))
                 directory.mkdir(parents=True)

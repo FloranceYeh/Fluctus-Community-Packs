@@ -1,7 +1,31 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T05:48:24.300042+00:00",
+  "generated_at": "2026-12-31T15:19:40.438375+00:00",
   "packs": [
+    {
+      "type": "attachment",
+      "name": "System HUD",
+      "version": "1.3.0",
+      "author": "FloranceYeh",
+      "directory": "attachment-packs/floranceyeh-system-hud",
+      "file": "attachment-packs/floranceyeh-system-hud/system-hud.ffapack",
+      "size_bytes": 18629,
+      "sha256": "3c5fa3c752fe6b186c05b84ff591a34c75e2724db8b2e1349ca9129a94d52297",
+      "previews": [],
+      "attachment_count": 6,
+      "uses_signals": true,
+      "attachment_names": [
+        "analog_clock",
+        "digital_clock",
+        "ime_badge",
+        "battery_hud",
+        "perf_cpu",
+        "perf_mem"
+      ],
+      "description": "官方系统状态挂件包：包含指针时钟、数字时钟、输入法中英文/大写角标、带波浪进度环的电量显示、CPU 与内存占用 6 个挂件。",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/FloranceYeh/Filide-Fluctus-Cursor"
+    },
     {
       "type": "cursor",
       "name": "Filide Cursor",
@@ -299,32 +323,6 @@
     },
     {
       "type": "motion",
-      "name": "Excalibur Faithful",
-      "version": "1.1.0",
-      "author": "Filide-Fluctus-Cursor",
-      "directory": "motion-packs/floranceyeh-excalibur-faithful",
-      "file": "motion-packs/floranceyeh-excalibur-faithful/fluctus-excalibur-faithful.ffmpack",
-      "size_bytes": 21670,
-      "sha256": "2c71e05c0f6993e5849b9dd863c8c681e9a012cf9cde4ce205c47b0b231cb159",
-      "previews": [],
-      "motion_count": 1,
-      "preset_count": 0,
-      "events": [
-        "long_press"
-      ],
-      "uses_physical_inputs": false,
-      "uses_declarative_waves": false,
-      "uses_effects": false,
-      "uses_operators": false,
-      "motion_names": [
-        "Ex---calibur"
-      ],
-      "description": "Excalibur Faithful（誓约胜利之剑） — 一款基于 Filide Fluctus Cursor v2.4.0+ 分层时间窗、动态轨道与混合模式打造的 long_press 蓄力动效包（format_version: 3）。",
-      "license": "MIT",
-      "min_ffc_version": "2.4.0"
-    },
-    {
-      "type": "motion",
       "name": "Fluctus Extra",
       "version": "1.1.0",
       "author": "Filide-Fluctus-Cursor",
@@ -415,83 +413,13 @@
     },
     {
       "type": "motion",
-      "name": "星穹器物志 Astral Grimoire",
-      "version": "3.2.0",
-      "author": "linnin233 & Antigravity",
-      "directory": "motion-packs/linnin233-astral-grimoire",
-      "file": "motion-packs/linnin233-astral-grimoire/astral-grimoire.ffmpack",
-      "size_bytes": 353945,
-      "sha256": "9ea2b5cbc9367853a2c1ac0e0c6d2159ee9c5849f8f6854c456090b0ad6e8098",
-      "previews": [
-        "motion-packs/linnin233-astral-grimoire/preview-light.png",
-        "motion-packs/linnin233-astral-grimoire/preview-dark.png",
-        "motion-packs/linnin233-astral-grimoire/preview.gif"
-      ],
-      "motion_count": 34,
-      "preset_count": 17,
-      "events": [
-        "long_press",
-        "click",
-        "double_click",
-        "move",
-        "switch",
-        "scroll",
-        "finder",
-        "context"
-      ],
-      "uses_physical_inputs": true,
-      "uses_declarative_waves": true,
-      "uses_effects": true,
-      "uses_operators": false,
-      "motion_names": [
-        "星穹拉弓",
-        "黑洞日蚀",
-        "雷霆三叉戟",
-        "光翼展开",
-        "炼金星阵",
-        "轨道炮充能",
-        "居合斩光",
-        "异界折跃",
-        "落樱水纹",
-        "脉冲声呐",
-        "超新星爆发",
-        "十字双斩",
-        "星屑漫游",
-        "曲速星门",
-        "棱镜翻转",
-        "波纹凝形",
-        "星盘滚轮",
-        "星辉寻针",
-        "星辉悬浮",
-        "魔导共振",
-        "音爆激波",
-        "赛博漂移",
-        "水墨游龙",
-        "时停怀表",
-        "轨道狙击镜",
-        "次元裂隙",
-        "墨韵惊鸿",
-        "天基打击",
-        "涅槃凤羽",
-        "故障跃迁",
-        "精密棘轮",
-        "脉冲声呐",
-        "双螺旋脉冲",
-        "生命脉动"
-      ],
-      "description": "适配 Filide Fluctus Cursor v2.5.0（PR 82 引入的 v3.1 通用动效驱动）的 34 款全槽位展示动效包，覆盖移动、切换、单击、双击、长按、滚轮、寻针与上下文状态循环全部 8 类事件槽位，内置 17 个默认槽位预设（不含常驻 idle，静止时正常进入休眠）。\n\n特色动效包括：速度朝向坐标系（Velocity）下的曲速星轨、幻影流光带、音爆激波（加速度马赫锥）、赛博漂移（角速度过弯胎痕）与水墨游龙；世界坐标原地留痕（World）的次元裂隙、墨韵惊鸿与天基打击轨道激光柱；RGB 故障跃迁、12 齿机械棘轮与陀螺甩尾（滚轮正反向 sign 自动镜像且文本光标保持竖直）；星穹拉弓、虚空日蚀、等离子三叉戟、炽天使羽翼、炼金法阵、电磁炮蓄能、时停怀表与轨道狙击镜；双击超新星爆发、双刃十字斩与 3D 旋身涅槃凤羽；星辉寻针与不放大光标的 1× 脉冲声呐；以及星轨悬浮、奥术过载、反相双螺旋脉冲与生命脉动。\n\n最低适配版本：v2.5.0",
-      "license": "MIT",
-      "min_ffc_version": "2.5.0"
-    },
-    {
-      "type": "motion",
       "name": "霓虹过载 Neon Overdrive",
       "version": "2.0.0",
       "author": "Filide-Fluctus-Cursor",
       "directory": "motion-packs/floranceyeh-neon-overdrive",
       "file": "motion-packs/floranceyeh-neon-overdrive/neon-overdrive.ffmpack",
-      "size_bytes": 36384,
-      "sha256": "ed4d7bf9ad665e109289af3ce193813e849ea5cdd1730087e34b4d6564a47f2e",
+      "size_bytes": 36414,
+      "sha256": "b5c4599e27a3de4abdec45121731670f93339083f47027044a7dbcc1539176a1",
       "previews": [],
       "motion_count": 12,
       "preset_count": 0,
@@ -524,7 +452,8 @@
         "奇点吸积盘"
       ],
       "description": "极限花活展示包：整合 .ffmpack v2/v3 全套特性——声明式波形、物理输入映射、色相狂飙、描边暴涨、彗星拖尾、伪 3D 侧转（rotate_x_deg/rotate_y_deg）、分层叠加路径（overlay_paths）、定向/内吸粒子发射器（emitters）与统一播放生命周期（playback），并收录波形充能环、圣剑斩击与奇点吸积盘。",
-      "license": "MIT"
+      "license": "MIT",
+      "min_ffc_version": "2.3.0"
     }
   ]
 }

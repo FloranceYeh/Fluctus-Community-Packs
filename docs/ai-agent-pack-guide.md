@@ -1,28 +1,29 @@
 # 给 AI Agent 的光标包与动效包开发指南
 
-本文面向 AI coding agent 与自动化脚本，汇总 `Filide-Fluctus-Cursor` 扩展包（`.ffcpack` / `.ffmpack`）与 `Fluctus-Community-Packs` 入库预检的全部硬性规则、字段约束与常见踩坑点。完整人工阅读版见 [cursor-pack-guide.md](cursor-pack-guide.md) 与 [motion-pack-guide.md](motion-pack-guide.md)。
+本文面向 AI coding agent 与自动化脚本，汇总 `Filide-Fluctus-Cursor` 扩展包（`.ffcpack` / `.ffmpack` / `.ffapack`）与 `Fluctus-Community-Packs` 入库预检的全部硬性规则、字段约束与常见踩坑点。完整人工阅读版见 [cursor-pack-guide.md](cursor-pack-guide.md) 与 [motion-pack-guide.md](motion-pack-guide.md) 与 [attachment-pack-guide.md](attachment-pack-guide.md)。
 
 ## 1. 任务路由
 
 - **新建原创矢量光标包** → 生成 `.ffcpack`，使用 `palette.tokens` + `shapes[].cmds`（推荐，完整支持形变、动态配色、路径级反色 `invert` 与 `PathMorph`）。
 - **迁移现有 Windows `.cur` / `.ani` 或像素画** → 直接运行 `scripts/convert_cur_to_ffcpack.py`，生成带 `bitmap` 字段的 `.ffcpack`。**不要**尝试把位图伪装成矢量，也不要期待位图支持拖拽、旋转、按压形变、种子色重着色或路径级反色。
 - **新建自定义动效包** → 生成 `.ffmpack`，省略 `operator` 并使用声明式 `channels` + `params` + 可选 `presets`。
+- **新建挂件 / 系统状态 HUD 包** → 生成 `.ffapack`，使用 `attachments[]` + 可选 `signals`（完整规范见 [attachment-pack-guide.md](attachment-pack-guide.md)）。
 
 ## 2. 仓库与预检硬性规则
 
 以下规则由 `scripts/process_issue.py` 与 `scripts/build_index.py` 强制校验，任一不满足都会被拒绝：
 
-| 规则 | `.ffcpack`（光标包） | `.ffmpack`（动效包） |
-| --- | --- | --- |
-| 编码与格式 | UTF-8 JSON，顶层必须是 object | UTF-8 JSON，顶层必须是 object |
-| 版本字段（**必须是 JSON 整数，不能是字符串或布尔**） | `"schema_version": 1` | `"format_version": 1`、`2` 或 `3`（使用 `wave` 建议 `2`，使用 V3 叠加路径/发射器/伪 3D/`playback` 时填 `3`） |
-| 必填字符串 | `"name"`、`"version"` 非空 | `"name"`、`"version"` 非空 |
-| 文件大小 | 单文件 ≤ `5 MiB`（`5 * 1024 * 1024` 字节） | 单文件 ≤ `5 MiB` |
-| 目录结构（PR 模式） | `cursor-packs/<author>-<slug>/` 下**恰好 1 个** `.ffcpack` | `motion-packs/<author>-<slug>/` 下**恰好 1 个** `.ffmpack` |
-| 推荐最低版本 | 可选 `"min_ffc_version": "x.y.z"`（低于要求时警告，兼容时不提示） | 同左 |
-| 可选元数据 | 同目录 `meta.json`（`description`、`license`、`homepage`、`min_ffc_version`、`download_url`） | 同左 |
-| 社区索引增强字段（可选） | `light_count`、`dark_count`、`supports_seed`、`supports_path_invert`（`v2.0.3+` 市场直接展示） | — |
-| 预览图 | `preview-light.png` / `preview-dark.png`，最长边建议 ≤ `1024px`（缺失时 bot 可按现有主题自动生成） | 可选 PNG，跳过 `.gif` |
+| 规则 | `.ffcpack`（光标包） | `.ffmpack`（动效包） | `.ffapack`（挂件包） |
+| --- | --- | --- | --- |
+| 编码与格式 | UTF-8 JSON，顶层必须是 object | UTF-8 JSON，顶层必须是 object | UTF-8 JSON，顶层必须是 object |
+| 版本字段（**必须是 JSON 整数，不能是字符串或布尔**） | `"schema_version": 1` | `"format_version": 1`、`2` 或 `3`（使用 `wave` 建议 `2`，使用 V3 叠加路径/发射器/伪 3D/`playback` 时填 `3`） | `"schema_version": 1` |
+| 必填字符串 | `"name"`、`"version"` 非空 | `"name"`、`"version"` 非空 | `"name"`、`"version"` 非空 |
+| 文件大小 | 单文件 ≤ `5 MiB`（`5 * 1024 * 1024` 字节） | 单文件 ≤ `5 MiB` | 单文件 ≤ `5 MiB` |
+| 目录结构（PR 模式） | `cursor-packs/<author>-<slug>/` 下**恰好 1 个** `.ffcpack` | `motion-packs/<author>-<slug>/` 下**恰好 1 个** `.ffmpack` | `attachment-packs/<author>-<slug>/` 下**恰好 1 个** `.ffapack` |
+| 推荐最低版本 | 可选 `"min_ffc_version": "x.y.z"`（低于要求时警告，兼容时不提示） | 同左 | 同左 |
+| 可选元数据 | 同目录 `meta.json`（`description`、`license`、`homepage`、`min_ffc_version`、`download_url`） | 同左 | 同左 |
+| 社区索引增强字段（可选） | `light_count`、`dark_count`、`supports_seed`、`supports_path_invert`（`v2.0.3+` 市场直接展示） | `events`、`uses_*` | `attachment_count`、`uses_signals`、`attachment_names` |
+| 预览图 | `preview-light.png` / `preview-dark.png`，最长边建议 ≤ `1024px`（缺失时 bot 可按现有主题自动生成） | 可选 PNG，跳过 `.gif` | 可选 PNG |
 
 > **关键约束**：`convert_cur_to_ffcpack.py` 已内置 `"schema_version": 1`。如果通过脚本二次合并两个主题包，务必显式保留 `"schema_version": 1`。
 
@@ -117,9 +118,6 @@
 - `presets`（`MotionDef` 内）: 可选 `[{ "name": "...", "values": { "<param_key>": <value> } }]`（键必须已在 `params` 中声明）。
 - `playback`（V3 可选）: `{ "duration_ms": 40..10000, "direction": "normal"|"reverse"|"alternate", "repeat": "once"|"loop", "hold": "none"|"end", "release": { "mode": "snap"|"rewind"|"rewind_timeline"|"finish", "duration_ms": 16..5000 } }`；可在 `params` 中声明 `duration_ms`、`playback_direction`、`playback_repeat`、`playback_hold`、`release_mode`、`release_ms` 供用户覆盖（旧版全局 `long_press_hold_*` 开关已移除）。
 - `overlay_paths`（V3 可选，最多 8 条）与 `emitters`（V3 可选，最多 4 个、总粒子数 ≤ 64）：均支持 `layer`（`"behind"|"front"`）、`space`（`"world"|"cursor"|"local"`，`local` 对齐 `rig.axis`）、`anchor`（`"hotspot"|"visual-center"`）、`offset` 与可选 `transform: { translate, rotate_deg, scale }`。
-  - **v2.4.0+ 图层扩展**：两者均支持可选 `color: [r, g, b]`、`blend_mode: "normal"|"screen"|"add"`、`window: [start, end]`（`0.0 <= start < end <= 1.0`）、`window_outside: "hidden"|"hold"` 与 `tracks: { [channel]: ChannelTrack }`（`emitters` 另支持 `life_stagger: 0.0..=0.95`）。
-  - **合法 `OverlayChannel`（25）**：`progress`, `opacity`, `track_opacity`, `stroke_scale`, `trim_start`, `trim_end`, `translate_x`, `translate_y`, `rotate_deg`, `scale`, `hue_shift_deg`, `radius`, `start_deg`, `sweep_deg`, `squash_y`, `tilt_deg`, `from_x`, `from_y`, `to_x`, `to_y`, `wave_base`, `wave_amplitude`, `wave_frequency`, `wave_phase`, `wave_decay`。
-  - **合法 `EmitterChannel`（11）**：`opacity`, `hue_shift_deg`, `translate_x`, `translate_y`, `rotate_deg`, `scale`, `angle_deg`, `spread_deg`, `speed_scale`, `size_scale`, `gravity_y`。
 - `channels`: 对象，键名为下述合法通道，值为 `{ "keys"?: [[u, value], ...], "wave"?: { "kind": "sine"|"triangle"|"damped_sine"|"pulse", "base": f32, "amplitude": f32, "frequency": f32, "phase": f32, "decay": f32 }, "input"?: "speed"|"acceleration"|"angular_velocity", "range"?: [min, max], "interpolation"?: "linear"|"smoothstep", "amount"?: "<float_param_key>", "when"?: "<bool_param_key>" }`（存在 `wave` 时可省略 `keys`）。
 
 ### 4.3 合法 `MotionChannel`

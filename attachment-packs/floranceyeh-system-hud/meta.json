@@ -1,0 +1,5 @@
+{
+  "description": "官方系统状态挂件包：包含指针时钟、数字时钟、输入法中英文/大写角标、带波浪进度环的电量显示、CPU 与内存占用 6 个挂件。",
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/FloranceYeh/Filide-Fluctus-Cursor"
+}
