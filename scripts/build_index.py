@@ -242,6 +242,21 @@ def pack_record(kind: str, directory: Path, errors: list[str]) -> dict | None:
             ]
             if names:
                 record["motion_names"] = names
+    i18n_out: dict[str, dict[str, str]] = {}
+    for source in (data.get("i18n"), meta.get("i18n")):
+        if not isinstance(source, dict):
+            continue
+        for lang, entry in source.items():
+            if not nonempty_string(lang) or not isinstance(entry, dict):
+                continue
+            localized = i18n_out.setdefault(lang.strip(), {})
+            for field in ("name", "description"):
+                val = entry.get(field)
+                if nonempty_string(val):
+                    localized[field] = str(val).strip()
+    i18n_out = {lang: vals for lang, vals in sorted(i18n_out.items()) if vals}
+    if i18n_out:
+        record["i18n"] = i18n_out
     for key in ("description", "license", "homepage", "min_ffc_version", "download_url"):
         value = meta.get(key, data.get(key))
         if value not in (None, ""):

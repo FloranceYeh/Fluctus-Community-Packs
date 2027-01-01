@@ -247,3 +247,25 @@ python3 scripts/convert_cur_to_ffcpack.py
 - **交互式模式**：直接运行后会逐步引导填入输入路径（单个 `.cur`、单个 `.ani`，或含 `install.inf` 的文件夹）、光标包名称、版本号、作者、`min_ffc_version`、写入主题槽位（`both` / `light` / `dark`）、是否开启像素风（`pixelated`）以及输出路径。
 - **自动识别**：支持 UTF-8 / UTF-16 / GB18030 编码的 `install.inf`（兼容致美化等中文资源包）；支持内嵌 PNG 与 32/24/8/4/1 位 BMP DIB，以及 `.ani` 多帧与帧时长（`duration_ms`）。
 - **注意事项**：转换生成的是带 `bitmap` 字段的光标包，仅做静态直贴（或 `.ani` 原生帧播放），不兼容矢量形变、`PathMorph`、种子色重着色与路径级反色（`invert`）。
+
+## 9. 多语言字段（可选 `i18n`）
+
+`.ffcpack` 支持在顶层声明可选的 `i18n` 对象，按语言代码（如 `"en"`、`"zh-CN"`）提供本地化的包名与简介，无需改动主仓库的 `assets/i18n/*.json`：
+
+```json
+{
+  "schema_version": 1,
+  "name": "我的光标包",
+  "version": "1.0.0",
+  "i18n": {
+    "en": {
+      "name": "My Cursor Pack",
+      "description": "Optional localized description for the marketplace."
+    }
+  }
+}
+```
+
+- **向后兼容**：`i18n` 为可选字段（客户端使用 `#[serde(default)]` 解析）。默认顶层 `name`（以及 `meta.json` 中的 `description`）应保持为默认显示文本，供旧版本客户端读取。
+- **回退规则**：客户端按当前语言查找对应条目；缺失、为空字符串或未知语言代码时自动回退到顶层默认值。
+- **社区市场索引**：`meta.json`（优先）或 `.ffcpack` 顶层中的 `i18n` 若包含非空 `name` / `description`，`scripts/build_index.py` 会将其透传至 `index.json` 的对应条目，供客户端市场页面本地化展示与搜索。

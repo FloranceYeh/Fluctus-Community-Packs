@@ -197,3 +197,34 @@
 | `click_right` | `secondary-wing` | 右键侧翼内收 |
 | `scroll` | `scroll-spinner` | 滚轮旋转（支持 `enabled_when` 控制 `max_deg` / `unwind_turns`） |
 | `finder` | `magnify-focus` | 放大聚焦（`max_scale`: `2.0×–7.0×`，`sensitivity`: `0.5×–2.0×`） |
+
+## 8. 多语言字段（可选 `i18n`）
+
+`.ffmpack` 支持在顶层声明可选的 `i18n` 对象，按语言代码提供包名、动效名称、简介及参数标签的本地化文本，无需改动主仓库的 `assets/i18n/*.json`：
+
+```json
+{
+  "format_version": 2,
+  "name": "示例动效包",
+  "version": "1.0.0",
+  "i18n": {
+    "en": {
+      "name": "Example Motion Pack",
+      "motions": {
+        "jelly-squash": {
+          "name": "Jelly Squash",
+          "description": "Optional localized motion description.",
+          "params": {
+            "amplitude": "Amplitude",
+            "preserve_area": "Preserve area"
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+- **内联写法**：除顶层 `i18n.motions.<motion_id>` 外，也允许在单条 `MotionDef` 对象内直接写 `i18n`，客户端会与包级 `i18n` 合并（缺失字段回退到默认 `name` / `label`）。
+- **向后兼容**：所有 `i18n` 字段均为可选（`#[serde(default)]`）；未提供的语言或留空字段自动回退到默认文本，未知语言代码会被忽略。
+- **社区市场索引**：若需在社区市场卡片与搜索中展示多语言包名或简介，可在 `meta.json` 或包顶层 `i18n.<lang>` 中提供 `name` / `description`，`scripts/build_index.py` 会将其同步到 `index.json`。

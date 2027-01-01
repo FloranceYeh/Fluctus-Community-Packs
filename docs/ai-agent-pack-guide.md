@@ -125,6 +125,17 @@
 
 声明式 `move` 动效常用可声明参数（默认值）：`smoothing_ms`（`32`）、`attack_ms`/`release_ms`（`85`/`130`）、`speed_min`/`speed_max`（`0`/`1200`）、`speed_threshold`/`release_ratio`（`720`/`0.72`）、`dot_radius`（`5`）、`trail_ms`/`trail_width`（`110`/`7`）。
 
+### 4.4 可选多语言字段（`i18n`）
+
+所有扩展包（`.ffcpack` / `.ffmpack` / `.ffapack`）及社区市场 `index.json` 均支持可选的 `i18n` 字段（`#[serde(default)]`），无需改动主仓库的 `assets/i18n/*.json`：
+
+- **`.ffcpack` 顶层**：`"i18n": { "<lang>": { "name": "...", "description": "..." } }`
+- **`.ffmpack` 顶层**：`"i18n": { "<lang>": { "name": "...", "motions": { "<motion_id>": { "name": "...", "description": "...", "params": { "<param_key>": "..." } } } } }`（也兼容单条 `MotionDef` 内联 `i18n`）
+- **`.ffapack` 顶层**：`"i18n": { "<lang>": { "name": "...", "attachments": { "<attachment_id>": { "label": "..." } } } }`
+- **社区市场 `index.json` / `meta.json`**：`"i18n": { "<lang>": { "name": "...", "description": "..." } }`
+
+规则：保留默认 `name` / `description` / `label` 以兼容旧版本客户端；缺失或空白的本地化值自动回退到默认值；未知语言代码会被忽略。
+
 ## 5. 最小可用模板
 
 ### 矢量 `.ffcpack`
