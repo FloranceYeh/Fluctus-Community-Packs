@@ -74,6 +74,7 @@ python scripts\render_cursor_preview.py .\cursor-packs\floranceyeh-filide-cursor
 | 类型 | 名称 | 版本 | 作者 | 文件 | 预览 |
 | --- | --- | --- | --- | --- | --- |
 | 挂件 | System HUD | 1.3.0 | Filide-Fluctus-Cursor | [system-hud.ffapack](attachment-packs/floranceyeh-system-hud/system-hud.ffapack) | — |
+| 挂件 | 灵宠饰匣 Cursor Familiars | 1.0.0 | linnin233 & Antigravity | [cursor-familiars.ffapack](attachment-packs/linnin233-cursor-familiars/cursor-familiars.ffapack) | [preview-light.png](attachment-packs/linnin233-cursor-familiars/preview-light.png)、[preview-dark.png](attachment-packs/linnin233-cursor-familiars/preview-dark.png) |
 | 光标 | Filide Cursor | 1.0.0 | FloranceYeh | [filide-cursor.ffcpack](cursor-packs/floranceyeh-filide-cursor/filide-cursor.ffcpack) | [preview-light.png](cursor-packs/floranceyeh-filide-cursor/preview-light.png)、[preview-dark.png](cursor-packs/floranceyeh-filide-cursor/preview-dark.png) |
 | 光标 | FIlide Cursor (Bitmap) | 1.0.1 | FloranceYeh | [filide-cursor-bitmap.ffcpack](cursor-packs/floranceyeh-filide-cursor-bitmap/filide-cursor-bitmap.ffcpack) | [preview-light.png](cursor-packs/floranceyeh-filide-cursor-bitmap/preview-light.png)、[preview-dark.png](cursor-packs/floranceyeh-filide-cursor-bitmap/preview-dark.png) |
 | 光标 | Filide Halo | 1.0.0 | FloranceYeh | [filide-halo.ffcpack](cursor-packs/floranceyeh-filide-halo/filide-halo.ffcpack) | [preview-light.png](cursor-packs/floranceyeh-filide-halo/preview-light.png)、[preview-dark.png](cursor-packs/floranceyeh-filide-halo/preview-dark.png) |

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T15:23:36.115413+00:00",
+  "generated_at": "2027-01-01T11:58:05.946786+00:00",
   "packs": [
     {
       "type": "attachment",
@@ -25,6 +25,35 @@
       "description": "官方系统状态挂件包：包含指针时钟、数字时钟、输入法中英文/大写角标、带波浪进度环的电量显示、CPU 与内存占用 6 个挂件。",
       "license": "GPL-3.0-or-later",
       "homepage": "https://github.com/FloranceYeh/Filide-Fluctus-Cursor"
+    },
+    {
+      "type": "attachment",
+      "name": "灵宠饰匣 Cursor Familiars",
+      "version": "1.0.0",
+      "author": "linnin233 & Antigravity",
+      "directory": "attachment-packs/linnin233-cursor-familiars",
+      "file": "attachment-packs/linnin233-cursor-familiars/cursor-familiars.ffapack",
+      "size_bytes": 99890,
+      "sha256": "b2fc93c09ec80c771d7316be3e4ce96339c1e08c3fb6894a427b7985f8d865c7",
+      "previews": [
+        "attachment-packs/linnin233-cursor-familiars/preview-light.png",
+        "attachment-packs/linnin233-cursor-familiars/preview-dark.png"
+      ],
+      "attachment_count": 8,
+      "uses_signals": true,
+      "attachment_names": [
+        "cat_ears",
+        "devil_horns",
+        "angel_halo",
+        "mini_crown",
+        "mood_spirit",
+        "cat_paw_clock",
+        "cloud_ime",
+        "battery_candy"
+      ],
+      "description": "萌系光标头饰与心情灵宠挂件包，共包含 8 个声明式矢量挂件，支持随 Material 种子色自动换色并按需轮询系统信号：4 款贴合 Filide 指针斜肩的随旋可互换头饰（萌猫耳头饰、小恶魔角、带绕轨小星的悬浮天使光环、星光小皇冠），心情小幽灵（常规开心表情、CPU 高于 70% 时切换冒汗过载脸并展开红色波动压力环、低于 20% 低电切换犯困 Zzz 表情、充电时头顶冒出爱心），以及猫爪小闹钟、云朵输入法（中 / EN / A 状态切换）与活力电量糖（波动变色环、充电雷纹与低电警示）。\n\n所有文字角标仅使用 ASCII 与常用字，避免精简字库缺字。\n\n最低适配版本：v2.6.0",
+      "license": "MIT",
+      "min_ffc_version": "2.6.0"
     },
     {
       "type": "cursor",
