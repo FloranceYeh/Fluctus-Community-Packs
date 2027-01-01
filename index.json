@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T11:58:05.946786+00:00",
+  "generated_at": "2027-01-01T11:58:14.311378+00:00",
   "packs": [
     {
       "type": "attachment",
@@ -25,6 +25,34 @@
       "description": "官方系统状态挂件包：包含指针时钟、数字时钟、输入法中英文/大写角标、带波浪进度环的电量显示、CPU 与内存占用 6 个挂件。",
       "license": "GPL-3.0-or-later",
       "homepage": "https://github.com/FloranceYeh/Filide-Fluctus-Cursor"
+    },
+    {
+      "type": "attachment",
+      "name": "星穹星盘 Astral Relics",
+      "version": "1.0.0",
+      "author": "linnin233 & Antigravity",
+      "directory": "attachment-packs/linnin233-astral-relics",
+      "file": "attachment-packs/linnin233-astral-relics/astral-relics.ffapack",
+      "size_bytes": 89233,
+      "sha256": "5f3f2ef88172bbb768a5ba79cd76a6e10b0162bfb093529bbf533b5b904c59a9",
+      "previews": [
+        "attachment-packs/linnin233-astral-relics/preview-light.png",
+        "attachment-packs/linnin233-astral-relics/preview-dark.png"
+      ],
+      "attachment_count": 7,
+      "uses_signals": true,
+      "attachment_names": [
+        "astral_astrolabe",
+        "mana_crystal",
+        "arcane_sigil_ime",
+        "starcore_cpu",
+        "void_hourglass_mem",
+        "magic_circle_aura",
+        "seraph_mini_wing"
+      ],
+      "description": "与《星穹器物志 Astral Grimoire》同世界观的魔法天文器物挂件包，共包含 7 个声明式矢量挂件，支持随 Material 种子色自动换色并按需轮询系统信号：浑天星盘时钟（旋转外星刻度环、太阳时针、星刃分针、平滑秒针与波动星光秒弧）、魔力水晶电量（晶核纵轴蓄能、红至绿波动变色环、金色充电雷纹与低电红星警报）、奥术符印输入法（切角星钉法印框与大写锁定琥珀光晕）、星核过载仪（CPU 指针仪表、波动热移弧与高负载双侧赤焰翼）、星沙内存环（沙漏蓄沙与变色弧）、悬浮星阵光环（内外反向旋转六芒星背景阵）以及随旋星穹单翼。\n\n所有文字角标仅使用 ASCII 与常用字，避免精简字库缺字。\n\n最低适配版本：v2.6.0",
+      "license": "MIT",
+      "min_ffc_version": "2.6.0"
     },
     {
       "type": "attachment",
