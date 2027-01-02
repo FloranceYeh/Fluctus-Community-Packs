@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-02T08:40:03.099153+00:00",
+  "generated_at": "2027-01-02T08:46:08.392973+00:00",
   "packs": [
     {
       "type": "attachment",
@@ -9,8 +9,8 @@
       "author": "Filide-Fluctus-Cursor",
       "directory": "attachment-packs/floranceyeh-system-hud",
       "file": "attachment-packs/floranceyeh-system-hud/system-hud.ffapack",
-      "size_bytes": 11085,
-      "sha256": "667b21341fbcb8767c6f1bd35523c28d655dc72133d33263638a05fe033e3c28",
+      "size_bytes": 6259,
+      "sha256": "bb645166205785d902aa9bfebf01c6cb9a20bd2df7b7a2a9d18a9eca9618b51f",
       "previews": [],
       "attachment_count": 6,
       "uses_signals": true,
@@ -33,8 +33,8 @@
       "author": "linnin233 & Antigravity",
       "directory": "attachment-packs/linnin233-astral-relics",
       "file": "attachment-packs/linnin233-astral-relics/astral-relics.ffapack",
-      "size_bytes": 42171,
-      "sha256": "245e1d1451ea528a833e1ee6512386c117314c657580ca3c6ee8cafc7034c5a1",
+      "size_bytes": 23245,
+      "sha256": "6426d6dd937795f898af6457bf40d9790131624475b95b9e5c28d93ca356555c",
       "previews": [
         "attachment-packs/linnin233-astral-relics/preview-light.png",
         "attachment-packs/linnin233-astral-relics/preview-dark.png"
@@ -61,8 +61,8 @@
       "author": "linnin233 & Antigravity",
       "directory": "attachment-packs/linnin233-cursor-familiars",
       "file": "attachment-packs/linnin233-cursor-familiars/cursor-familiars.ffapack",
-      "size_bytes": 44662,
-      "sha256": "3332758737f111087333d7133de6b7c19bec1a912bc3d3707411b532c108a0fc",
+      "size_bytes": 25344,
+      "sha256": "ccc7f97dfe8bf6c2eb9da4ca9adf0ce053f5d6dfef5375f57227a9d164325ea9",
       "previews": [
         "attachment-packs/linnin233-cursor-familiars/preview-light.png",
         "attachment-packs/linnin233-cursor-familiars/preview-dark.png"
@@ -90,8 +90,8 @@
       "author": "linnin233 & Antigravity",
       "directory": "attachment-packs/linnin233-cyber-optics",
       "file": "attachment-packs/linnin233-cyber-optics/cyber-optics.ffapack",
-      "size_bytes": 20643,
-      "sha256": "f69a91b04d823e2603271cb0451c40947d90c3fffbae9e7602c80c1f2d53dd98",
+      "size_bytes": 11095,
+      "sha256": "d6c41b2e6169b38dc192d878c5d6b1a9982f55b7a1d5814f1af58489a9acc53d",
       "previews": [
         "attachment-packs/linnin233-cyber-optics/preview-light.png",
         "attachment-packs/linnin233-cyber-optics/preview-dark.png"
@@ -117,8 +117,8 @@
       "author": "FloranceYeh",
       "directory": "cursor-packs/floranceyeh-filide-cursor",
       "file": "cursor-packs/floranceyeh-filide-cursor/filide-cursor.ffcpack",
-      "size_bytes": 107333,
-      "sha256": "445adf1db9a4856448971b52bf6de8dbe7fcf19b67c98775e78bf7357a04d928",
+      "size_bytes": 60319,
+      "sha256": "b0ddaa7854be819b0ff568a1264622aff745fcb99ed019b89df5709702ec3580",
       "previews": [
         "cursor-packs/floranceyeh-filide-cursor/preview-light.png",
         "cursor-packs/floranceyeh-filide-cursor/preview-dark.png"
@@ -139,8 +139,8 @@
       "author": "FloranceYeh",
       "directory": "cursor-packs/floranceyeh-filide-cursor-bitmap",
       "file": "cursor-packs/floranceyeh-filide-cursor-bitmap/filide-cursor-bitmap.ffcpack",
-      "size_bytes": 242190,
-      "sha256": "f9f85b21d3ef6831c77782f2709c88e37556e66e578163a4d78cd049b0f12a2d",
+      "size_bytes": 236011,
+      "sha256": "2691b843360140f9630a8e49cbb9547311cce8edb82ec12e7587c09dd0f2f9d6",
       "previews": [
         "cursor-packs/floranceyeh-filide-cursor-bitmap/preview-light.png",
         "cursor-packs/floranceyeh-filide-cursor-bitmap/preview-dark.png"
@@ -160,8 +160,8 @@
       "author": "FloranceYeh",
       "directory": "cursor-packs/floranceyeh-filide-halo",
       "file": "cursor-packs/floranceyeh-filide-halo/filide-halo.ffcpack",
-      "size_bytes": 117202,
-      "sha256": "6f3f706f83eb45bcd5df5c8c34458b5f23be2e579161e61d5be3f1cc7ad2073f",
+      "size_bytes": 67466,
+      "sha256": "645a1c22889bce6488a99a722c18a9755c1fcd2c074084f329cbe19ffe23b99f",
       "previews": [
         "cursor-packs/floranceyeh-filide-halo/preview-light.png",
         "cursor-packs/floranceyeh-filide-halo/preview-dark.png"
@@ -182,8 +182,8 @@
       "author": "linnin233",
       "directory": "cursor-packs/linnin233-pingu-noot-noot",
       "file": "cursor-packs/linnin233-pingu-noot-noot/pingu.ffcpack",
-      "size_bytes": 3731925,
-      "sha256": "dfb0bbfd5e08d38a0cdee0a7731a1fcb9916284c53e73636ba51f71aeb70ca8b",
+      "size_bytes": 3722195,
+      "sha256": "e479b513681b7cd920cfbfb2c461df7f0c7eee407ba5f05f52a44e1e1e4735fb",
       "previews": [
         "cursor-packs/linnin233-pingu-noot-noot/preview-light.png",
         "cursor-packs/linnin233-pingu-noot-noot/preview-dark.png"
@@ -203,8 +203,8 @@
       "author": "Gong-Yie",
       "directory": "cursor-packs/gong-yie-submission",
       "file": "cursor-packs/gong-yie-submission/luotianyi-animated.ffcpack",
-      "size_bytes": 532111,
-      "sha256": "dd1884f6146226a089a7fc954db58c1e48b37812dc7e425c504a30f8c3d32e18",
+      "size_bytes": 496633,
+      "sha256": "5d90ad87dbfbbb30d86825ce12f3ed15141149602d8505733fc2344174cb1307",
       "previews": [
         "cursor-packs/gong-yie-submission/preview.png"
       ],
@@ -223,8 +223,8 @@
       "author": "linnin233",
       "directory": "cursor-packs/linnin233-deepseek",
       "file": "cursor-packs/linnin233-deepseek/deepseek.ffcpack",
-      "size_bytes": 4210855,
-      "sha256": "f59410b4b947b122d3835fb133dea91f631b12f1606b727b0089cb4e9c34dfd7",
+      "size_bytes": 4201125,
+      "sha256": "1190fd79cae92d1f7f8d85072bacc4d094c65683a479e6547b5ea07f5930b6e8",
       "previews": [
         "cursor-packs/linnin233-deepseek/preview-light.png",
         "cursor-packs/linnin233-deepseek/preview-dark.png"
@@ -244,8 +244,8 @@
       "author": "linnin233",
       "directory": "cursor-packs/linnin233-submission",
       "file": "cursor-packs/linnin233-submission/naiwa.ffcpack",
-      "size_bytes": 696254,
-      "sha256": "1acc85375a9f821ee35faff16b4ec997d1ccaed107a705f6c632df9a0bfa3abf",
+      "size_bytes": 409513,
+      "sha256": "5612047aad035b00ee51f0dc8059ef2f368874968c5c26450e3ad90bc0243550",
       "previews": [
         "cursor-packs/linnin233-submission/preview-light.png",
         "cursor-packs/linnin233-submission/preview-dark.png"
@@ -265,8 +265,8 @@
       "author": "linnin233 · GPT",
       "directory": "cursor-packs/linnin233-star-byte",
       "file": "cursor-packs/linnin233-star-byte/star-byte.ffcpack",
-      "size_bytes": 446803,
-      "sha256": "2b6b4a6f5a79b037c19d55efd48b11d18c116b250d796c4739cfa22c5176e925",
+      "size_bytes": 217939,
+      "sha256": "f328b25f63cc8e3a3a573d7fac327801e02d73c4fbb53c4e507d08051657e8ab",
       "previews": [
         "cursor-packs/linnin233-star-byte/preview-light.png",
         "cursor-packs/linnin233-star-byte/preview-dark.png"
@@ -286,8 +286,8 @@
       "author": "linnin233 · GPT",
       "directory": "cursor-packs/linnin233-prism-wing",
       "file": "cursor-packs/linnin233-prism-wing/prism-wing.ffcpack",
-      "size_bytes": 150735,
-      "sha256": "723554f279d8024e05ecd82977c42e652e4243324df9fdd7bdb578e7c5eeb850",
+      "size_bytes": 75481,
+      "sha256": "150a4c1575929f550b117601585163177cbf3f09b4dcb15b48675d78df7093b0",
       "previews": [
         "cursor-packs/linnin233-prism-wing/preview-light.png",
         "cursor-packs/linnin233-prism-wing/preview-dark.png"
@@ -307,8 +307,8 @@
       "author": "linnin233 · GPT",
       "directory": "cursor-packs/linnin233-jelly-drift",
       "file": "cursor-packs/linnin233-jelly-drift/jelly-drift.ffcpack",
-      "size_bytes": 252686,
-      "sha256": "ed78cc127bb9efb00069362abd112e2d67d1d9a827aeb998ece66823ad3af57d",
+      "size_bytes": 145374,
+      "sha256": "a2ef9a245d365971267ac575ba1f5353340b5f426b70540af1ee79364ae7a58c",
       "previews": [
         "cursor-packs/linnin233-jelly-drift/preview-light.png",
         "cursor-packs/linnin233-jelly-drift/preview-dark.png"
@@ -328,8 +328,8 @@
       "author": "linnin233",
       "directory": "cursor-packs/linnin233-awoo",
       "file": "cursor-packs/linnin233-awoo/awoo.ffcpack",
-      "size_bytes": 3701716,
-      "sha256": "a2051ec2ae7fa47616d6765cf11cb785ebbcc027913fdc972fb5fd88ba0e5517",
+      "size_bytes": 3691986,
+      "sha256": "660000e3e5a62c7a435691604cb96788c2db5a5e02b17465ed34feaeb5172015",
       "previews": [
         "cursor-packs/linnin233-awoo/preview-light.png",
         "cursor-packs/linnin233-awoo/preview-dark.png"
@@ -349,8 +349,8 @@
       "author": "linnin233 · GPT",
       "directory": "cursor-packs/linnin233-peach-paws",
       "file": "cursor-packs/linnin233-peach-paws/peach-paws.ffcpack",
-      "size_bytes": 219328,
-      "sha256": "fa4483ea6b27b9e8720b1e46fc8d47344dc3412ae190145005b96566332ba47b",
+      "size_bytes": 128344,
+      "sha256": "b1961b893996b4776c337f3162027f1f0e6b99de52a049f1964b900d20610edd",
       "previews": [
         "cursor-packs/linnin233-peach-paws/preview-light.png",
         "cursor-packs/linnin233-peach-paws/preview-dark.png"
@@ -370,8 +370,8 @@
       "author": "linnin233 · GPT",
       "directory": "cursor-packs/linnin233-redline",
       "file": "cursor-packs/linnin233-redline/redline.ffcpack",
-      "size_bytes": 176587,
-      "sha256": "f88f179dbdf84e9202e3b567080f41456b7d1318ccdef518cb0386f2bb0ad4e3",
+      "size_bytes": 88872,
+      "sha256": "dd035ed8810f1a132af1e27cc015b448ae78b888f2e6b148c0741dbd8d2fa247",
       "previews": [
         "cursor-packs/linnin233-redline/preview-light.png",
         "cursor-packs/linnin233-redline/preview-dark.png"
@@ -391,8 +391,8 @@
       "author": "linnin233 · GPT",
       "directory": "cursor-packs/linnin233-lime-sprout",
       "file": "cursor-packs/linnin233-lime-sprout/lime-sprout.ffcpack",
-      "size_bytes": 200215,
-      "sha256": "55fe16581b2abaf3dbcad1487fb6688f45353d130782a612d87019ea3ad4de08",
+      "size_bytes": 107741,
+      "sha256": "effd8a25a2b7a50c24cab8cd9b1d238a63cfca9b037bf8cc4c48b4ca752993be",
       "previews": [
         "cursor-packs/linnin233-lime-sprout/preview-light.png",
         "cursor-packs/linnin233-lime-sprout/preview-dark.png"
@@ -412,8 +412,8 @@
       "author": "Filide-Fluctus-Cursor",
       "directory": "motion-packs/floranceyeh-excalibur-faithful",
       "file": "motion-packs/floranceyeh-excalibur-faithful/fluctus-excalibur-faithful.ffmpack",
-      "size_bytes": 12358,
-      "sha256": "ac120d689be6b419ff162e09e61823d12f2a073531b446b2762db34143fd98bc",
+      "size_bytes": 7281,
+      "sha256": "01a10217f21b97230fe0b27451153ee32d36b0a3e5e6705671212b192d017392",
       "previews": [],
       "motion_count": 1,
       "preset_count": 0,
@@ -438,8 +438,8 @@
       "author": "Filide-Fluctus-Cursor",
       "directory": "motion-packs/floranceyeh-fluctus-extra",
       "file": "motion-packs/floranceyeh-fluctus-extra/fluctus-extra.ffmpack",
-      "size_bytes": 7887,
-      "sha256": "878dc0fabfdbb1bf6c01ce414064969b5b1f7d96c71440ed32b10e6c72381bc2",
+      "size_bytes": 5346,
+      "sha256": "6359fb4b5b6b6d82cdbfe2e2fbe523dde82643c2d794aa6e88ae5c6645bf786a",
       "previews": [],
       "motion_count": 8,
       "preset_count": 0,
@@ -477,8 +477,8 @@
       "author": "Filide-Fluctus-Cursor",
       "directory": "motion-packs/floranceyeh-fluctus-motion",
       "file": "motion-packs/floranceyeh-fluctus-motion/fluctus-motion.ffmpack",
-      "size_bytes": 17088,
-      "sha256": "044d1a75b35e15b53d32d942914c84e553d2d51fd196fbad43ef73cc03b661b4",
+      "size_bytes": 11293,
+      "sha256": "f0dc0b780d0f273afc3a65339eab04eef8ab0546dd13d8635f6717054ef52de3",
       "previews": [],
       "motion_count": 20,
       "preset_count": 13,
@@ -528,8 +528,8 @@
       "author": "linnin233 & Antigravity",
       "directory": "motion-packs/linnin233-astral-grimoire",
       "file": "motion-packs/linnin233-astral-grimoire/astral-grimoire.ffmpack",
-      "size_bytes": 229330,
-      "sha256": "7e502aeb930fef220726e7776432138b15088807c74ae89ecabb1b8794012c05",
+      "size_bytes": 128227,
+      "sha256": "c20e7c3dcd8894dbf06216cba4b74a9cb50fa33fac83d7ab6a819aa05a4acbfd",
       "previews": [
         "motion-packs/linnin233-astral-grimoire/preview-light.png",
         "motion-packs/linnin233-astral-grimoire/preview-dark.png",
@@ -598,8 +598,8 @@
       "author": "Filide-Fluctus-Cursor",
       "directory": "motion-packs/floranceyeh-neon-overdrive",
       "file": "motion-packs/floranceyeh-neon-overdrive/neon-overdrive.ffmpack",
-      "size_bytes": 24252,
-      "sha256": "cee43395167cf921c6639c1e5b729f2c60723c4f5753cb3f6d439bdef0d7f989",
+      "size_bytes": 15276,
+      "sha256": "f8e64d2356f8a44735caa37216aec09ce7a6836c5a8432e15339cc46be762328",
       "previews": [],
       "motion_count": 12,
       "preset_count": 0,

@@ -240,7 +240,8 @@ def process(mode: str, issue_body: str, author: str, license_value: str = "", de
                 if directory.exists():
                     raise ValueError("destination already exists: " + str(directory.relative_to(ROOT)))
                 directory.mkdir(parents=True)
-                shutil.copy2(pack, directory / pack.name)
+                minified = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+                (directory / pack.name).write_text(minified, encoding="utf-8")
                 for preview in preview_files:
                     shutil.copy2(preview, directory / (preview.name if preview.name.startswith("preview") else "preview" + preview.suffix.lower()))
                 license_value = license_value or issue_field(issue_body, "开源或分发协议")
