@@ -1,0 +1,11 @@
+{
+  "license": "MIT",
+  "min_ffc_version": "2.7.0",
+  "description": "配套《星露谷像素》的 16×16 像素矢量跟宠与状态栏挂件包，包含 6 款原创挂件：绿\"E\"体力条电量（电池进度环 + 充电闪电）、星之果实 CPU（性能进度环）、支持 Seed 随心换色的祝尼魔跟宠、白色小鸡跟宠、真实走时的木框鹈鹕镇时钟（时间信号），以及支持 Caps Lock 警报变色的羊皮纸输入法徽章（输入法信号）。\n适配 Filide Fluctus Cursor v2.7.0 及以上版本。",
+  "i18n": {
+    "en": {
+      "name": "Stardew Companions & HUD",
+      "description": "Companion 16x16 pixel-art vector attachment pack for Stardew Pixel, featuring 6 original attachments: green E Energy Bar battery ring with charging bolt (battery signal), Stardrop CPU gauge (perf signal), Seed-recolorable Junimo companion, White Chicken pet, live-ticking wooden Pelican Town Clock (time signal), and Parchment Note IME / Caps Lock badge (IME signal)."
+    }
+  }
+}

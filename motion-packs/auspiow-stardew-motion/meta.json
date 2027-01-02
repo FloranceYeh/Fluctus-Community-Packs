@@ -1,0 +1,11 @@
+{
+  "license": "MIT",
+  "min_ffc_version": "2.7.0",
+  "description": "为《星露谷像素》打造的声明式动效包（Format v3），共包含 9 条动效与 7 槽位默认预设：高速移动触发「春风花瓣滑行」柔和拉伸与春日樱花粉花瓣；左键单击触发「洒水壶水花」轻快回弹与水蓝水滴；双击触发「丰收金币弹跳」金环与金币/草叶粒子；长按触发两段式「铱金农具蓄力」铱紫充能环与丰收金涟漪；滚轮触发「工具栏轻拨」；切态触发「图腾落叶切态」；寻针触发双环旋转「星之果实信标」；另附专为祝尼魔与白色小鸡挂件设计的常驻蹦跳/轻晃动效。\n适配 Filide Fluctus Cursor v2.7.0 及以上版本。",
+  "i18n": {
+    "en": {
+      "name": "Stardew Motion",
+      "description": "Declarative motion pack (Format v3) crafted for Stardew Pixel, featuring 9 motions and 7 default slot presets: Spring Breeze Glide with cherry-blossom petals, Watering Splash cyan droplets, Golden Harvest Pop with coins and meadow leaves, two-phase Iridium Tool Charge long-press ring, Toolbar Flip scroll recoil, Totem Leaf Shimmer switch, dual-ring Stardrop Beacon finder, plus ambient Junimo Hop and Chicken Bob context loops."
+    }
+  }
+}

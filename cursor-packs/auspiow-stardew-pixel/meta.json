@@ -1,0 +1,11 @@
+{
+  "license": "MIT",
+  "min_ffc_version": "2.7.0",
+  "description": "致敬独立游戏《星露谷物语（Stardew Valley）》的暖木复古 16×16 像素矢量光标包：主指针延续清爽的 Filide 像素风筝轮廓（暖羊皮纸白机身 + 深可可棕描边 + 丰收金 Seed 晶核），其余全部槽位还原星露谷原生元素——蓝铁洒水壶、微金衬线纤细文本条、星之果实、祝尼魔、耕地绿框准星、精确 4 向对称黄金农场罗盘与春樱星盘、银河剑、绿鸭毛鹅毛笔、红顶农舍、农夫白手套与黄铜秘密纸条放大镜等。浅色/深色双主题各完整覆盖全部 30 种光标状态（17 标准 + 13 扩展），全部原生矢量轮廓构建，支持矢量形变与 Material 种子色换色。\n适配 Filide Fluctus Cursor v2.7.0 及以上版本。",
+  "i18n": {
+    "en": {
+      "name": "Stardew Pixel",
+      "description": "Cozy 16x16 pixel-art vector cursor pack inspired by Stardew Valley, pairing the clean Filide pixel-kite main pointer (warm parchment-cream body + Seed Harvest Gold crystal core) with authentic native Stardew items across all 30 cursor states (17 standard + 13 extended): Watering Can, micro-serif Terra/Stardrop text beam, Stardrop, Junimo, Green Tile Reticle, 4-way Golden Farm & Spring Blossom Compasses, Galaxy Sword, Duck Feather Quill, Red-Roofed Farmhouse, Farmer Gloves, and Brass Magnifier."
+    }
+  }
+}
