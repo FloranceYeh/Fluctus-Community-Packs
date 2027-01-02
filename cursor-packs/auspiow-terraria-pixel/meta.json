@@ -1,0 +1,11 @@
+{
+  "license": "MIT",
+  "min_ffc_version": "2.7.0",
+  "description": "致敬独立游戏《泰拉瑞亚（Terraria）》的原创 16×16 像素矢量光标包：主指针延续清爽的 Filide 像素风筝轮廓（白/浅薄荷机身 + 泰拉翡翠 Seed 核心晶钻），其余全部槽位还原泰拉瑞亚原生像素道具与武器——严格 45° 对称黄金镐、纤细微金帽泰拉绿→魔力蓝文本条、银框蓝光魔镜、蓝史莱姆、智能光标准星、精确 4 向对称黄金抓钩罗盘与魔力紫晶星盘、泰拉刃、紫晶法杖、森林晶塔、向导 NPC 与泰坦铁手套等。浅色/深色双主题各完整覆盖全部 30 种光标状态（17 标准 + 13 扩展），全部原生矢量轮廓构建，支持矢量形变与 Material 种子色换色。\n适配 Filide Fluctus Cursor v2.7.0 及以上版本。",
+  "i18n": {
+    "en": {
+      "name": "Terraria Pixel",
+      "description": "Original 16x16 pixel-art vector cursor pack inspired by Terraria, pairing the clean Filide pixel-kite main pointer (white/mint body with a Seed-reactive Terra Emerald crystal core) with authentic native Terraria pixel items across all 30 cursor states (17 standard + 13 extended): 45-degree Gold Pickaxe, slim micro-serif Terra-to-Mana text beam, Magic Mirror, Blue Slime, Smart Cursor Reticle, 4-way Golden Hook & Mana Star Compasses, Terra Blade, Amethyst Staff, Forest Pylon, Guide NPC, and Titan Gauntlets. Includes Light and Dark themes with full vector deformation and Material seed-color support."
+    }
+  }
+}

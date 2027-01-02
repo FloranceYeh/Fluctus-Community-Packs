@@ -1,0 +1,11 @@
+{
+  "license": "MIT",
+  "min_ffc_version": "2.7.0",
+  "description": "为《泰拉瑞亚像素》打造的声明式动效包（Format v3），共包含 9 条动效与 7 槽位默认预设：高速移动触发「星怒滑行」方向拉伸与金色方块星尘拖尾；左键单击触发「泰拉挥砍」翡翠剑气弧与带重力像素火花；双击触发「暴击星爆」金色光环与双色星芒；长按触发两段式「魔力蓄力释放」充能蓝环与奥术冲击波；滚轮触发「物品栏切格」步进回弹；切态触发「魔镜闪现」；寻针触发双环旋转「晶塔信标」；另附专为妖灵瓶与蓝史莱姆挂件设计的悬浮/弹跳常驻动效。\n适配 Filide Fluctus Cursor v2.7.0 及以上版本。",
+  "i18n": {
+    "en": {
+      "name": "Terraria Motion",
+      "description": "Declarative motion pack (Format v3) crafted for Terraria Pixel, featuring 9 motions and 7 default slot presets: Starfury Glide velocity stretch with golden square dust, Terra Blade Slash emerald arc with gravity-fed sparks, Critical Starburst double-click pop, two-phase Mana Charge & Cast long-press ring, Hotbar Step scroll recoil, Magic Mirror Warp switch shimmer, dual-ring Pylon Beacon finder, plus ambient Wisp Hover and Slime Hop context loops."
+    }
+  }
+}
