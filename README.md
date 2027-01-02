@@ -99,6 +99,6 @@ python scripts\render_cursor_preview.py .\cursor-packs\floranceyeh-filide-cursor
 | 动效 | Excalibur Faithful | 1.1.0 | Filide-Fluctus-Cursor | [fluctus-excalibur-faithful.ffmpack](motion-packs/floranceyeh-excalibur-faithful/fluctus-excalibur-faithful.ffmpack) | — |
 | 动效 | Fluctus Extra | 1.1.0 | Filide-Fluctus-Cursor | [fluctus-extra.ffmpack](motion-packs/floranceyeh-fluctus-extra/fluctus-extra.ffmpack) | — |
 | 动效 | Fluctus Motion | 1.0.0 | Filide-Fluctus-Cursor | [fluctus-motion.ffmpack](motion-packs/floranceyeh-fluctus-motion/fluctus-motion.ffmpack) | — |
-| 动效 | 星穹器物志 Astral Grimoire | 4.0.0 | linnin233 & Antigravity | [astral-grimoire.ffmpack](motion-packs/linnin233-astral-grimoire/astral-grimoire.ffmpack) | [preview-light.png](motion-packs/linnin233-astral-grimoire/preview-light.png)、[preview-dark.png](motion-packs/linnin233-astral-grimoire/preview-dark.png)、[preview.gif](motion-packs/linnin233-astral-grimoire/preview.gif) |
+| 动效 | 星穹器物志 Astral Grimoire | 4.0.1 | linnin233 & Antigravity | [astral-grimoire.ffmpack](motion-packs/linnin233-astral-grimoire/astral-grimoire.ffmpack) | [preview-light.png](motion-packs/linnin233-astral-grimoire/preview-light.png)、[preview-dark.png](motion-packs/linnin233-astral-grimoire/preview-dark.png)、[preview.gif](motion-packs/linnin233-astral-grimoire/preview.gif) |
 | 动效 | 霓虹过载 Neon Overdrive | 2.0.0 | Filide-Fluctus-Cursor | [neon-overdrive.ffmpack](motion-packs/floranceyeh-neon-overdrive/neon-overdrive.ffmpack) | — |
 <!-- PACKS_TABLE_END -->
