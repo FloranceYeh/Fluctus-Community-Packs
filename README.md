@@ -45,6 +45,10 @@
 
 ## 开发工具
 
+### VS Code 拓展开发工具
+
+[Fluctus Pack Tools](https://github.com/FloranceYeh/Fluctus-Pack-Tools)：面向 VS Code 的扩展包开发工具，提供 `.ffcpack` / `.ffmpack` / `.ffapack` 的 Schema 校验、自动补全与语义化格式化，并支持 `.ffmpack` 静态检查和文件图标主题。
+
 ### 将 `.cur` / `.ani` 转换为 `.ffcpack`
 
 内置纯 Python 3 标准库转换脚本（无需额外依赖），支持单个 `.cur` / `.ani` 文件或带 `install.inf` 的光标包文件夹：
@@ -67,6 +71,7 @@ python scripts\convert_cur_to_ffcpack.py -i .\my-cursors -o .\my-cursors.ffcpack
 python -m pip install -r requirements-preview.txt
 python scripts\render_cursor_preview.py .\cursor-packs\floranceyeh-filide-cursor\filide-cursor.ffcpack
 ```
+
 
 ## 已收录的光标包、动效包与挂件包
 
