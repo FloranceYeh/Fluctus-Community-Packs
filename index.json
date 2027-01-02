@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-02T13:45:09.856051+00:00",
+  "generated_at": "2027-01-02T14:06:58.050817+00:00",
   "packs": [
     {
       "type": "attachment",
@@ -53,6 +53,42 @@
       "description": "与《星穹器物志 Astral Grimoire》同世界观的魔法天文器物挂件包，共包含 7 个声明式矢量挂件，支持随 Material 种子色自动换色并按需轮询系统信号：浑天星盘时钟（旋转外星刻度环、太阳时针、星刃分针、平滑秒针与波动星光秒弧）、魔力水晶电量（晶核纵轴蓄能、红至绿波动变色环、金色充电雷纹与低电红星警报）、奥术符印输入法（切角星钉法印框与大写锁定琥珀光晕）、星核过载仪（CPU 指针仪表、波动热移弧与高负载双侧赤焰翼）、星沙内存环（沙漏蓄沙与变色弧）、悬浮星阵光环（内外反向旋转六芒星背景阵）以及随旋星穹单翼。\n\n所有文字角标仅使用 ASCII 与常用字，避免精简字库缺字。\n\n最低适配版本：v2.6.0",
       "license": "MIT",
       "min_ffc_version": "2.6.0"
+    },
+    {
+      "type": "attachment",
+      "name": "星露谷跟宠与状态栏 · Stardew HUD",
+      "version": "1.0.0",
+      "author": "Auspiow",
+      "directory": "attachment-packs/auspiow-stardew-hud",
+      "file": "attachment-packs/auspiow-stardew-hud/stardew-hud.ffapack",
+      "size_bytes": 33935,
+      "sha256": "8bf028146c20d8aee25ec0562e358cf0dadc387d3775a71c1ed3392271fb37a3",
+      "previews": [
+        "attachment-packs/auspiow-stardew-hud/preview-light.png",
+        "attachment-packs/auspiow-stardew-hud/preview-dark.png"
+      ],
+      "attachment_count": 6,
+      "uses_signals": true,
+      "attachment_names": [
+        "stardew_energy_battery",
+        "stardrop_perf",
+        "junimo_companion",
+        "white_chicken_pet",
+        "stardew_clock_hud",
+        "stardew_parchment_ime"
+      ],
+      "i18n": {
+        "en": {
+          "name": "Stardew Companions & HUD",
+          "description": "Companion 16x16 pixel-art vector attachment pack for Stardew Pixel, featuring 6 original attachments: green E Energy Bar battery ring with charging bolt (battery signal), Stardrop CPU gauge (perf signal), Seed-recolorable Junimo companion, White Chicken pet, live-ticking wooden Pelican Town Clock (time signal), and Parchment Note IME / Caps Lock badge (IME signal)."
+        },
+        "zh-CN": {
+          "name": "星露谷跟宠与状态栏 · Stardew HUD"
+        }
+      },
+      "description": "配套《星露谷像素》的 16×16 像素矢量跟宠与状态栏挂件包，包含 6 款原创挂件：绿\"E\"体力条电量（电池进度环 + 充电闪电）、星之果实 CPU（性能进度环）、支持 Seed 随心换色的祝尼魔跟宠、白色小鸡跟宠、真实走时的木框鹈鹕镇时钟（时间信号），以及支持 Caps Lock 警报变色的羊皮纸输入法徽章（输入法信号）。\n适配 Filide Fluctus Cursor v2.7.0 及以上版本。",
+      "license": "MIT",
+      "min_ffc_version": "2.7.0"
     },
     {
       "type": "attachment",
@@ -346,6 +382,38 @@
       "supports_path_invert": false,
       "description": "紫色阶梯轮廓、金色星点和像素铅笔，等待时金色亮点沿阶梯环移动。含浅色/深色两版，各覆盖 30 种光标状态（17 标准 + 13 扩展），支持种子色。\n适配 Filide Fluctus Cursor 1.4.0 及以上版本。",
       "license": "MIT"
+    },
+    {
+      "type": "cursor",
+      "name": "星露谷像素 · Stardew Pixel",
+      "version": "1.0.0",
+      "author": "Auspiow",
+      "directory": "cursor-packs/auspiow-stardew-pixel",
+      "file": "cursor-packs/auspiow-stardew-pixel/stardew-pixel.ffcpack",
+      "size_bytes": 273410,
+      "sha256": "d807c1ce0963713aa8f2a5492b4dd191f4adb7241ad62187c92a473d41e1144e",
+      "previews": [
+        "cursor-packs/auspiow-stardew-pixel/preview-light.png",
+        "cursor-packs/auspiow-stardew-pixel/preview-dark.png"
+      ],
+      "item_count": 2,
+      "light_count": 30,
+      "dark_count": 30,
+      "supports_seed": true,
+      "supports_path_invert": false,
+      "i18n": {
+        "en": {
+          "name": "Stardew Pixel",
+          "description": "Cozy 16x16 pixel-art vector cursor pack inspired by Stardew Valley, pairing the clean Filide pixel-kite main pointer (warm parchment-cream body + Seed Harvest Gold crystal core) with authentic native Stardew items across all 30 cursor states (17 standard + 13 extended): Watering Can, micro-serif Terra/Stardrop text beam, Stardrop, Junimo, Green Tile Reticle, 4-way Golden Farm & Spring Blossom Compasses, Galaxy Sword, Duck Feather Quill, Red-Roofed Farmhouse, Farmer Gloves, and Brass Magnifier."
+        },
+        "zh-CN": {
+          "name": "星露谷像素 · Stardew Pixel",
+          "description": "致敬《星露谷物语》的暖木复古 16×16 像素矢量光标包：主指针延续清爽的 Filide 像素风筝轮廓（暖羊皮纸白机身 + 丰收金 Seed 晶核），其余全部槽位还原星露谷原生元素——洒水壶、星之果实、祝尼魔、耕地绿框准星、四向农场罗盘与春樱星盘、银河剑、鸭毛鹅毛笔、红顶农舍与农夫白手套等。"
+        }
+      },
+      "description": "致敬独立游戏《星露谷物语（Stardew Valley）》的暖木复古 16×16 像素矢量光标包：主指针延续清爽的 Filide 像素风筝轮廓（暖羊皮纸白机身 + 深可可棕描边 + 丰收金 Seed 晶核），其余全部槽位还原星露谷原生元素——蓝铁洒水壶、微金衬线纤细文本条、星之果实、祝尼魔、耕地绿框准星、精确 4 向对称黄金农场罗盘与春樱星盘、银河剑、绿鸭毛鹅毛笔、红顶农舍、农夫白手套与黄铜秘密纸条放大镜等。浅色/深色双主题各完整覆盖全部 30 种光标状态（17 标准 + 13 扩展），全部原生矢量轮廓构建，支持矢量形变与 Material 种子色换色。\n适配 Filide Fluctus Cursor v2.7.0 及以上版本。",
+      "license": "MIT",
+      "min_ffc_version": "2.7.0"
     },
     {
       "type": "cursor",
@@ -716,6 +784,56 @@
         "生命脉动"
       ],
       "description": "适配 Filide Fluctus Cursor v2.7.0（PR 101 合入的 Motion v3.2 两段式蓄力释放）的 34 款全槽位展示动效包，覆盖移动、切换、单击、双击、长按、滚轮、寻针与上下文状态循环全部 8 类事件槽位，内置 17 个默认槽位预设（不含常驻 idle，静止时正常进入休眠）。\n\n本次 v4.0.0 重磅升级全部 8 款长按器物为 hold_at + launch 两段式「蓄力停住 → 松手发射」交互（未拉满松手自动平滑倒放取消）：星穹拉弓（拉满松手光箭沿瞄准方向笔直离弦飞射并伴随弓弦弹震与后坐力）、轨道炮充能（电容蓄满松手轰出高能等离子炮束）、雷霆三叉戟（三叉聚雷松手雷枪突刺与冲击波）、光翼展开（松手挥翼光羽四散）、黑洞日蚀（松手在释放点世界坐标引爆超新星白光冲击波）、轨道狙击镜（红框锁死松手枪火后坐力与世界坐标十字爆闪）、时停怀表（松手指针飞转并碎裂时间涟漪）、炼金星阵（松手在释放点引爆金色炼成光环）。\n\n同时修复了精简字库缺字（原双击凤羽已更名为「浴火凤羽」），并将单击雷达更名为「星轨雷达」避免与寻针「脉冲声呐」重名。\n\n本次 v4.0.1 修复全部 8 款长按器物在两段式蓄力释放时的时间轴问题：移除 [0, hold_at] 内多烘焙的一遍发射/后坐力/淡出归零，使按住期间仅做蓄力并停在蓄满态，发射、爆裂与淡出仅在松手后的 (hold_at, 1.0] 触发；将松开段全部 emitters 与冲击波 overlay_paths 的 window[0] 后错至 hold_at + 0.005，避免停在 hold_at 时提前定格露出第 0 帧；同时修复 ag-alchemist-circle 蓄力中段内外环旋转倒退并归整 overlay 轨道首帧 t=0.0。\n\n最低适配版本：v2.7.0",
+      "license": "MIT",
+      "min_ffc_version": "2.7.0"
+    },
+    {
+      "type": "motion",
+      "name": "星露谷物语动效 · Stardew Motion",
+      "version": "1.0.0",
+      "author": "Auspiow",
+      "directory": "motion-packs/auspiow-stardew-motion",
+      "file": "motion-packs/auspiow-stardew-motion/stardew-motion.ffmpack",
+      "size_bytes": 12186,
+      "sha256": "afc0eee5d1b47167685db6327900606acd2590ef22fac7eb9da09fe45642be77",
+      "previews": [],
+      "motion_count": 9,
+      "preset_count": 7,
+      "events": [
+        "move",
+        "click",
+        "double_click",
+        "long_press",
+        "scroll",
+        "switch",
+        "finder",
+        "context"
+      ],
+      "uses_physical_inputs": true,
+      "uses_declarative_waves": true,
+      "uses_effects": false,
+      "uses_operators": false,
+      "motion_names": [
+        "春风花瓣滑行",
+        "洒水壶水花",
+        "丰收金币弹跳",
+        "铱金农具蓄力",
+        "工具栏轻拨",
+        "图腾落叶切态",
+        "星之果实信标",
+        "祝尼魔欢快蹦跳",
+        "小鸡悠闲轻晃"
+      ],
+      "i18n": {
+        "en": {
+          "name": "Stardew Motion",
+          "description": "Declarative motion pack (Format v3) crafted for Stardew Pixel, featuring 9 motions and 7 default slot presets: Spring Breeze Glide with cherry-blossom petals, Watering Splash cyan droplets, Golden Harvest Pop with coins and meadow leaves, two-phase Iridium Tool Charge long-press ring, Toolbar Flip scroll recoil, Totem Leaf Shimmer switch, dual-ring Stardrop Beacon finder, plus ambient Junimo Hop and Chicken Bob context loops."
+        },
+        "zh-CN": {
+          "name": "星露谷物语动效 · Stardew Motion"
+        }
+      },
+      "description": "为《星露谷像素》打造的声明式动效包（Format v3），共包含 9 条动效与 7 槽位默认预设：高速移动触发「春风花瓣滑行」柔和拉伸与春日樱花粉花瓣；左键单击触发「洒水壶水花」轻快回弹与水蓝水滴；双击触发「丰收金币弹跳」金环与金币/草叶粒子；长按触发两段式「铱金农具蓄力」铱紫充能环与丰收金涟漪；滚轮触发「工具栏轻拨」；切态触发「图腾落叶切态」；寻针触发双环旋转「星之果实信标」；另附专为祝尼魔与白色小鸡挂件设计的常驻蹦跳/轻晃动效。\n适配 Filide Fluctus Cursor v2.7.0 及以上版本。",
       "license": "MIT",
       "min_ffc_version": "2.7.0"
     },
