@@ -1,0 +1,11 @@
+{
+  "license": "MIT",
+  "min_ffc_version": "2.7.0",
+  "description": "还原《蔚蓝（Celeste）》核心发色冲刺机制的声明式动效包（Format v3），共包含 7 条动效与 6 槽位默认预设：高速移动触发「红→冰蓝」冲刺变色、冲刺拉伸、反向速度坐标系像素尘埃与雪山风雪；左键单击触发草莓收集脉冲；双击触发第 7 章粉发二段冲刺爆发；长按触发晶体之心向内吸积充能环；切换形态触发翡翠冲刺水晶碎光；滚轮微倾回弹；另附专为飞翼草莓挂件设计的局部振翅悬浮动效。\n适配 Filide Fluctus Cursor v2.7.0 及以上版本。",
+  "i18n": {
+    "en": {
+      "name": "Celeste Dash",
+      "description": "Declarative motion pack (Format v3) recreating Celeste's iconic hair-color dash mechanics: 7 motions and 6 slot presets covering Red-to-Cyan high-speed dash with velocity-aligned pixel dust and snow, strawberry click burst, Chapter 7 two-dash pink double-click burst, Crystal Heart inward long-press charge, emerald dash-crystal switch pop, scroll bend, and Winged Berry flutter."
+    }
+  }
+}

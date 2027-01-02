@@ -1,0 +1,11 @@
+{
+  "license": "MIT",
+  "min_ffc_version": "2.7.0",
+  "description": "配套《蔚蓝像素》的 16×16 像素矢量挂件包，包含 5 款主题挂件：可配合动效实时振翅的飞翼草莓、无伤金草莓、章节速通像素计时表（时间信号）、随电量由绿至红渐变并带金羽充电标识的攀岩体力环（电池信号），以及像素风对话框输入法/大写锁定徽章（输入法信号）。\n适配 Filide Fluctus Cursor v2.7.0 及以上版本。",
+  "i18n": {
+    "en": {
+      "name": "Celeste HUD",
+      "description": "Companion 16x16 pixel-art vector attachment pack for Celeste Pixel, featuring 5 attachments: animated Winged Berry, Golden Berry, chapter Speedrun Clock (time signal), color-shifting Climb Stamina battery ring with golden charging bolt, and a pixel dialogue-box IME / Caps Lock badge."
+    }
+  }
+}
