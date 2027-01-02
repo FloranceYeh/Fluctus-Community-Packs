@@ -100,8 +100,13 @@
 - **`EmitterSpec`（`emitters[]`）**：
   - `count`（`1..=64`）、`shape`（`circle` / `star` / `square` / `line`）、`angle_deg`、`spread_deg`、`speed_min` / `speed_max`（负值表示向中心内吸/吸积）、`size_start` / `size_end`、`gravity_y`、`seed`。
 - **`MotionDef.playback`（`PlaybackSpec`）**：
-  - 结构：`{ duration_ms (40..=10000), direction ("normal"|"reverse"|"alternate"), repeat ("once"|"loop"), hold ("none"|"end"), release: { mode ("snap"|"rewind"|"rewind_timeline"|"finish"), duration_ms (16..=5000) } }`。
-  - 若动效在 `params` 中声明以下键，用户可在设置面板直接覆盖：`duration_ms`（`float`）、`playback_direction`（`enum`）、`playback_repeat`（`enum`）、`playback_hold`（`enum`: `"none"|"end"` 或 `bool`）、`release_mode`（`enum`）、`release_ms`（`float`）。
+  - 结构：`{ duration_ms (40..=10000), direction ("normal"|"reverse"|"alternate"), repeat ("once"|"loop"), hold ("none"|"end"), hold_at (0.01..=0.99, 可选), release: { mode ("snap"|"rewind"|"rewind_timeline"|"finish"|"launch"), duration_ms (16..=5000) } }`。
+  - 若动效在 `params` 中声明以下键，用户可在设置面板直接覆盖：`duration_ms`（`float`）、`playback_direction`（`enum`）、`playback_repeat`（`enum`）、`playback_hold`（`enum`: `"none"|"end"` 或 `bool`）、`hold_at`（`float`: `0.01..=0.99`）、`release_mode`（`enum`）、`release_ms`（`float`）。
+  - **两段式蓄力与释放（v2.7.0+ / Motion v3.2）**：
+    - 当 `hold: "end"`、`repeat: "once"` 且设置 `hold_at`（如 `0.55`）时，长按进度走到 `hold_at` 会暂停保持（`holding = true`）。
+    - **`release.mode: "launch"`**：达到 `hold_at` 后松手才从 `hold_at` 正向播放 `[hold_at, 1.0]`（并将粒子/涟漪锚点更新到松手位置）；**未达 `hold_at` 提前松手**则倒放回 `0.0` 取消蓄力，不触发释放段。
+    - **`release.mode: "finish"`**：保持中松手也会正向播完 `[hold_at, 1.0]`，但未达 `hold_at` 提前松手时同样会继续播完 `[cur_t, 1.0]`（不做取消倒放）。
+    - **编写避坑**：① **不要**同时开启 `repeat: "loop"`，否则引擎会跳过 `hold_at` 直接循环播完整条 `[0, 1]`；② `[0, hold_at]` 内只放蓄力与停驻态，**不要**提前烘焙发射/淡出；③ 引擎 `window_progress_with_outside` 为左闭区间（`u < start` 才隐藏），停在 `u == hold_at` 时 `window: [hold_at, ...]` 会返回 `Some(0.0)`，因此松开段 `overlay_paths` / `emitters` 建议将 `window[0]` 错开到 `hold_at + 0.005`（如 `0.555`）或让首帧 `opacity` 为 `0`。
   - 完整 V3 示范见 [Neon Overdrive](../motion-packs/floranceyeh-neon-overdrive/neon-overdrive.ffmpack)（`charge-ring-wave`、`excalibur-slash`、`singularity-blackhole`）。
 
 #### 物理输入映射（`input` / `range`）与声明式波形（`wave`，v2）
