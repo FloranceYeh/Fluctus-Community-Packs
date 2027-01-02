@@ -1,0 +1,11 @@
+{
+  "license": "MIT",
+  "min_ffc_version": "2.7.0",
+  "description": "致敬独立游戏《蔚蓝（Celeste）》的原创 16×16 像素矢量光标包，融合 Filide 经典轮廓与像素美学，兼顾高可读性与游戏氛围。包含浅色（雪山白昼）与深色（镜之神殿）两套主题，各完整覆盖 30 种光标状态（17 标准 + 13 扩展），包含红心手背食指手、红白冰蓝渐变文本条、水晶沙漏、像素禁止符、镂空十字准星、翡翠/粉红冲刺水晶与金色羽毛等；全部原生矢量构建，支持形变、路径反色与 Material 种子色换色。\n适配 Filide Fluctus Cursor v2.7.0 及以上版本。",
+  "i18n": {
+    "en": {
+      "name": "Celeste Pixel",
+      "description": "Original 16x16 pixel-art vector cursor pack inspired by Celeste, pairing Filide's signature silhouette with crisp pixel craft and high everyday readability. Includes Light (Mountain Daylight) and Dark (Mirror Temple) themes covering all 30 cursor states (17 standard + 13 extended), with full native vector deformation, path inversion, and Material seed-color support."
+    }
+  }
+}
