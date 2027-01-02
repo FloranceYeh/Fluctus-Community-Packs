@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-02T12:46:45.291906+00:00",
+  "generated_at": "2027-01-02T13:45:09.856051+00:00",
   "packs": [
     {
       "type": "attachment",
@@ -53,6 +53,42 @@
       "description": "与《星穹器物志 Astral Grimoire》同世界观的魔法天文器物挂件包，共包含 7 个声明式矢量挂件，支持随 Material 种子色自动换色并按需轮询系统信号：浑天星盘时钟（旋转外星刻度环、太阳时针、星刃分针、平滑秒针与波动星光秒弧）、魔力水晶电量（晶核纵轴蓄能、红至绿波动变色环、金色充电雷纹与低电红星警报）、奥术符印输入法（切角星钉法印框与大写锁定琥珀光晕）、星核过载仪（CPU 指针仪表、波动热移弧与高负载双侧赤焰翼）、星沙内存环（沙漏蓄沙与变色弧）、悬浮星阵光环（内外反向旋转六芒星背景阵）以及随旋星穹单翼。\n\n所有文字角标仅使用 ASCII 与常用字，避免精简字库缺字。\n\n最低适配版本：v2.6.0",
       "license": "MIT",
       "min_ffc_version": "2.6.0"
+    },
+    {
+      "type": "attachment",
+      "name": "泰拉瑞亚跟宠与状态栏 · Terraria HUD",
+      "version": "1.0.0",
+      "author": "Auspiow",
+      "directory": "attachment-packs/auspiow-terraria-hud",
+      "file": "attachment-packs/auspiow-terraria-hud/terraria-hud.ffapack",
+      "size_bytes": 31343,
+      "sha256": "cae478f0324e2dddd437af8b4bb8a4ecee3d6cf6ee0278f3aee1d3f267506021",
+      "previews": [
+        "attachment-packs/auspiow-terraria-hud/preview-light.png",
+        "attachment-packs/auspiow-terraria-hud/preview-dark.png"
+      ],
+      "attachment_count": 6,
+      "uses_signals": true,
+      "attachment_names": [
+        "life_crystal_battery",
+        "mana_star_perf",
+        "wisp_companion",
+        "blue_slime_pet",
+        "gold_watch_hud",
+        "terraria_ime_sign"
+      ],
+      "i18n": {
+        "en": {
+          "name": "Terraria Companions & HUD",
+          "description": "Companion 16x16 pixel-art vector attachment pack for Terraria Pixel, featuring 6 original attachments: Life Crystal Battery ring with charging bolt (battery signal), Mana Star CPU gauge (perf signal), Wisp in a Bottle light pet, Blue Slime pet, live-ticking pixel Gold Watch (time signal), and Wooden Sign IME / Caps Lock badge (IME signal)."
+        },
+        "zh-CN": {
+          "name": "泰拉瑞亚跟宠与状态栏 · Terraria HUD"
+        }
+      },
+      "description": "配套《泰拉瑞亚像素》的 16×16 像素矢量跟宠与状态栏挂件包，包含 6 款原创挂件：带电量进度环与充电闪电的生命水晶电量（电池信号）、带 CPU 进度环的魔力星性能（性能信号）、可配合常驻悬浮动效的妖灵瓶照明宠、可配合弹跳动效的蓝史莱姆跟宠、真实走时的像素金表时钟（时间信号），以及支持 Caps Lock 警报变色的木牌输入法徽章（输入法信号）。\n适配 Filide Fluctus Cursor v2.7.0 及以上版本。",
+      "license": "MIT",
+      "min_ffc_version": "2.7.0"
     },
     {
       "type": "attachment",
@@ -331,6 +367,38 @@
       "supports_path_invert": false,
       "description": "薄荷青折面、分离式尾翼和钢笔尖，等待时青色光带沿八边形扫过。含浅色/深色两版，各覆盖 30 种光标状态（17 标准 + 13 扩展），支持种子色。\n适配 Filide Fluctus Cursor 1.4.0 及以上版本。",
       "license": "MIT"
+    },
+    {
+      "type": "cursor",
+      "name": "泰拉瑞亚像素 · Terraria Pixel",
+      "version": "1.0.0",
+      "author": "Auspiow",
+      "directory": "cursor-packs/auspiow-terraria-pixel",
+      "file": "cursor-packs/auspiow-terraria-pixel/terraria-pixel.ffcpack",
+      "size_bytes": 286425,
+      "sha256": "5dc0e198b8983da7739acc651100de27b663d3d0f7897150588549fe0b0fe946",
+      "previews": [
+        "cursor-packs/auspiow-terraria-pixel/preview-light.png",
+        "cursor-packs/auspiow-terraria-pixel/preview-dark.png"
+      ],
+      "item_count": 2,
+      "light_count": 30,
+      "dark_count": 30,
+      "supports_seed": true,
+      "supports_path_invert": false,
+      "i18n": {
+        "en": {
+          "name": "Terraria Pixel",
+          "description": "Original 16x16 pixel-art vector cursor pack inspired by Terraria, pairing the clean Filide pixel-kite main pointer (white/mint body with a Seed-reactive Terra Emerald crystal core) with authentic native Terraria pixel items across all 30 cursor states (17 standard + 13 extended): 45-degree Gold Pickaxe, slim micro-serif Terra-to-Mana text beam, Magic Mirror, Blue Slime, Smart Cursor Reticle, 4-way Golden Hook & Mana Star Compasses, Terra Blade, Amethyst Staff, Forest Pylon, Guide NPC, and Titan Gauntlets. Includes Light and Dark themes with full vector deformation and Material seed-color support."
+        },
+        "zh-CN": {
+          "name": "泰拉瑞亚像素 · Terraria Pixel",
+          "description": "主指针延续清爽的 Filide 像素风筝轮廓（白/浅薄荷机身 + 泰拉翡翠 Seed 核心），其余槽位还原泰拉瑞亚原生像素道具：黄金镐、魔镜、蓝史莱姆、智能光标准星、四向黄金抓钩罗盘、魔力紫晶星盘、泰拉刃、紫晶法杖、森林晶塔、向导 NPC 与泰坦铁手套等。"
+        }
+      },
+      "description": "致敬独立游戏《泰拉瑞亚（Terraria）》的原创 16×16 像素矢量光标包：主指针延续清爽的 Filide 像素风筝轮廓（白/浅薄荷机身 + 泰拉翡翠 Seed 核心晶钻），其余全部槽位还原泰拉瑞亚原生像素道具与武器——严格 45° 对称黄金镐、纤细微金帽泰拉绿→魔力蓝文本条、银框蓝光魔镜、蓝史莱姆、智能光标准星、精确 4 向对称黄金抓钩罗盘与魔力紫晶星盘、泰拉刃、紫晶法杖、森林晶塔、向导 NPC 与泰坦铁手套等。浅色/深色双主题各完整覆盖全部 30 种光标状态（17 标准 + 13 扩展），全部原生矢量轮廓构建，支持矢量形变与 Material 种子色换色。\n适配 Filide Fluctus Cursor v2.7.0 及以上版本。",
+      "license": "MIT",
+      "min_ffc_version": "2.7.0"
     },
     {
       "type": "cursor",
@@ -648,6 +716,56 @@
         "生命脉动"
       ],
       "description": "适配 Filide Fluctus Cursor v2.7.0（PR 101 合入的 Motion v3.2 两段式蓄力释放）的 34 款全槽位展示动效包，覆盖移动、切换、单击、双击、长按、滚轮、寻针与上下文状态循环全部 8 类事件槽位，内置 17 个默认槽位预设（不含常驻 idle，静止时正常进入休眠）。\n\n本次 v4.0.0 重磅升级全部 8 款长按器物为 hold_at + launch 两段式「蓄力停住 → 松手发射」交互（未拉满松手自动平滑倒放取消）：星穹拉弓（拉满松手光箭沿瞄准方向笔直离弦飞射并伴随弓弦弹震与后坐力）、轨道炮充能（电容蓄满松手轰出高能等离子炮束）、雷霆三叉戟（三叉聚雷松手雷枪突刺与冲击波）、光翼展开（松手挥翼光羽四散）、黑洞日蚀（松手在释放点世界坐标引爆超新星白光冲击波）、轨道狙击镜（红框锁死松手枪火后坐力与世界坐标十字爆闪）、时停怀表（松手指针飞转并碎裂时间涟漪）、炼金星阵（松手在释放点引爆金色炼成光环）。\n\n同时修复了精简字库缺字（原双击凤羽已更名为「浴火凤羽」），并将单击雷达更名为「星轨雷达」避免与寻针「脉冲声呐」重名。\n\n本次 v4.0.1 修复全部 8 款长按器物在两段式蓄力释放时的时间轴问题：移除 [0, hold_at] 内多烘焙的一遍发射/后坐力/淡出归零，使按住期间仅做蓄力并停在蓄满态，发射、爆裂与淡出仅在松手后的 (hold_at, 1.0] 触发；将松开段全部 emitters 与冲击波 overlay_paths 的 window[0] 后错至 hold_at + 0.005，避免停在 hold_at 时提前定格露出第 0 帧；同时修复 ag-alchemist-circle 蓄力中段内外环旋转倒退并归整 overlay 轨道首帧 t=0.0。\n\n最低适配版本：v2.7.0",
+      "license": "MIT",
+      "min_ffc_version": "2.7.0"
+    },
+    {
+      "type": "motion",
+      "name": "泰拉瑞亚动效 · Terraria Motion",
+      "version": "1.0.0",
+      "author": "Auspiow",
+      "directory": "motion-packs/auspiow-terraria-motion",
+      "file": "motion-packs/auspiow-terraria-motion/terraria-motion.ffmpack",
+      "size_bytes": 12637,
+      "sha256": "caf516f91473f5f8b6798b5ca100b987739c4a001d1ad7dec7d53a25b19e997a",
+      "previews": [],
+      "motion_count": 9,
+      "preset_count": 7,
+      "events": [
+        "move",
+        "click",
+        "double_click",
+        "long_press",
+        "scroll",
+        "switch",
+        "finder",
+        "context"
+      ],
+      "uses_physical_inputs": true,
+      "uses_declarative_waves": true,
+      "uses_effects": false,
+      "uses_operators": false,
+      "motion_names": [
+        "星怒滑行",
+        "泰拉挥砍",
+        "暴击星爆",
+        "魔力蓄力释放",
+        "物品栏切格",
+        "魔镜闪现",
+        "晶塔信标",
+        "妖灵瓶悬浮",
+        "史莱姆弹跳"
+      ],
+      "i18n": {
+        "en": {
+          "name": "Terraria Motion",
+          "description": "Declarative motion pack (Format v3) crafted for Terraria Pixel, featuring 9 motions and 7 default slot presets: Starfury Glide velocity stretch with golden square dust, Terra Blade Slash emerald arc with gravity-fed sparks, Critical Starburst double-click pop, two-phase Mana Charge & Cast long-press ring, Hotbar Step scroll recoil, Magic Mirror Warp switch shimmer, dual-ring Pylon Beacon finder, plus ambient Wisp Hover and Slime Hop context loops."
+        },
+        "zh-CN": {
+          "name": "泰拉瑞亚动效 · Terraria Motion"
+        }
+      },
+      "description": "为《泰拉瑞亚像素》打造的声明式动效包（Format v3），共包含 9 条动效与 7 槽位默认预设：高速移动触发「星怒滑行」方向拉伸与金色方块星尘拖尾；左键单击触发「泰拉挥砍」翡翠剑气弧与带重力像素火花；双击触发「暴击星爆」金色光环与双色星芒；长按触发两段式「魔力蓄力释放」充能蓝环与奥术冲击波；滚轮触发「物品栏切格」步进回弹；切态触发「魔镜闪现」；寻针触发双环旋转「晶塔信标」；另附专为妖灵瓶与蓝史莱姆挂件设计的悬浮/弹跳常驻动效。\n适配 Filide Fluctus Cursor v2.7.0 及以上版本。",
       "license": "MIT",
       "min_ffc_version": "2.7.0"
     },
