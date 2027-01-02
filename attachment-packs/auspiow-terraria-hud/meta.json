@@ -1,0 +1,11 @@
+{
+  "license": "MIT",
+  "min_ffc_version": "2.7.0",
+  "description": "配套《泰拉瑞亚像素》的 16×16 像素矢量跟宠与状态栏挂件包，包含 6 款原创挂件：带电量进度环与充电闪电的生命水晶电量（电池信号）、带 CPU 进度环的魔力星性能（性能信号）、可配合常驻悬浮动效的妖灵瓶照明宠、可配合弹跳动效的蓝史莱姆跟宠、真实走时的像素金表时钟（时间信号），以及支持 Caps Lock 警报变色的木牌输入法徽章（输入法信号）。\n适配 Filide Fluctus Cursor v2.7.0 及以上版本。",
+  "i18n": {
+    "en": {
+      "name": "Terraria Companions & HUD",
+      "description": "Companion 16x16 pixel-art vector attachment pack for Terraria Pixel, featuring 6 original attachments: Life Crystal Battery ring with charging bolt (battery signal), Mana Star CPU gauge (perf signal), Wisp in a Bottle light pet, Blue Slime pet, live-ticking pixel Gold Watch (time signal), and Wooden Sign IME / Caps Lock badge (IME signal)."
+    }
+  }
+}
