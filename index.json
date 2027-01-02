@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-02T08:48:24.472996+00:00",
+  "generated_at": "2027-01-02T12:46:45.291906+00:00",
   "packs": [
     {
       "type": "attachment",
@@ -82,6 +82,38 @@
       "description": "萌系光标头饰与心情灵宠挂件包，共包含 8 个声明式矢量挂件，支持随 Material 种子色自动换色并按需轮询系统信号：4 款贴合 Filide 指针斜肩的随旋可互换头饰（萌猫耳头饰、小恶魔角、带绕轨小星的悬浮天使光环、星光小皇冠），心情小幽灵（常规开心表情、CPU 高于 70% 时切换冒汗过载脸并展开红色波动压力环、低于 20% 低电切换犯困 Zzz 表情、充电时头顶冒出爱心），以及猫爪小闹钟、云朵输入法（中 / EN / A 状态切换）与活力电量糖（波动变色环、充电雷纹与低电警示）。\n\n所有文字角标仅使用 ASCII 与常用字，避免精简字库缺字。\n\n最低适配版本：v2.6.0",
       "license": "MIT",
       "min_ffc_version": "2.6.0"
+    },
+    {
+      "type": "attachment",
+      "name": "蔚蓝登山挂件 · Celeste HUD",
+      "version": "1.0.0",
+      "author": "Auspiow",
+      "directory": "attachment-packs/auspiow-celeste-hud",
+      "file": "attachment-packs/auspiow-celeste-hud/celeste-hud.ffapack",
+      "size_bytes": 16898,
+      "sha256": "1a8fbeb89718f0a3bcf15bcc896e90d79e3482399f7e39569513008203c6e2bc",
+      "previews": [
+        "attachment-packs/auspiow-celeste-hud/preview-light.png",
+        "attachment-packs/auspiow-celeste-hud/preview-dark.png"
+      ],
+      "attachment_count": 5,
+      "uses_signals": true,
+      "attachment_names": [
+        "winged_berry",
+        "golden_berry",
+        "speedrun_clock",
+        "summit_stamina",
+        "temple_ime"
+      ],
+      "i18n": {
+        "en": {
+          "name": "Celeste HUD",
+          "description": "Companion 16x16 pixel-art vector attachment pack for Celeste Pixel, featuring 5 attachments: animated Winged Berry, Golden Berry, chapter Speedrun Clock (time signal), color-shifting Climb Stamina battery ring with golden charging bolt, and a pixel dialogue-box IME / Caps Lock badge."
+        }
+      },
+      "description": "配套《蔚蓝像素》的 16×16 像素矢量挂件包，包含 5 款主题挂件：可配合动效实时振翅的飞翼草莓、无伤金草莓、章节速通像素计时表（时间信号）、随电量由绿至红渐变并带金羽充电标识的攀岩体力环（电池信号），以及像素风对话框输入法/大写锁定徽章（输入法信号）。\n适配 Filide Fluctus Cursor v2.7.0 及以上版本。",
+      "license": "MIT",
+      "min_ffc_version": "2.7.0"
     },
     {
       "type": "attachment",
@@ -344,6 +376,34 @@
     },
     {
       "type": "cursor",
+      "name": "蔚蓝像素 · Celeste Pixel",
+      "version": "1.0.0",
+      "author": "Auspiow",
+      "directory": "cursor-packs/auspiow-celeste-pixel",
+      "file": "cursor-packs/auspiow-celeste-pixel/celeste-pixel.ffcpack",
+      "size_bytes": 218826,
+      "sha256": "e25402772f289eb7a34572a5f0dd9e8af4a947a7faff9f2506ba2dec0ff315f1",
+      "previews": [
+        "cursor-packs/auspiow-celeste-pixel/preview-light.png",
+        "cursor-packs/auspiow-celeste-pixel/preview-dark.png"
+      ],
+      "item_count": 2,
+      "light_count": 30,
+      "dark_count": 30,
+      "supports_seed": true,
+      "supports_path_invert": true,
+      "i18n": {
+        "en": {
+          "name": "Celeste Pixel",
+          "description": "Original 16x16 pixel-art vector cursor pack inspired by Celeste, pairing Filide's signature silhouette with crisp pixel craft and high everyday readability. Includes Light (Mountain Daylight) and Dark (Mirror Temple) themes covering all 30 cursor states (17 standard + 13 extended), with full native vector deformation, path inversion, and Material seed-color support."
+        }
+      },
+      "description": "致敬独立游戏《蔚蓝（Celeste）》的原创 16×16 像素矢量光标包，融合 Filide 经典轮廓与像素美学，兼顾高可读性与游戏氛围。包含浅色（雪山白昼）与深色（镜之神殿）两套主题，各完整覆盖 30 种光标状态（17 标准 + 13 扩展），包含红心手背食指手、红白冰蓝渐变文本条、水晶沙漏、像素禁止符、镂空十字准星、翡翠/粉红冲刺水晶与金色羽毛等；全部原生矢量构建，支持形变、路径反色与 Material 种子色换色。\n适配 Filide Fluctus Cursor v2.7.0 及以上版本。",
+      "license": "MIT",
+      "min_ffc_version": "2.7.0"
+    },
+    {
+      "type": "cursor",
       "name": "蜜桃猫爪 · Peach Paws",
       "version": "1.0.0",
       "author": "linnin233 · GPT",
@@ -588,6 +648,50 @@
         "生命脉动"
       ],
       "description": "适配 Filide Fluctus Cursor v2.7.0（PR 101 合入的 Motion v3.2 两段式蓄力释放）的 34 款全槽位展示动效包，覆盖移动、切换、单击、双击、长按、滚轮、寻针与上下文状态循环全部 8 类事件槽位，内置 17 个默认槽位预设（不含常驻 idle，静止时正常进入休眠）。\n\n本次 v4.0.0 重磅升级全部 8 款长按器物为 hold_at + launch 两段式「蓄力停住 → 松手发射」交互（未拉满松手自动平滑倒放取消）：星穹拉弓（拉满松手光箭沿瞄准方向笔直离弦飞射并伴随弓弦弹震与后坐力）、轨道炮充能（电容蓄满松手轰出高能等离子炮束）、雷霆三叉戟（三叉聚雷松手雷枪突刺与冲击波）、光翼展开（松手挥翼光羽四散）、黑洞日蚀（松手在释放点世界坐标引爆超新星白光冲击波）、轨道狙击镜（红框锁死松手枪火后坐力与世界坐标十字爆闪）、时停怀表（松手指针飞转并碎裂时间涟漪）、炼金星阵（松手在释放点引爆金色炼成光环）。\n\n同时修复了精简字库缺字（原双击凤羽已更名为「浴火凤羽」），并将单击雷达更名为「星轨雷达」避免与寻针「脉冲声呐」重名。\n\n本次 v4.0.1 修复全部 8 款长按器物在两段式蓄力释放时的时间轴问题：移除 [0, hold_at] 内多烘焙的一遍发射/后坐力/淡出归零，使按住期间仅做蓄力并停在蓄满态，发射、爆裂与淡出仅在松手后的 (hold_at, 1.0] 触发；将松开段全部 emitters 与冲击波 overlay_paths 的 window[0] 后错至 hold_at + 0.005，避免停在 hold_at 时提前定格露出第 0 帧；同时修复 ag-alchemist-circle 蓄力中段内外环旋转倒退并归整 overlay 轨道首帧 t=0.0。\n\n最低适配版本：v2.7.0",
+      "license": "MIT",
+      "min_ffc_version": "2.7.0"
+    },
+    {
+      "type": "motion",
+      "name": "蔚蓝冲刺 · Celeste Dash",
+      "version": "1.0.0",
+      "author": "Auspiow",
+      "directory": "motion-packs/auspiow-celeste-dash",
+      "file": "motion-packs/auspiow-celeste-dash/celeste-dash.ffmpack",
+      "size_bytes": 13760,
+      "sha256": "54cc110c6fb74874fd8970831abce5488c9f47c625620c344e9001b5b2879a8c",
+      "previews": [],
+      "motion_count": 7,
+      "preset_count": 6,
+      "events": [
+        "move",
+        "click",
+        "double_click",
+        "long_press",
+        "switch",
+        "scroll",
+        "context"
+      ],
+      "uses_physical_inputs": false,
+      "uses_declarative_waves": true,
+      "uses_effects": true,
+      "uses_operators": false,
+      "motion_names": [
+        "蔚蓝红→蓝冲刺残影",
+        "草莓收集脉冲",
+        "二段冲刺·粉发爆发",
+        "晶体之心蓄力",
+        "冲刺水晶刷新切换",
+        "山风微倾回弹",
+        "飞翼草莓振翅悬浮"
+      ],
+      "i18n": {
+        "en": {
+          "name": "Celeste Dash",
+          "description": "Declarative motion pack (Format v3) recreating Celeste's iconic hair-color dash mechanics: 7 motions and 6 slot presets covering Red-to-Cyan high-speed dash with velocity-aligned pixel dust and snow, strawberry click burst, Chapter 7 two-dash pink double-click burst, Crystal Heart inward long-press charge, emerald dash-crystal switch pop, scroll bend, and Winged Berry flutter."
+        }
+      },
+      "description": "还原《蔚蓝（Celeste）》核心发色冲刺机制的声明式动效包（Format v3），共包含 7 条动效与 6 槽位默认预设：高速移动触发「红→冰蓝」冲刺变色、冲刺拉伸、反向速度坐标系像素尘埃与雪山风雪；左键单击触发草莓收集脉冲；双击触发第 7 章粉发二段冲刺爆发；长按触发晶体之心向内吸积充能环；切换形态触发翡翠冲刺水晶碎光；滚轮微倾回弹；另附专为飞翼草莓挂件设计的局部振翅悬浮动效。\n适配 Filide Fluctus Cursor v2.7.0 及以上版本。",
       "license": "MIT",
       "min_ffc_version": "2.7.0"
     },
